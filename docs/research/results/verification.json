@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-11-29T14:50:57.819514+00:00",
+  "codeCommit": "2876fa03f77c61fab9443b5980f38908f2e10ddf",
+  "baseline": "1067506",
+  "branch": "feature/secure-legal-rag",
+  "pytest": {
+    "tests": "77",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "36.756",
+    "timestamp": "2026-11-29T22:47:46.866659+08:00"
+  },
+  "nodeSyntax": "passed",
+  "composeConfig": "passed with generated local test environment",
+  "n8n": {
+    "version": "2.49.8",
+    "mainImport": "passed",
+    "subImport": "passed",
+    "mainPublish": "passed"
+  },
+  "containerSmoke": {
+    "scope": "disposable synthetic corpus; not legal accuracy or nationwide coverage",
+    "qdrant_build_switch_rollback": true,
+    "law_update_count": 6,
+    "pdf_text_extraction": true,
+    "local_image_ocr": true,
+    "ocr_text_sample_synthetic": "Synthetic legal contract 12345"
+  },
+  "pipelineSmoke": {
+    "scope": "live local n8n/Ollama/Qdrant on synthetic fixtures; not legal accuracy",
+    "unauthorized_webhook_status": 403,
+    "read_key_write_status": 403,
+    "valid_retrieval_count": 1,
+    "legal_response_status": "verified",
+    "verified_citations": 1,
+    "model": "qwen2.5:1.5b"
+  },
+  "apiSmoke": {
+    "loginStatus": 200,
+    "greetingStatus": "not_required",
+    "injectionStatus": "blocked",
+    "userAdminStatus": 403
+  },
+  "modelEnvironment": {
+    "smokeModel": "qwen2.5:1.5b",
+    "mode": "CPU",
+    "Ollama": "0.13.5",
+    "Qdrant": "1.20.2 plus available Debian updates",
+    "sevenBGpu": "not accepted; cold-load timeout observed"
+  },
+  "dependencyAdvisoryRecords": 0,
+  "gitleaks": {
+    "historicalReportedRecords": 1,
+    "reviewedFalsePositives": 1,
+    "explanation": "79bed82 .env.example empty assignments were matched across lines; manually confirmed no credential value; empty values now explicitly quoted."
+  },
+  "githubActions": "not run; branch not pushed",
+  "officialCorpus": "Civil law page fetched and selectors inspected; complete six-law effective dates not reviewed or ingested",
+  "modelASR": null,
+  "retrievalRecallAtK": null,
+  "legalApplicabilityAccuracy": null,
+  "fullBaselineComparison": null,
+  "limitations": "Author/AI fixtures and local smoke only; not independent validation or production acceptance"
+}

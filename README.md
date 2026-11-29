@@ -1,262 +1,150 @@
-# ⚖️ AI 法律顧問系統（n8n Workflow + RAG）
+# Secure Legal RAG — 安全型法律諮詢研究系統
 
-這是一個基於 Web 的 AI 法律諮詢聊天介面，後端以 n8n 自動化流程串接本地 LLM（Ollama）與向量資料庫（Qdrant），讓使用者用自然語言提問、或上傳 PDF／圖片後，得到「有法條依據、一般民眾也看得懂」的回覆。
+以原課程小組的 n8n／Ollama／Qdrant 法律 RAG 專題為基礎，延伸研究 AI 系統的授權、資料隱私、Prompt Injection、可驗證引用及法規更新完整性。保留原聊天介面風格，主要成果是安全控制、可重現測試與學習文件。
 
-> 本專案為小組課程期末專題。
+**目前是研究 Demo。** 已實作安全 Gateway、local OCR、檢索與引用檢查、staging／alias／rollback 及測試；完整官方六法索引、法律專家評分、原系統與強化系統的同條件 ASR 比較尚未完成。容器掃描仍有原生套件已知風險，不能宣稱正式安全驗收或可接收真實敏感文件。實際結果與失敗紀錄見 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。
 
----
+## 起點、研究動機與成果邊界
 
-![AI 法律顧問聊天介面](docs/screenshots/chat.jpg)
+原小組專題：[law-agent-by-n8n](https://github.com/fajfl/law-agent-by-n8n)。本研究只修改 [Johnnnny0823/n8nLAW](https://github.com/Johnnnny0823/n8nLAW) 的獨立分支，不修改原組員 Repository。
 
----
+原共同成果包括聊天 UI、n8n Webhook／Agent、Ollama、Qdrant、PDF／圖片 Mistral OCR、Simple Memory、六法爬取及向量寫入。基線 `1067506` 已有 loopback 綁定與檔名安全呈現；原主流程也已有按條號初切，不能把這些都稱作本次新開發。
 
-## 📌 專案定位
+本次分支是使用者主導、AI 協作的獨立資安延伸：加入 Gateway 與測試、移除預設雲端 OCR、限制代理權限、強制檢索、驗證引用與資料版本、改善部署，記錄誤判、漏判與尚未完成事項。個人應能依 [學習筆記](docs/learning/) 自行操作與解釋，不能把 AI 產生的測試稱為第三方驗證。
 
-目標不只是「能回答」，而是：
+法律 AI 特別需要保護：諮詢與文件可能暴露身分及爭議情節；虛構法條、過期版本或誤導的適用判斷也可能傷害使用者。因此「能回話」與「有權讀這份資料、引用能核對」必須分開驗證。
 
-1. 回答前一定先查法條資料庫，避免憑記憶亂答
-2. 先用白話解釋，再引述法條原文
-3. 能結合使用者上傳的合約、筆錄等文件內容一起分析
+## 架構前後比較
 
-小組分工涵蓋：前端聊天介面、n8n workflow 建置（Webhook、RAG、記憶、檔案處理）、法規資料爬取與向量化、Docker 部署整合。
-
----
-
-## 🏗️ 系統架構
-
-```mermaid
-flowchart LR
-    subgraph FE["前端 frontweb/"]
-        UI["聊天介面<br/>index.html / script.js"]
-    end
-
-    subgraph N8N["n8n 主流程 n8n/n8n.json"]
-        WH["Webhook<br/>POST"]
-        SW{"Switch<br/>附件類型"}
-        OCR["Mistral AI OCR<br/>PDF / 圖片轉文字"]
-        AG["AI Agent<br/>揚塵家"]
-        MEM["Simple Memory<br/>依 sessionId 記住最近 20 則"]
-        RES["Respond to Webhook"]
-    end
-
-    subgraph AI["Docker 服務"]
-        LLM["Ollama<br/>qwen2.5:7b"]
-        EMB["Ollama Embedding<br/>qwen3-embedding:0.6b"]
-        QD[("Qdrant<br/>collection: n8n")]
-    end
-
-    UI -- "message + sessionId + files" --> WH
-    WH --> SW --> OCR --> AG
-    WH --> AG
-    MEM -.-> AG
-    LLM -.-> AG
-    AG -- "6 個法律查詢工具<br/>刑法、民法、民訴、刑訴、勞基法、租賃條例" --> QD
-    EMB -.-> QD
-    AG --> RES -- "JSON { output }" --> UI
-```
-
-法規資料庫的建置是另一條獨立流程，由排程觸發：
+|項目|原系統基線|安全研究分支|
+|---|---|---|
+|入口|瀏覽器直接呼叫無驗證 Webhook|同源 Gateway 個別登入；內部 n8n headerAuth|
+|記憶|前端 sessionId 決定 Simple Memory|伺服器產生 ID、owner 查核、SQLite TTL、刪除|
+|文件|MIME 分流到第三方 Mistral|多重驗證、本地限時解析／OCR、無雲端 fallback|
+|個資|可能進模型與 localStorage|輸入／OCR／輸出遮蔽，不持久保存瀏覽器原文|
+|檢索|Agent 提示詞要求先查|程式先檢索，無可靠證據不生成法律分析|
+|引用|純文字回覆|法律名／條號／完整 quote 比對，來源／版本由資料庫補入|
+|資料更新|先刪 collection 再重建|來源與版本審查、staging count、原子 alias、回滾|
+|部署|四埠 loopback、未固定 images|只公開 Gateway loopback、內網隔離、唯讀 key、digest pin、資源限制|
+|研究證據|缺自動安全測試|unit／API／文件／browser／Docker smoke、保留集與限制|
 
 ```mermaid
 flowchart LR
-    T["Schedule Trigger<br/>每 2 週"] --> DEL["刪除並重建<br/>Qdrant collection"]
-    DEL --> LIST["法源網站列表<br/>全國法規資料庫 6 部法律"]
-    LIST --> CRAWL["HTTP Request + HTML<br/>爬取法條內容"]
-    CRAWL --> CLEAN["資料清理<br/>只留法條本文"]
-    CLEAN --> GD["Google Drive<br/>暫存為檔案"]
-    GD --> LOOP["Loop Over Items"]
-    LOOP --> SUB["子流程 n8n/sub.json<br/>切塊 2000 字 → Embedding → 寫入 Qdrant"]
+    U["瀏覽器"] --> G["Gateway 授權與限流"]
+    G --> S["文件檢查 個資與注入防護"]
+    S --> R["強制法條檢索"]
+    R --> Q["Qdrant 唯讀"]
+    R --> N["n8n 固定流程"]
+    N --> O["Ollama 無工具"]
+    N --> V["引用與輸出驗證"]
+    V --> U
+    M["維護 CLI"] --> B["來源審查與新庫"]
+    B --> Q
 ```
 
-### 工作流總覽（主流程）
+完整 [架構與資料流](docs/architecture/SYSTEM_ARCHITECTURE.md)、[威脅模型](docs/security/THREAT_MODEL.md)、[基線稽核](docs/security/SECURITY_AUDIT.md)、[控制與維運](docs/security/SECURITY_ARCHITECTURE.md)。
 
-![n8n 主流程總覽](main.png)
+## 安全機制與技術取捨
 
-### RAG 流程（法條爬取與資料處理）
+- Python FastAPI Gateway：與現有靜態前端／HTTP n8n 相容，使用 Pydantic schema、httpx deadline、SQLite owner／TTL；少量單機帳號用 scrypt。未引入 PostgreSQL／Redis／外部 IAM，避免研究 Demo 不必要維運成本；正式多節點部署須另設。
+- 規則型 Prompt Injection 偵測提供 riskLevel、detectedCategories、action、reason；資料與 system 分區，模型沒有 tools，不能因輸入文字而執行 shell 或更新法規庫。偵測仍有誤判與漏判。
+- PII 遮蔽為 pattern-based，不保證識別所有姓名／地址；本地 PyMuPDF／Tesseract 避免原件先送雲端。上傳僅 PDF、PNG、JPEG，每次一件、5 MiB、PDF 10 頁、圖片 800 萬像素、解析 25 秒；大型文件請先去識別並分段。
+- 完整條文切塊＋metadata filtering；沒有資料證明 hybrid／reranker 較好，因此未增加。依相似度門檻取候選，再驗來源、hash、版本、生效日期與 30 天 freshness。先前對話不能充當本輪法條證據。
+- 精確問候／操作說明白名單採固定說明，不呼叫檢索與模型，避免非法律問題受模型格式與冷啟動影響；其他不明確訊息仍走法律檢索。
+- 模型使用 JSON mode，選擇本輪 E0–E7 證據代碼；Gateway 查核代碼並直接附上資料庫原文，避免模型抄錯條文。亦驗證具完整法名／條號／quote 的結構化引用（固定 Ollama 版本的 grammar schema 路徑於實測崩潰，因此不用它作防線）。`verified=true` 只表示與本輪有效檢索原文相符，**不保證該條適用個案**。未支援條號格式或錯引會整份停止呈現。
+- 檢索證據最多 8000 UTF-8 bytes；整個生成 messages 最多 14000 bytes，先移除最舊歷史仍超限則拒絕，避免模型靜默截斷文件或證據。Ollama context=16384、最大輸出1800 tokens。
+- 數字只來自實際安全事件，管理 API 驗 admin role；一般使用者只看本輪安全狀態與引用。記憶最多 12 則、24 小時；事件 7 天。[隱私說明](docs/security/PRIVACY_POLICY.md)。
 
-![n8n RAG 流程](rag.png)
+## 啟動
 
----
+需要 Docker Compose、Python 3.12。CPU 為可攜預設；7B 模型冷啟動與生成可能受本機資源影響，先預熱。NVIDIA 環境可另外使用 `docker-compose.gpu.yml`。
 
-## 🔍 實作對照
-
-此 repository 內可直接對照到的重點：
-
-1. `docker-compose.yml` 啟動 n8n、Ollama（GPU）、Qdrant
-2. `frontweb/script.js` 以 Webhook 呼叫 n8n（預設 `localhost:5678`），並送出 `message`、`sessionId` 與附件
-3. `n8n/n8n.json`（主流程）包含：
-   - Webhook 入口 + Respond to Webhook
-   - Switch 依附件類型分流，PDF／圖片交給 Mistral AI 做文字擷取
-   - AI Agent + Ollama Chat Model（`qwen2.5:7b`）+ Simple Memory（Memory Buffer Window）
-   - 6 個 Qdrant Vector Store 查詢工具 + Ollama Embedding（`qwen3-embedding:0.6b`）
-   - 排程爬取全國法規資料庫、清理資料、存到 Google Drive 後送進子流程
-4. `n8n/sub.json`（子流程）負責資料分段、向量化與寫入 Qdrant
-
----
-
-## ⚙️ 技術選型與演進
-
-這一段描述的是專案期間的思考，不代表每一個選項都留在此 repo：
-
-### 1) LLM 路線
-
-- 初期：嘗試本地模型（Ollama）降低成本
-- 觀察：在多人同時使用情境下，品質與延遲較不穩定
-- 演進：評估雲端模型（例如 Gemini）提升穩定性與輸出品質
-
-### 2) 向量資料庫路線
-
-- 初期：雲端向量庫方案
-- 觀察：在課程專題本地測試情境下，外部依賴與延遲管理成本偏高
-- 演進：改採本地 Qdrant，降低系統複雜度並提高查詢可控性
-
-### 3) Embedding 路線
-
-- 比較不同 embedding 模型在繁體中文法律語境下的語意貼合度
-- 此版本以 Ollama embedding（`qwen3-embedding:0.6b`）為主
-
----
-
-## 📦 專案結構
-
-```text
-.
-├─ docker-compose.yml       # n8n + Ollama + Qdrant
-├─ .gitignore
-├─ main.png                 # 主流程截圖
-├─ rag.png                  # RAG 流程截圖
-├─ frontweb/
-│  ├─ index.html            # 聊天室介面
-│  ├─ script.js             # 聊天、檔案上傳、對話記憶 (Session) 邏輯
-│  └─ style.css             # 介面樣式
-├─ n8n/
-│  ├─ n8n.json              # 主流程
-│  └─ sub.json              # 子流程（向量化寫入 Qdrant）
-└─ testdata/
-   └─ README.md             # 測試檔說明（實際測試檔不進 repo）
+```sh
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.lock
+python scripts/bootstrap.py --username researcher
+docker compose config --quiet
+docker compose build gateway qdrant
 ```
 
----
+bootstrap 會要求新密碼（至少14字），產生本機 `.env` 與 `runtime/n8n-credentials.json`。不要提交或分享這兩個檔案。`.env.example` 沒有預設可用憑證；這是刻意避免使用者直接部署共享密碼。
 
-## 🔒 資安防護
+先以臨時維護設定下載模型並設定 n8n：
 
-- **Docker Compose** 將 n8n、Ollama 與 Qdrant 的四個服務埠綁定到 `127.0.0.1`。容器之間仍使用 Docker 網路及服務名稱通訊。
-- **檔案預覽**以 `textContent` 顯示檔名，對話紀錄中的檔名在插入前會做 HTML 跳脫。
+```sh
+docker compose -f docker-compose.yml -f docker-compose.admin.yml up -d n8n qdrant ollama
+docker compose exec ollama ollama pull qwen2.5:7b
+docker compose exec ollama ollama pull qwen3-embedding:0.6b
+```
 
-已用 `docker compose config` 驗證發布埠的綁定位址，並以 `node --check frontweb/script.js` 檢查前端語法。實際容器啟動及 Webhook 到模型的流程仍待驗證。對外部署時需另設 Webhook 驗證與存取控制。見 [Compose 設定](docker-compose.yml)、[前端檔名處理](frontweb/script.js)。
+依 [n8n 匯入操作](n8n/README.md) 匯入 credential、兩份 workflow 並 publish 主流程。可開 `http://localhost:5679` 建立 n8n 管理帳號；此帳號與 Gateway 帳號不同，屬可信維護入口。完成維護後回到預設部署：
 
-## 🚀 快速開始
-
-### 1) 啟動服務
-
-`docker-compose.yml` 中的 `n8n_data` 是外部 volume，第一次啟動前要先建立：
-
-```bash
-docker volume create n8n_data
+```sh
 docker compose up -d
+docker compose exec gateway python -m gateway.warmup
 ```
 
-服務只把以下埠發布到本機 `127.0.0.1`。容器之間沿用 Docker 網路及服務名稱連線。
+前端：[http://localhost:8088](http://localhost:8088)。不可直接用 file:// 開 HTML，也不再設定前端 WEBHOOK_URL。請使用 bootstrap 設定的帳號密碼登入。一般使用者帳號新增方法見控制與維運文件，勿共用管理員帳號。
 
-- n8n: `5678`
-- Ollama: `11434`
-- Qdrant: `6333` (HTTP), `6334` (gRPC)
+預熱是維護操作（最長300秒），不放寬使用者請求期限。embedding 固定 CPU、Ollama 可同時載入兩模型，避免每輪檢索卸載 chat 模型；Ollama 上限12 GiB，可依主機容量調整。超過15分鐘閒置或重啟後可能需重新預熱。
 
-### 2) 下載模型
+資源較少可在 .env 設定 CHAT_MODEL=qwen2.5:1.5b 並另外下載該模型，再重建 Gateway 與預熱；模型只允許這兩個固定名稱，使用者請求不能覆寫。1.5B 的連線 smoke 不能證明7B或法律品質等效，評測時需記錄實際模型。
 
-```bash
-docker exec -it ollama_server ollama pull qwen2.5:7b
-docker exec -it ollama_server ollama pull qwen3-embedding:0.6b
+GPU 啟動（其他操作也須帶相同 override）：
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
 ```
 
-### 3) 匯入 workflow
+正式上網須另配置 TLS，並把 PUBLIC_ORIGIN 設為實際同源網址、COOKIE_SECURE=true；本版預設只允許 localhost 研究。
 
-在 n8n 匯入：
+## 法規建立、更新與 Demo
 
-1. `n8n/sub.json`（子流程，先匯入）
-2. `n8n/n8n.json`（主流程）
+正式法律問答前必須準備經審查的官方資料。六法清單與 pcode 固定於 `gateway/rag.py:LAWS`。官方頁面身份、完整條文、版本／生效日全部需通過，才切換服務庫。
 
-匯入後要做的設定：
+1. 人工核對官方修正資訊與施行規定，建立不入 Git 的 `runtime/law-review.json`（每法 effectiveDate、version）。格式與陷阱見 [更新與回滾](docs/security/SECURITY_ARCHITECTURE.md)。**不能把修正日直接填成生效日**。
+2. 執行 `docker compose --profile maintenance run --rm updater --review /reviews/law-review.json`。
+3. 登入前端，先測問候（不檢索）、再問法律問題（強制檢索）、合成 PII（遮蔽提醒）、合成文件（本地檢查）、注入嘗試（攔截）、最後用管理帳號查看真實產生的事件。
+4. 引用不通過或沒有官方資料時，系統停止呈現具體法律分析，不以假法條填補 Demo。
 
-- 主流程的「Call RAG 子流程」節點重新選擇剛匯入的子流程（原本綁的是組員 n8n 裡的 workflow ID）
-- 設定 credentials：
-  - Ollama：`http://ollama:11434`（同一個 Docker 網路內用服務名稱連線）
-  - Qdrant：`http://qdrant:6333`
-  - Mistral AI：PDF／圖片文字擷取用，需要 API key
-  - Google Drive：法規資料暫存用，資料夾要改成自己的
-- 第一次使用前，手動執行一次排程那條流程，把法條寫進 Qdrant
+合成 smoke 腳本 `scripts/container_smoke.py`／`scripts/gateway_smoke.py` 只供獨立一次性測試環境，不可匯入正式法規庫，也不可把合成條文畫面當作正式法條成果。
 
-### 4) 開啟前端
+## 測試與真實結果
 
-直接以瀏覽器開啟 `frontweb/index.html`，輸入法律問題或上傳檔案（PDF／圖片）即可開始諮詢。
-
----
-
-## 🔗 Webhook 設定
-
-前端透過 `frontweb/script.js` 最上方的 `WEBHOOK_URL` 連到 n8n。請依 n8n 的狀態切換（各位請確認自己的網址）：
-
-### 1. 測試模式 (Test Mode) - 開發用
-
-在 n8n 編輯器中修改流程，並手動點擊「Execute Workflow」時使用：
-
-- **網址**: `http://localhost:5678/webhook-test/c40caa34-56d0-4d64-a083-faa22af6ff99`
-- **注意**: 此模式下流程**不會**自動執行，必須在 n8n 編輯器中手動點擊執行。
-
-### 2. 生產模式 (Production Mode) - 正式用
-
-希望聊天室能持續自動運作時使用：
-
-- **網址**: `http://localhost:5678/webhook/c40caa34-56d0-4d64-a083-faa22af6ff99`
-- **必要條件**: 必須將 n8n 編輯器右上角的開關設為 **Active（啟用／綠色）**。
-
-```javascript
-// 測試用 (需要開著 n8n 編輯器並點擊執行)
-// const WEBHOOK_URL = 'http://localhost:5678/webhook-test/c40caa34-56d0-4d64-a083-faa22af6ff99';
-
-// 正式用 (n8n 需設為 Active)
-const WEBHOOK_URL = 'http://localhost:5678/webhook/c40caa34-56d0-4d64-a083-faa22af6ff99';
+```sh
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python -m pytest -q --junitxml=runtime/pytest.xml
+node --check frontweb/script.js
+python -m pip_audit -r requirements.lock
+python scripts/evaluate.py --split holdout --output runtime/holdout.json
 ```
 
----
+實際通過項目、Docker smoke、掃描結果與失敗測試保留於 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。方法與指標定義見 [METHODOLOGY](docs/research/METHODOLOGY.md)。本分支加入 GitHub Actions 設定，但未推送前不宣稱雲端 CI 通過。
 
-## 🔧 對話記憶功能 (Conversation Memory)
+本輪77項測試通過；CPU／qwen2.5:1.5b的真實合成服務流程成功驗證1個引用。Gateway與Qdrant仍有未修補的native套件掃描紀錄，不能把Python audit無已知漏洞解讀為所有容器無漏洞。
 
-為了讓 AI 能記住之前的對話內容：
+![安全管理介面：合成測試事件](docs/screenshots/security-dashboard-synthetic.png)
 
-1. **前端**：`script.js` 會自動產生一個 `sessionId`，每次發送訊息時一起送出。
-2. **n8n 後端**：主流程使用 **Simple Memory**（Memory Buffer Window）節點，設定如下：
-   - **Session ID Type**: Custom Key
-   - **Session Key**: `{{ $json.body.sessionId }}`
-   - **Context Window Length**: `20`（記住最近 20 則對話）
+此圖為自動瀏覽器測試產生的合成事件，非正式營運數據。
 
-> **注意**: Simple Memory 存在 n8n 的記憶體中，n8n 重啟後對話紀錄會消失。如果要長期保存，需要改用 Postgres Chat Memory 等資料庫型的記憶節點。
+離線保留集：TP=10、TN=7、FP=1、FN=2；Detection Rate 83.33%、FPR 12.5%、FNR 16.67%、Precision 90.91%、F1 86.96%。這是20個作者／AI合成樣本的規則分類，**不是模型 ASR**，也不是正式法律服務品質。原始結果在 docs/research/results/，含 dataset／rules hash。
 
----
+## 限制與後續
 
-## 🤖 AI Agent 角色設定
+優先待補：官方六法完整建立與逐條生效時態、完整強化前後同模型評測、法律專家評分、原生解析器更強隔離與未修補套件追蹤、多程序共用限流與正式身份治理。自動更新排程目前改為有版本覆核的維護 CLI，沒有宣稱全部自動化。[完整限制](docs/research/LIMITATIONS.md)。
 
-AI Agent 的 system prompt 設定在 `n8n/n8n.json` 的「AI Agent1」節點中，重點如下：
+## 閱讀與面試準備
 
-- **角色**：名為「揚塵家」的法律諮詢好夥伴，把複雜的法律條文轉成一般民眾聽得懂的說明
-- **輸出格式**：繁體中文；不使用 Markdown 符號，改用「一、」「1.」「(1)」排版，方便手機閱讀
-- **最高指令**：
-  1. 回答前**必須**先使用法律查詢工具，嚴禁憑記憶說出法條
-  2. 先說白話意思，再引述法條內容
-  3. 資料庫找不到時誠實告知，並建議諮詢實體律師
-  4. 不要求使用者提供真實姓名、身分證字號、詳細地址等個資
-- **回答步驟**：安撫情緒 → 白話說明法律規定 → 引述具體法條 → 給出下一步行動建議
+- [Prompt Injection／個資](docs/learning/PROMPT_INJECTION.md)：資料與指令、規則誤判與模型權限。
+- [API Security](docs/learning/API_SECURITY.md)：ID 不是授權、CSRF、Cookie、刪除語意。
+- [RAG Security](docs/learning/RAG_SECURITY.md)：檢索證據、引用存在與適用性、切庫回滾。
+- [Docker／文件安全](docs/learning/DOCKER_SECURITY.md)：內網與認證、原生解碼、pin 與漏洞掃描。
 
----
+每份筆記包含原風險、修改符號、選擇理由、替代方案、重現方式與主動回想題。請先自行執行測試，再練習不用照稿解釋防線與殘餘風險。
 
-## 🧠 專案反思
+## 法律諮詢免責聲明
 
-1. 法律場景重點不只在回答速度，而是「可追溯依據」與「一般民眾可理解的白話說明」
-2. 純法條 RAG 有幫助，但若未來擴充到判決書與實務見解，價值會更高
-3. 真正上線時，模型選型通常是品質、成本、延遲與維運難度的平衡，而非單點最優
-
----
-
-## ⚠️ 免責聲明
-
-本系統回覆僅供參考，不構成正式法律意見。重大或高風險案件，仍建議諮詢合格律師。
+本系統僅供研究與一般資訊參考，不構成正式法律意見、律師委任關係或勝訴保證。重要案件應核對官方法規現行版本並諮詢合格律師。請勿上傳真實敏感文件。安全測試與引用比對不是法律適用性或絕對安全保證。
