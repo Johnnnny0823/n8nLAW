@@ -81,6 +81,17 @@ async def test_context_limit_prevents_silent_truncation():
 
 
 @pytest.mark.asyncio
+async def test_missing_corpus_returns_no_evidence():
+    async def handler(request):
+        if request.url.path == '/api/embed':
+            return httpx.Response(200,json={'embeddings':[[1,0,0]]})
+        return httpx.Response(404,json={'status':{'error':'collection not found'}})
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        pipe=Pipeline(client,'http://ollama','http://qdrant','http://n8n','read','webhook')
+        assert await pipe.retrieve('民法侵權') == []
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('mode',['success','count_mismatch','upload_failure','invalid_source','incomplete'])
 async def test_blue_green_switch_only_after_validation(env, article, mode):
     _, _, store = env

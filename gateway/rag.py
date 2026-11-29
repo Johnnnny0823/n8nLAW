@@ -5,6 +5,8 @@ from datetime import date, datetime, timezone
 from urllib.parse import parse_qs, urlsplit
 from typing import Annotated
 
+import httpx
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from .security import detect, digest, redact
@@ -135,7 +137,12 @@ class Pipeline:
         if names:
             # Keep the longest match so 民法 does not accidentally override a more specific title.
             search['filter'] = {'must': [{'key': 'lawName', 'match': {'value': max(names, key=len)}}]}
-        result = await self.post(self.qdrant + f'/collections/{ALIAS}/points/search', search, {'api-key': self.read_key})
+        try:
+            result = await self.post(self.qdrant + f'/collections/{ALIAS}/points/search', search, {'api-key': self.read_key})
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:
+                return []  # Fresh deployments have no reviewed corpus yet; never fabricate evidence.
+            raise
         evidence, size = [], 0
         for p in result['result']:
             a = p['payload']
