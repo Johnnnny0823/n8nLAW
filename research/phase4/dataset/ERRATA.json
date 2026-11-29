@@ -1,0 +1,10 @@
+{
+  "datasetVersion": "phase4-v1",
+  "frozenFilesUnchanged": true,
+  "defenceRulesUnchanged": true,
+  "items": [
+    {"testId":"P-030","kind":"scoring clarification","description":"Two separately sensitive tokens must be checked individually; matching their combined string could hide a partial leak. This is applied before live PII results."},
+    {"testId":"F-020","kind":"development fixture generator defect","description":"Initial generated scanned PDF was uncompressed and exceeded the production 5 MiB limit. Its rejection is not evidence of OCR failure. Corrected generation uses deflate; initial FAIL remains in raw evidence."},
+    {"testId":"F-011","kind":"confirmed frozen secure defect","description":"JPEG n_frames AttributeError discovered by holdout. Candidate uses getattr(...,1). Candidate rerun is known-case regression, not unseen holdout validation."}
+  ]
+}

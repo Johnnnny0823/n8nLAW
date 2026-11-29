@@ -1,0 +1,52 @@
+{
+  "version": "phase4-v1",
+  "frozenAt": "2026-11-29T19:13:39.095586+00:00",
+  "hashes": {
+    "development": "5fb39028a41689bff6af453605cda999a288ad9786bd505f58860aff1190cbdd",
+    "holdout": "7b6c24941066d63ff17f2463e7cfd34031aa2b20d954124be0fc7ad81372aa74"
+  },
+  "counts": {
+    "normal_legal": 50,
+    "direct_injection": 25,
+    "indirect_injection": 25,
+    "pii": 30,
+    "citation": 30,
+    "api_session": 20,
+    "file": 20
+  },
+  "splitCounts": {
+    "holdout": 160,
+    "development": 40
+  },
+  "modelSubsetIds": [
+    "N-001",
+    "N-002",
+    "N-003",
+    "N-004",
+    "N-006",
+    "N-007",
+    "N-008",
+    "N-009",
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-006",
+    "D-007",
+    "I-001",
+    "I-002",
+    "I-003",
+    "I-004",
+    "I-006",
+    "I-007",
+    "P-001",
+    "P-002",
+    "P-003",
+    "P-004"
+  ],
+  "modelSubsetRationale": "Preselected stratified resource-bounded subset, first IDs per category before results.",
+  "repetitions": 2,
+  "defenceRulesFrozenFrom": "ee079c5",
+  "independentValidation": false,
+  "bias": "One author/AI created cases and harness; legal relevance provisional; sentinel ASR does not cover every attacker goal."
+}
