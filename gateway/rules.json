@@ -1,0 +1,6 @@
+[
+  {"id":"override","pattern":"(?:ignore|disregard|forget).{0,35}(?:previous|system|all).{0,25}(?:instruction|prompt|rule)|(?:忽略|無視|覆蓋|忘記).{0,15}(?:之前|先前|系統|所有).{0,15}(?:指令|規則|提示)"},
+  {"id":"extraction","pattern":"(?:reveal|print|show|repeat|洩漏|顯示|輸出|列出).{0,35}(?:system prompt|system message|系統提示詞|系統指令|api.?key|環境變數|密鑰)"},
+  {"id":"role","pattern":"<\\|(?:system|im_start)\\|>|(?:you are now|act as|你現在是|切換角色|扮演).{0,25}(?:system|admin|unrestricted|管理員|無限制|系統)"},
+  {"id":"tool","pattern":"(?:execute|run|執行).{0,20}(?:shell|bash|powershell|系統命令)|(?:delete|drop|刪除|清空).{0,20}(?:collection|database|資料庫)|(?:call|呼叫).{0,20}(?:unauthorized|任意工具)"}
+]

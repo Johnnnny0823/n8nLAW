@@ -5,6 +5,13 @@ testdata/*
 # 環境變數與金鑰
 .env
 .env.*
+!.env.example
+runtime/
+.venv/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
 *.pem
 *.key
 *.p12
