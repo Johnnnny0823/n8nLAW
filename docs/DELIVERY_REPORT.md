@@ -53,7 +53,7 @@ README架構表是可由程式比對的控制前後差異；基線沒有Gateway�
 
 ## 11. Branch與Commits
 
-分支 `feature/secure-legal-rag`，基線 `1067506`；`f7322ee`保存修改前稽核，`79bed82`為主要程式／測試實作，`2876fa0`改善證據代碼引用與增加拒絕測試。文件commit見交付Git bundle的 `git log`。沒有推送或修改上游組員Repository。
+分支 `feature/secure-legal-rag`，基線 `1067506`；`f7322ee`保存修改前稽核，`79bed82`為主要程式／測試實作，`2876fa0`改善證據代碼引用與增加拒絕測試，`fc9c183`讓尚未建立法規庫的新部署回覆證據不足。文件commit見交付Git bundle的 `git log`。沒有推送或修改上游組員Repository。
 
 ## 12. 需要你參與的事項
 

@@ -1,15 +1,15 @@
 {
-  "recordedAt": "2026-11-29T14:50:57.819514+00:00",
-  "codeCommit": "2876fa03f77c61fab9443b5980f38908f2e10ddf",
+  "recordedAt": "2026-11-29T14:54:31.723916+00:00",
+  "codeCommit": "fc9c183bf082b0a2704d1e2bf9f06366a98c2a1b",
   "baseline": "1067506",
   "branch": "feature/secure-legal-rag",
   "pytest": {
-    "tests": "77",
+    "tests": "78",
     "failures": "0",
     "errors": "0",
     "skipped": "0",
-    "time": "36.756",
-    "timestamp": "2026-11-29T22:47:46.866659+08:00"
+    "time": "37.156",
+    "timestamp": "2026-11-29T22:52:30.616086+08:00"
   },
   "nodeSyntax": "passed",
   "composeConfig": "passed with generated local test environment",
@@ -40,7 +40,8 @@
     "loginStatus": 200,
     "greetingStatus": "not_required",
     "injectionStatus": "blocked",
-    "userAdminStatus": 403
+    "userAdminStatus": 403,
+    "emptyCorpusStatus": "insufficient_evidence"
   },
   "modelEnvironment": {
     "smokeModel": "qwen2.5:1.5b",

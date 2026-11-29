@@ -6,7 +6,7 @@
 
 |類別|指令／方法|實際結果|
 |---|---|---|
-|自動測試|`python -m pytest -q --junitxml=runtime/pytest.xml`|77 passed，0 failures/errors；另有1筆Starlette TestClient棄用警告；包含unit、API、真實PDF子程序、mock RAG/update與2項實際瀏覽器測試|
+|自動測試|`python -m pytest -q --junitxml=runtime/pytest.xml`|78 passed，0 failures/errors；另有1筆Starlette TestClient棄用警告；包含unit、API、真實PDF子程序、mock RAG/update與2項實際瀏覽器測試|
 |語法／Compose|`node --check frontweb/script.js`、`docker compose --env-file runtime/test.env config --quiet`|成功；test.env 為不入 Git 的隨機本機測試值|
 |n8n 匯入／啟用|兩份 JSON import、主流程 publish、restart|固定2.49.8成功；早期2.1.4失敗有記錄，未當成通過|
 |法規資料服務|container_smoke.py，6筆明示合成條文|真實 Qdrant staging／alias／rollback成功；不是官方六法內容驗收|

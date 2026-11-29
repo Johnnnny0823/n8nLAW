@@ -6,6 +6,8 @@
 
 每張 image 用 digest 固定 bytes；這提高重現性，不代表永遠安全。Python requirements.lock 固定 runtime transitives，pip-audit 查已知 advisory，Trivy 包含 OS/native packages。供應鏈攻擊與尚未公布漏洞不會因掃描零結果消失。Pillow 曾在本輪掃描回報修補版本，已升級再測，而非忽略掃描失敗。
 
+更精確地說，這裡固定的是上游FROM映像digest；Gateway與Qdrant衍生映像仍會取建置當日apt安全更新，並非可重建出完全相同bytes的hermetic build。研究結果保存當次掃描映像ID與版本；正式發布應另保存最終image digest／套件清單及更新流程，不能只依本機local tag辨識。
+
 文件副檔名、MIME、magic number 都可被偽造；三者一致仍要實際解析與大小／頁數／像素限制。子程序可被 kill，Linux 再限制 CPU／address space，但與 Gateway 共用容器 UID 和 network，並非強沙箱。若正式接收不可信文件，獨立無網路解析 worker、seccomp／AV 是進一步方案。
 
 可攜預設 CPU，`docker-compose.gpu.yml` 額外要求 NVIDIA GPU；不可為了測試改動使用者既有 Ollama 的公開埠或 volume。管理 override 僅用於設定 editor／下載模型，完成後回到預設 Compose。

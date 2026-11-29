@@ -124,7 +124,7 @@ python scripts/evaluate.py --split holdout --output runtime/holdout.json
 
 實際通過項目、Docker smoke、掃描結果與失敗測試保留於 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。方法與指標定義見 [METHODOLOGY](docs/research/METHODOLOGY.md)。本分支加入 GitHub Actions 設定，但未推送前不宣稱雲端 CI 通過。
 
-本輪77項測試通過；CPU／qwen2.5:1.5b的真實合成服務流程成功驗證1個引用。Gateway與Qdrant仍有未修補的native套件掃描紀錄，不能把Python audit無已知漏洞解讀為所有容器無漏洞。
+本輪78項測試通過；CPU／qwen2.5:1.5b的真實合成服務流程成功驗證1個引用。Gateway與Qdrant仍有未修補的native套件掃描紀錄，不能把Python audit無已知漏洞解讀為所有容器無漏洞。
 
 ![安全管理介面：合成測試事件](docs/screenshots/security-dashboard-synthetic.png)
 
