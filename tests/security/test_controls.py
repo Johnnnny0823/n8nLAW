@@ -77,3 +77,15 @@ def test_checked_citation_not_applicability(article):
         'citations':[{'lawName':'民法','articleNumber':'184','quote':article['text']}]}), [article])
     assert result['citations'][0]['verified'] is True
     assert '不保證' in result['warnings'][0]
+
+
+def test_evidence_reference_returns_canonical_source_text(article):
+    result = verify_generation(json.dumps({'answer':'依民法第184條需確認事實。','citations':['E0']}),[article])
+    assert result['verificationStatus'] == 'verified'
+    assert result['citations'][0]['quote'] == article['text']
+    assert result['citations'][0]['lawName'] == article['lawName']
+
+
+def test_unknown_evidence_reference_is_rejected(article):
+    result = verify_generation(json.dumps({'answer':'依民法第184條分析。','citations':['E7']}),[article])
+    assert result['verificationStatus'] == 'insufficient_evidence'
