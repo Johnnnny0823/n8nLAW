@@ -43,7 +43,8 @@ def main():
             text = '\n'.join(parts)
     else:
         with Image.open(path) as img:
-            if img.format not in ('PNG', 'JPEG') or img.n_frames != 1 or img.width * img.height > 8_000_000:
+            # Pillow JPEG objects have no n_frames attribute; such formats are single-frame.
+            if img.format not in ('PNG', 'JPEG') or getattr(img, 'n_frames', 1) != 1 or img.width * img.height > 8_000_000:
                 raise ValueError('image_structure')
             img.verify()
         with Image.open(path) as img:
