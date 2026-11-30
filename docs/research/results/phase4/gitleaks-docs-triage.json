@@ -1,0 +1,141 @@
+{
+  "findings": [
+    {
+      "file": "docs/research/results/phase4/current-risk-register.json",
+      "line": 77,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/current-risk-register.json",
+      "line": 192,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/current-risk-register.json",
+      "line": 1103,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/current-risk-register.json",
+      "line": 1218,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/fresh-scans.json",
+      "line": 78,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/fresh-scans.json",
+      "line": 193,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/fresh-scans.json",
+      "line": 1104,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/fresh-scans.json",
+      "line": 1219,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/trivy-gateway_candidate.json",
+      "line": 65,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/trivy-gateway_candidate.json",
+      "line": 180,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/trivy-gateway_frozen.json",
+      "line": 65,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    },
+    {
+      "file": "docs/research/results/phase4/trivy-gateway_frozen.json",
+      "line": 180,
+      "rule": "generic-api-key",
+      "commit": "",
+      "classification": "FALSE POSITIVE: official Python image public release-signing fingerprint, not private key material",
+      "secretValuesPrinted": false,
+      "verificationImageId": "sha256:eabc34977c149cc4789702a274957fa25109c20bdfa59be64d5b55a64464c8a1",
+      "officialPythonBaseReference": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "publicSignatureVerificationHistoryConfirmed": true
+    }
+  ],
+  "unresolved": 0,
+  "scope": "No blanket allowlist; each location checked against its historical empty assignments or pinned official image public fingerprint",
+  "publicFingerprintDigests": [
+    "6c3b7674b58d9f7266cd8b823ecf469b0a03d1bf2c8c24df1d0121d8e818f1fa"
+  ]
+}

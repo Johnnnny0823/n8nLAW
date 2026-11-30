@@ -1,12 +1,13 @@
 """Capture selected provenance and one real utilization sample; never dump environment secrets."""
 from datetime import datetime,timezone
-import hashlib,json,platform,subprocess
+import argparse,hashlib,json,platform,subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 def output(args):return subprocess.check_output(args,cwd=ROOT,text=True,encoding='utf-8',errors='replace').strip()
 def main():
-    names=output(['docker','ps','-q','--filter','label=com.docker.compose.project=legal-phase4']).split()
+    parser=argparse.ArgumentParser();parser.add_argument('--project',default='legal-phase4');args=parser.parse_args()
+    names=output(['docker','ps','-q','--filter','label=com.docker.compose.project='+args.project]).split()
     inspected=json.loads(output(['docker','inspect',*names])) if names else []
     services=[]
     for item in inspected:
@@ -19,7 +20,8 @@ def main():
     hardware=output(['powershell','-NoProfile','-Command',
         "[pscustomobject]@{PhysicalMemoryBytes=(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory;Cpu=(Get-CimInstance Win32_Processor | Select-Object -First 1 -ExpandProperty Name)} | ConvertTo-Json -Compress"])
     gpu=output(['nvidia-smi','--query-gpu=name,driver_version,memory.total,memory.used,utilization.gpu','--format=csv,noheader,nounits'])
-    stats=output(['docker','stats','--no-stream','--format','{{json .}}','legal-phase4-ollama-1'])
+    ollama=next(i['Name'].lstrip('/') for i in inspected if i['Config']['Labels'].get('com.docker.compose.service')=='ollama')
+    stats=output(['docker','stats','--no-stream','--format','{{json .}}',ollama])
     result={'timestamp':datetime.now(timezone.utc).isoformat(),'hostPython':platform.python_version(),'os':platform.platform(),
         'hardware':json.loads(hardware),'gpuSample':gpu,'gpuUnits':'MiB total/used, percent utilization',
         'ollamaContainerSample':json.loads(stats),'sampleScope':'One observation during the matched experiment, not peak or exclusive GPU ownership',

@@ -19,6 +19,9 @@ playwright-report/
 
 # Log 與暫存檔
 *.log
+# Only reviewed, anonymized Phase 4 acceptance logs are public evidence.
+!docs/research/results/phase4/*.log
+!docs/research/results/phase4/**/*.log
 *.tmp
 
 # 系統檔

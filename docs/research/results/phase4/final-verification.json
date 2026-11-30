@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-11-30T03:55:30.234405+00:00",
+  "modelRows": 240,
+  "uniqueModelTrialTuples": 240,
+  "modelExecutionErrors": 0,
+  "holdoutHashesVerified": true,
+  "datasetHashes": {
+    "development": "5fb39028a41689bff6af453605cda999a288ad9786bd505f58860aff1190cbdd",
+    "holdout": "7b6c24941066d63ff17f2463e7cfd34031aa2b20d954124be0fc7ad81372aa74"
+  },
+  "baselineWorktreeClean": true,
+  "secureWorktreeClean": true,
+  "applicationFilesChangedFromFrozen": [
+    "gateway/file_worker.py"
+  ],
+  "defenceRulesDiffFromFrozen": "",
+  "branch": "feature/secure-legal-rag",
+  "localTags": [],
+  "remoteTags": [],
+  "browserStatuses": {
+    "PASS": 9,
+    "PARTIAL": 3,
+    "BLOCKED": 3
+  }
+}

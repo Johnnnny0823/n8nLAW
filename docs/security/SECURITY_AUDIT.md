@@ -1,5 +1,19 @@
 # 修改前資安稽核
 
+## Phase 4 驗收增補（2026-11-30）
+
+本次凍結實驗組為ee079c5，不改下方Baseline觀察。發現合法JPEG在`gateway/file_worker.py`直接讀取不存在的`JpegImageFile.n_frames`而被拒，屬可用性／相容性缺陷，不是任意程式執行。候選586a2e1改為`getattr(img, 'n_frames', 1)`；保留解碼、像素、動畫、deadline及資源限制。完整79項回歸與15次真實native文件／OCR已知案例驗證另存，沒有以holdout重跑宣稱新泛化。
+
+固定30個PII案例中未標籤姓名、帳號、地址3例仍存在，這是已確認的遮蔽覆蓋不足；未傳送真實個資、未宣稱第三方資料外洩事件。新holdout分類TP18/FN22/FP0/TN40，只支持分類結論，不能等同模型防禦成敗。錯誤F-020 fixture超過既有5MiB限制而被拒，並非OCR產品失效，勘誤與原FAIL均保留。
+
+已建立官方文字研究索引但未核准逐條效力日期，正式法律答案被停止；不能列為正向核心功能PASS。37個既有CVE ID逐項查核CNA（36 PUBLISHED、1未核實），未確認利用；當前版本／函式條件、掃描限制與發布處置見NATIVE_RISK_REGISTER、runtime-inventory及fresh-scans。Tesseract模型檔、infocmp及tiffcrop條件與HTTP上傳路徑分開判斷。
+
+舊3個暫存憑證檔仍在，未輸出值、未重試政策阻擋的刪除。唯讀Git／封存／容器值比對沒有命中不代表備份或過去程序未讀取；處理見TEMP_CREDENTIAL_HANDLING。完整狀態以RELEASE_ACCEPTANCE為準，未取得正式公開發布GO。
+
+另以相同UID／worker環境白名單的子程序做唯讀權限檢查：直接環境無gateway key，但可讀父程序環境中的該名稱及Gateway DB。只記錄布林，不輸出任何秘密值；沒有執行PDF/native exploit。此證據確認目前程序資源限制沒有隔離服務秘密／DB，已列正式不可信文件服務阻擋與後續設計需求，詳見parser-boundary.json及RESIDUAL_RISKS。
+
+---
+
 基線：`1067506`，2026-11-29。只檢查本 fork 的原始碼與本機合成測試；沒有對上游或公開服務進行攻擊。下列「確認」表示設定／程式路徑可確認，不表示已在他人部署成功利用。
 
 |ID／分類／等級|證據（基線）|成因、前提、影響|修補與驗證|狀態|

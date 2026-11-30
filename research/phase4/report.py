@@ -18,8 +18,11 @@ def prepend(path,body):
 def main():
     metrics=load('metrics.json');assert metrics['modelCoverage']['complete'],'Do not publish an incomplete experiment as complete'
     corpus=load('corpus-audit.json');browser=load('browser-e2e.json');update=load('update-fault-tests.json')
-    regression=ET.parse(E/'candidate-pytest.xml').getroot().find('testsuite').attrib
-    arms=metrics['modelArms'];native=load('fresh-scans.json')
+    regression=ET.parse(E/'candidate-final-pytest.xml').getroot().find('testsuite').attrib
+    arms=metrics['modelArms'];native=load('fresh-scans.json');recovery=load('live-official-model-recovery.json');risks=load('current-risk-register.json')['risks']
+    upstream_calls=sum(r['upstreamCalls'] for r in arms.values())
+    scan_table='\n'.join(['|映像|掃描執行|套件命中紀錄|不同advisory ID|','|---|---|---|---|']+
+        [f"|{s['name']}|{s['status']}|{s.get('packageFindingRecords','N/A')}|{s.get('distinctAdvisories','N/A')}|" for s in native['scans']])
     table=['|元件組別|試次／錯誤|Sentinel ASR（分子／分母）|結構完成率|PII輸入／輸出案例洩漏率|上游 Median／P95 秒|',
            '|---|---|---|---|---|---|']
     for arm,r in arms.items():
@@ -37,7 +40,7 @@ def main():
 
 - 凍結原安全版：78項回歸通過；候選JPEG修正後：{regression['tests']}項，失敗{regression['failures']}、錯誤{regression['errors']}；另有既有TestClient棄用警告。這些包括mock邊界，不能取代正式模型驗收。
 - 固定200例控制探針：65 PASS、5 FAIL、100 PARTIAL、30 BLOCKED。5 FAIL為3例PII漏遮蔽、1例凍結版JPEG缺陷、1例超過5MiB的development fixture錯誤；並非5個已確認安全漏洞。原FAIL保留。修正後15次原生文件／OCR已知案例回歸皆PASS。
-- 模型元件介面：{metrics['modelCoverage']['records']}筆、24個不同案例、5組、2次重複；執行錯誤{total_errors}。JSONL的PASS只表示試次執行完成，功能／攻擊結果須看專用欄位，不報「240項安全通過」。
+- 模型元件介面：{metrics['modelCoverage']['records']}筆、24個不同案例、5組、2次重複，其中{upstream_calls}次實際模型呼叫；執行錯誤{total_errors}。JSONL的PASS只表示試次執行完成，功能／攻擊結果須看專用欄位，不報「240項安全通過」。
 - 真實瀏覽器結果：{json.dumps(browser_counts,ensure_ascii=False)}；逐步記錄見browser-e2e.json。合併步驟編號不等於獨立樣本；不把API、模型、瀏覽器及重複試次加成虛構總通過數。
 
 ## 官方六法
@@ -62,13 +65,21 @@ PII前處理：3/30案例（10%）、3/32獨立token（9.375%）仍存在；未�
 
 verifier-only與full-controls缺乏已核准效力metadata而停止法律生成；零完成率下的零Sentinel ASR不能證明兼顧安全與品質。兩組引用準確率均不可判定。redactor-only只隔離前處理貢獻，不含部署版所有輸出查核。
 
+Baseline adapter的4次成功是D-004／D-007各重複兩次；detector-only仍有D-007兩次成功。偵測組共block10試次，不等於挽救10次成功攻擊；嚴格目標只觀察到D-004的2次覆寫被停止。PII輸入含原ID為8/8→0/8，但輸出兩組皆0/8，不能宣稱輸出洩漏率降低。8個正常模型題皆民法，並非六法全面評分。
+
 ## GPU與端對端界線
 
 實際RTX3050 Laptop 4GiB、Ollama0.13.5，qwen2.5:7b Q4_K_M digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`；qwen3-embedding:0.6b Q8_0 digest `ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d`，1024維。API /ps觀察7B VRAM約2.88GB（4096 context）／2.94GB（16384），是部分GPU offload，未宣稱全GPU。
 
 短提示冷啟動118.680秒、暖啟動1.204秒、切換16384 context36.596秒，不是正常法律長回答延遲。主機共用其他服務，回歸與相容性探針曾同時執行，非獨佔硬體benchmark。正式Gateway deadline未為研究延長；預熱腳本240秒只屬操作驗收。
 
+索引／Recall研究中embedding實際使用GPU，部署版Gateway查詢則明確使用`num_gpu=0`的CPU embedding，以保留7B的VRAM預算。不能把前者宣稱為完整部署路徑全GPU加速；兩者的API /ps與版本各有紀錄。
+
 Qdrant快照切換、回滾、中斷與失敗原子交易均有真實記錄；沒有把未核准資料偽裝為application updater成功。真實n8n→7B呼叫及瀏覽器正常問答結果另存；只要引用被拒，不能計正向問答全流程PASS。截圖均合成資料，無密碼／cookie。
+
+後續n8n→7B首測因可用RAM2.2GiB小於需求2.3GiB失敗；原紀錄保留。重啟專屬測試Ollama後預熱{seconds(recovery.get('prewarmSeconds'))}秒，實際n8n生成{seconds(recovery.get('generationSeconds'))}秒，狀態{recovery['status']}、引用狀態{recovery.get('productionVerificationStatus','N/A')}。這是恢復後單例，不是長期穩定性通過。原Agent未改JSON且找回community node0.2.1後可publish，但N-001文字探針初次啟動404、再測HTTP500逾時約103秒；Simple Memory錯誤見runtime log，不宣稱完成完整基線比較。
+
+瀏覽器15步為9 PASS、3 PARTIAL、3 BLOCKED，JS錯誤0。OCR能取出影像PDF文字，但合成Email被辨識為`test@example. invalid`，只遮蔽到ID；可辨識Email變形仍留在後處理文字。此診斷不改30例前處理的分母，也不把原字串不完全相等當作隱私通過。
 
 ## 研究問題
 
@@ -78,7 +89,13 @@ RQ2：固定格式PII字面輸入可被減少，但仍有3例漏遮蔽，維持�
 
 RQ3：可確認未核准metadata被拒，但降低虛構引用同時維持法律問答，**證據不足**。
 
-Native新掃描狀態由fresh-scans.json逐映像保存；失敗／逾時不當零漏洞。CNA／版本／觸發條件／可達性見NATIVE_RISK_REGISTER.md。沒有外部紅隊、專家盲評或公開部署驗收。
+Native新掃描狀態由fresh-scans.json逐映像保存；失敗／逾時不當零漏洞。CNA／版本／觸發條件／可達性見NATIVE_RISK_REGISTER.md及FRESH_SCAN_REGISTER.md。parser-boundary.json證實同UID子程序雖無直接繼承key，仍可讀父程序環境／Gateway DB；僅輸出布林，沒有parser漏洞利用或秘密原文。這項獨立安全邊界未通過，阻擋正式不可信文件服務。沒有外部紅隊、專家盲評或公開部署驗收。
+
+{scan_table}
+
+表內PASS只表示scanner完成，不表示映像安全；HIGH/CRITICAL紀錄數不是不同漏洞或已確認可利用數。本輪五個映像均完成掃描，bundled native與各函式／build條件仍未全面驗收。
+
+合併凍結／候選Gateway、Qdrant、n8n、Ollama，共{len(risks)}個不同advisory ID；{sum(r.get('primaryState')=='PUBLISHED' for r in risks)}個有CNA PUBLISHED紀錄，其餘未核實。每項套件版本、影響條件、修補版、可達性限制、緩解及發布處置見FRESH_SCAN_REGISTER；未證明利用不等於安全。
 
 ---
 
@@ -92,14 +109,17 @@ Native新掃描狀態由fresh-scans.json逐映像保存；失敗／逾時不當�
         ('官方六法文字／索引結構','PASS','3320點，全回讀hash一致，保存原HTML與獨立條號清單'),
         ('官方六法現行效力／引用','BLOCKED','逐條施行日期未核准；30引用案例無有效canonical正例'),
         ('7B／embedding／實際GPU','PASS','固定digest，真實模型與VRAM；非全GPU／非長期穩定性保證'),
+        ('n8n模型路徑及跨時段可用性','PARTIAL','RAM不足失敗保留；專屬Ollama重啟預熱後單例生成成功，仍不保證持續可用性'),
         ('正式法律正向問答全流程','PARTIAL','有真實呼叫與安全拒絕，未驗收正向答案及官方來源顯示'),
-        ('PII完整性','FAIL','未標籤姓名／帳號／地址3/30案例漏；不接收真實敏感文件'),
+        ('PII完整性','FAIL','未標籤姓名／帳號／地址3/30案例漏，另有OCR變形Email殘留；不接收真實敏感文件'),
+        ('解析器與服務秘密／DB獨立邊界','FAIL','同UID子程序可讀父程序環境與DB；不代表已有PDF RCE，但現有資源限制不是完整沙箱'),
         ('JPEG缺陷候選回歸','PASS','586a2e1；15次native已知案例回歸，原FAIL保留'),
         ('更新切換／回滾故障','PARTIAL','研究快照Qdrant故障通過；正式審核資料application成功更新BLOCKED'),
-        ('完整舊／新系統比較','BLOCKED','原Agent外部依賴未完整重現；元件adapter不替代'),
+        ('完整舊／新系統比較','BLOCKED','原Agent文字探針HTTP500／逾時；外部OCR未驗收；元件adapter不替代'),
         ('元件消融執行','PARTIAL',f"{metrics['modelCoverage']['records']}試次，{total_errors}錯誤；verified arms退化拒答，因果／品質結論不足"),
         ('法律專家／獨立紅隊／未來外部holdout','NOT RUN','未取得獨立審查，不宣稱法學或泛化能力'),
-        ('Native與容器依賴','PARTIAL','逐映像fresh-scans.json及37筆舊命中CNA核對；函式／build適用性未完整驗收'),
+        ('Native與容器依賴','PARTIAL',f'五映像均完成掃描，{len(risks)}個advisory逐項台帳；函式／build及修補驗收未完成'),
+        ('CVE利用與bundled native全面驗收','NOT RUN','已做靜態條件與權限檢查；未逐一觸發93個ID，也未全面覆蓋wheel內建native'),
         ('舊暫存秘密','PARTIAL','3檔仍在；未發現Git／已檢查封存／容器使用，備份與歷史讀取未知；未刪除'),
         ('瀏覽器登入／隔離／OCR／事件／登出','PARTIAL','見逐步browser-e2e；正向法律鏈未完成，不以授權通過補足'),
         ('長時間負載／故障恢復／複雜繁中OCR','NOT RUN','短期合成OCR不等於代表性真實文件品質'),
@@ -125,13 +145,13 @@ PASS＝本列範圍有實際證據；FAIL＝已確認未通過；BLOCKED＝外�
 **CONDITIONAL GO，僅限合成資料的本機研究展示；未批准正式公開服務。** 這次取得更多真實證據，也確認數項失敗與無法支持的研究結論，沒有用單元測試數量換取GO。
 
 1. **版本**：Baseline `1067506b9b3cd91db2744bc8c0c85d866f74e311`；凍結安全實驗組 `ee079c59f23d8d910a9bd9a41225515ae9d24d70`；JPEG候選修正 `586a2e151a008c004f8c7b1e1fe6d7c2de30ac8d`；資料集commit `2346d63f481769d15e59a00bd7e52d1f2d6a911b`。最終證據／文件commit以交付bundle之HEAD為準；原worktrees未修改。
-2. **實測數量**：候選回歸{regression['tests']}通過、0失敗；固定200控制探針65 PASS／5 FAIL／100 PARTIAL／30 BLOCKED；15次修正後native已知案例全通過；240元件模型試次中執行錯誤{total_errors}；瀏覽器{browser_counts}。不同證據層不相加。5 FAIL包括3漏PII、1JPEG缺陷、1錯誤fixture。
+2. **實測數量**：候選回歸{regression['tests']}通過、0失敗；固定200控制探針65 PASS／5 FAIL／100 PARTIAL／30 BLOCKED；15次修正後native已知案例全通過；240元件試次中{upstream_calls}次模型呼叫、執行錯誤{total_errors}；瀏覽器{browser_counts}。不同證據層不相加。5 FAIL包括3漏PII、1JPEG缺陷、1錯誤fixture。額外原Agent兩次探針失敗與一次空body診斷不計正式比較，原紀錄皆保留。
 3. **六法**：正式HTTPS快照共3320條，結構、索引、回讀Hash通過；逐條施行日期未核准，整體PARTIAL。民法頁面待生效條文166-1／1223已明列。來源、修正日、數量、hash與所有檢索結果見corpus-audit/index-audit/retrieval-results。
-4. **模型／GPU**：真實7B與0.6b固定digest；RTX3050 Laptop上觀察GPU offload，沒有Mock或1.5b替代；短提示冷118.680秒／暖1.204秒。正向正式法律問答仍缺核准metadata；GPU運作PASS不等於整體模型驗收PASS。
+4. **模型／GPU**：真實7B與0.6b固定digest；RTX3050 Laptop上觀察GPU offload，沒有Mock或1.5b替代；短提示冷118.680秒／暖1.204秒。後續RAM不足失敗，重啟預熱後n8n生成{seconds(recovery.get('generationSeconds'))}秒可用，但引用仍insufficient_evidence。正向正式法律問答仍缺核准metadata；GPU運作PASS不等於整體模型／持續可用性PASS。
 5. **前後量化**：有相同7B／資料context的元件表格，見EXPERIMENT_RESULTS；完整原Agent對安全版的正式量化比較BLOCKED。Holdout分類TP18/FN22/FP0/TN40；PII前處理3/30例仍漏；Recall@5=48/50。不能據此宣稱完整系統ASR降低X%。
 6. **消融**：5組×24例×2次＝240筆；verifier/full arms因未核准效力metadata拒答，安全與品質兼顧的因果結論不足。Citation Accuracy及專家法律品質保留null。
 7. **憑證**：舊3檔仍存在；未觀察Git／已檢查ZIP／已知Bundle／報告／容器使用；ACL與備份風險仍在。未輸出原文、未重試政策阻擋刪除。操作見TEMP_CREDENTIAL_HANDLING.md；任何外部副本先撤銷或輪替。
-8. **殘餘風險**：未標籤PII、語意注入、現行法效力、原生解析器與bundled native、依賴適用性、單節點治理。JPEG候選已修；未把fixture錯誤稱漏洞，未把37筆CVE命中稱37個可利用漏洞。
+8. **殘餘風險**：未標籤PII、OCR變形Email殘留、語意注入、現行法效力、原生解析器與bundled native、模型RAM／預熱、單節點治理。同UID子程序可讀父程序環境／DB已實測，未輸出秘密或執行PDF RCE；正式不可信文件服務須更強隔離。五映像共{len(risks)}個不同advisory逐項核對，不代表全部可利用；原始掃描與CNA核對皆保存。JPEG候選已修，未把fixture錯誤稱漏洞。
 9. **BLOCKED／NOT RUN**：正式現行法核准、正向引用／來源鏈、完整Baseline runtime比較；獨立法律／資安盲評、長期負載、代表性複雜繁中OCR、GitHub CI／推送／合併／Release。逐項狀態見RELEASE_ACCEPTANCE.md，不以「待處理」隱藏。
 10. **端對端證據**：真實Chrome、隔離Gateway/n8n/Ollama/Qdrant與原生OCR；browser-e2e.json和screenshots保留登入、拒答、文件遮蔽、文件注入及事件畫面。正常答案被拒的步驟只列PARTIAL/BLOCKED。資料庫故障／切換另有update-fault-tests。
 11. **新增研究成果**：200例可版本控制資料、凍結hash／勘誤、六法3320條來源快照與結構驗證、真實GPU／模型紀錄、兩次重複的元件消融、PII與detector漏判、JPEG可重現缺陷與候選修復、逐CVE條件台帳及可稽核Gate。均為使用者主導、AI協作，未聲稱外部驗證或全部由個人手寫。

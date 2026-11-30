@@ -1,0 +1,38 @@
+{
+  "scope": "Post-restart operator prewarm and same official Civil184 n8n/7B component; prior memory failure retained",
+  "operatorRestartedOnly": "legal-phase4 Ollama",
+  "userRequestDeadlineChanged": false,
+  "prewarmDeadlineSeconds": 240,
+  "beforeModels": {
+    "models": []
+  },
+  "prewarmHttpStatus": 200,
+  "prewarmSeconds": 60.77448064800046,
+  "generationSeconds": 61.45226087300034,
+  "rawModelOutput": "{\n  \"answer\": \"民法第184條規定，因故意或過失不法侵害他人之權利者，負損害賠償責任。故意以背於善良風俗之方法加損害於他人者亦同。此外，違反保護他人之法律致生損害於他人者，亦應負賠償責任，但能證明其行為無過失者除外。\",\n  \"citations\": [\"E0\"]\n}",
+  "productionVerificationStatus": "insufficient_evidence",
+  "status": "PARTIAL",
+  "runningModels": {
+    "models": [
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "size": 5796997120,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-30T03:53:23.261546953Z",
+        "size_vram": 3283275776,
+        "context_length": 16384
+      }
+    ]
+  }
+}

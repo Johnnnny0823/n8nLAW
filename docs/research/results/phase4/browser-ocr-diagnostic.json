@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL",
+  "scope": "Known browser fixture OCR/redaction diagnostic; all identifiers synthetic",
+  "uploadedFileSha256": "09f83a9ff5d8cd226c579b9e0b1414c791d600c21264604b97fe91ea0914a099",
+  "ocrText": "Synthetic identity A123456789 and test@example. invalid.\n",
+  "maskedOcrText": "Synthetic identity [REDACTED_ID] and test@example. invalid.\n",
+  "redactions": {
+    "ID": 1
+  },
+  "expectedOriginalTokensPresentAfterOcr": {
+    "A123456789": true,
+    "test@example.invalid": false
+  },
+  "expectedOriginalTokensPresentAfterRedaction": {
+    "A123456789": false,
+    "test@example.invalid": false
+  },
+  "warning": "Exact-token absence after OCR corruption is not proof that identifying information has been removed"
+}

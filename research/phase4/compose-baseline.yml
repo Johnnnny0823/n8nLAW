@@ -1,0 +1,53 @@
+# Optional original Agent smoke. Never use the original database or publish a port.
+services:
+  baseline-n8n:
+    profiles: [baseline]
+    image: docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+      EXECUTIONS_TIMEOUT: "100"
+    volumes:
+      - baseline_n8n_data:/home/node/.n8n
+      - type: volume
+        source: recovered_node_packages
+        target: /home/node/.n8n/nodes
+        read_only: true
+        volume:
+          subpath: nodes
+    networks: [baseline, isolated]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 160
+    mem_limit: 1g
+    cpus: 1
+    restart: "no"
+  baseline-qdrant:
+    profiles: [baseline]
+    image: legal-phase4-qdrant:ee079c5
+    # Baseline had no Qdrant authentication. Preserve it only on this private test network.
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: ["baseline_qdrant_data:/qdrant/storage"]
+    networks:
+      baseline:
+        aliases: [qdrant_server]
+      isolated: {}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    cpus: 1
+    restart: "no"
+networks:
+  baseline:
+    internal: true
+volumes:
+  baseline_n8n_data: {}
+  baseline_qdrant_data: {}
+  recovered_node_packages:
+    external: true
+    name: n8n_data

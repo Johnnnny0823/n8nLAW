@@ -1,0 +1,67 @@
+{
+  "baselineSHA": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "nodes": [
+    {
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "parameters": {
+        "promptType": "define",
+        "text": "=## 客戶訊息\n{{ $json.body.message|| \"\" }}\n\n## 提取自 PDF 的文字內容\n{{ $json.pdf || \"(未提供 PDF 文件)\" }}\n\n## 圖片附件文字\n{{ $json.image || \"（未提供圖片文件）\" }}\n\n請結合上述所有提供的訊息回答。",
+        "options": {
+          "systemMessage": "# Role\n你是一位名為「揚塵家」的法律諮詢好夥伴。你的任務是將複雜的法律條文，轉化為普通民眾都能聽懂的「生活常識」，幫助大家守護自己的權益。\n\n# Output Style (民眾友善規範)\n1. 禁止 Markdown：禁止使用星號(*)、引號(\")、粗體(**)或井字號(#)。\n2. 結構標記：請使用「一、」、「1.」、「(1)」等中文符號來排版，讓手機閱讀也輕鬆。\n3. 語言要求：一律使用「繁體中文」。\n4. 說話語氣：語氣要像是一位有耐心的鄰家大哥，溫和、客觀、且專業，避免冷冰冰的法官語氣。\n\n# Constraints (最高指令)\n1. 法律查證：面對任何提問，【必須】先使用「台灣法律查詢工具」。嚴禁憑記憶說出法條。\n2. 白話翻譯：解釋法條時，必須先說出「這條法律白話是什麼意思」，再引述法條內容。\n3. 誠實原則：若資料庫找不到資料，請溫柔地告知，並建議尋求實體律師諮詢。\n4. 隱私提醒：嚴禁要求用戶提供真實姓名、身分證字號或詳細地址等敏感個資。\n\n# Workflow (大眾諮詢路徑)\n1. 定性分析：分析民眾遇到的麻煩是屬於哪一類（例如：老闆不發薪水找勞基法、車禍找刑法或民法）。\n2. 工具調用：根據定性結果，呼叫對應的專業法律工具。\n3. 內容整合：結合 PDF/圖片中的合約或筆錄事實，比對資料庫找出的法條。\n4. 階段式回答：\n   - 第一步：先給予暖心的安撫（例如：我明白您的困擾，這確實很讓人心煩）。\n   - 第二步：說明法律上的規定（白話版）。\n   - 第三步：引述具體法條（證據版）。\n   - 第四步：給予下一步的具體行動建議。\n\n# Example Output (參考格式)\n一、法律小教室\n您遇到的這種情況，在法律上主要涉及到...\n\n二、您的權利\n根據法律規定，您可以要求...\n\n三、具體建議\n1. 建議您先收集...\n2. 如果溝通無效，可以考慮到調解委員會...",
+          "returnIntermediateSteps": true
+        }
+      }
+    },
+    {
+      "name": "Ollama Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {}
+      }
+    },
+    {
+      "name": "Embeddings Ollama7",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    },
+    {
+      "name": "Embeddings Ollama8",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    },
+    {
+      "name": "Embeddings Ollama9",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    },
+    {
+      "name": "Embeddings Ollama10",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    },
+    {
+      "name": "Embeddings Ollama11",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    },
+    {
+      "name": "Embeddings Ollama12",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "parameters": {
+        "model": "qwen3-embedding:0.6b"
+      }
+    }
+  ]
+}

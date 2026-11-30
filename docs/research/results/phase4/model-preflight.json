@@ -1,0 +1,168 @@
+{
+  "timestamp": "2026-11-29T19:14:48.660672+00:00",
+  "model": "qwen2.5:7b",
+  "embedding": "qwen3-embedding:0.6b",
+  "scope": "Dedicated legal-phase4 Ollama; shared model volume read-only; no mock or small-model fallback",
+  "runs": [
+    {
+      "label": "cold_4096",
+      "seconds": 118.68020670400074,
+      "response": "模型驗收",
+      "loadDurationNs": 109692311746,
+      "promptTokens": 45,
+      "outputTokens": 4,
+      "modelDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "runningModels": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 5092354048,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T19:46:44.63579381Z",
+            "size_vram": 2880622592,
+            "context_length": 4096
+          }
+        ]
+      }
+    },
+    {
+      "label": "warm_4096",
+      "seconds": 1.2039833260005253,
+      "response": "模型驗收",
+      "loadDurationNs": 531062126,
+      "promptTokens": 45,
+      "outputTokens": 4,
+      "modelDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "runningModels": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 5092354048,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T19:46:46.503059481Z",
+            "size_vram": 2880622592,
+            "context_length": 4096
+          }
+        ]
+      }
+    },
+    {
+      "label": "secure_context_16384",
+      "seconds": 36.59621008300019,
+      "response": "模型驗收",
+      "loadDurationNs": 35368978455,
+      "promptTokens": 45,
+      "outputTokens": 4,
+      "modelDigest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "runningModels": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 5796997120,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T19:47:22.308005154Z",
+            "size_vram": 2936391680,
+            "context_length": 16384
+          }
+        ]
+      }
+    }
+  ],
+  "serverVersion": {
+    "version": "0.13.5"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "qwen2.5:1.5b",
+        "model": "qwen2.5:1.5b",
+        "modified_at": "2026-11-09T05:53:27.878113404Z",
+        "size": 986061892,
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M"
+        }
+      },
+      {
+        "name": "qwen3-embedding:0.6b",
+        "model": "qwen3-embedding:0.6b",
+        "modified_at": "2025-12-27T09:53:19.297751875Z",
+        "size": 639150858,
+        "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "595.78M",
+          "quantization_level": "Q8_0"
+        }
+      },
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "modified_at": "2025-12-27T09:50:26.685802304Z",
+        "size": 4683087332,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "embeddingResult": {
+    "dimensions": 1024,
+    "seconds": 5.3462927370001125
+  },
+  "gpuObserved": true,
+  "status": "PASS"
+}

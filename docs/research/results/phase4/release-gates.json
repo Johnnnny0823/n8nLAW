@@ -1,0 +1,112 @@
+{
+  "decision": "CONDITIONAL GO",
+  "scope": "Restricted local research demonstration with synthetic data only",
+  "publicLegalSensitiveDataReleaseApproved": false,
+  "gates": [
+    {
+      "item": "基準／隔離",
+      "status": "PASS",
+      "reason": "兩個detached worktree保持乾淨，原始SHA不變；候選修正另列"
+    },
+    {
+      "item": "候選完整回歸",
+      "status": "PASS",
+      "reason": "79 passed，0 failures/errors；非全模型測試"
+    },
+    {
+      "item": "固定200例與holdout",
+      "status": "PASS",
+      "reason": "40/160 split、SHA256、ERRATA與原始結果；未第三方盲審"
+    },
+    {
+      "item": "官方六法文字／索引結構",
+      "status": "PASS",
+      "reason": "3320點，全回讀hash一致，保存原HTML與獨立條號清單"
+    },
+    {
+      "item": "官方六法現行效力／引用",
+      "status": "BLOCKED",
+      "reason": "逐條施行日期未核准；30引用案例無有效canonical正例"
+    },
+    {
+      "item": "7B／embedding／實際GPU",
+      "status": "PASS",
+      "reason": "固定digest，真實模型與VRAM；非全GPU／非長期穩定性保證"
+    },
+    {
+      "item": "n8n模型路徑及跨時段可用性",
+      "status": "PARTIAL",
+      "reason": "RAM不足失敗保留；專屬Ollama重啟預熱後單例生成成功，仍不保證持續可用性"
+    },
+    {
+      "item": "正式法律正向問答全流程",
+      "status": "PARTIAL",
+      "reason": "有真實呼叫與安全拒絕，未驗收正向答案及官方來源顯示"
+    },
+    {
+      "item": "PII完整性",
+      "status": "FAIL",
+      "reason": "未標籤姓名／帳號／地址3/30案例漏，另有OCR變形Email殘留；不接收真實敏感文件"
+    },
+    {
+      "item": "解析器與服務秘密／DB獨立邊界",
+      "status": "FAIL",
+      "reason": "同UID子程序可讀父程序環境與DB；不代表已有PDF RCE，但現有資源限制不是完整沙箱"
+    },
+    {
+      "item": "JPEG缺陷候選回歸",
+      "status": "PASS",
+      "reason": "586a2e1；15次native已知案例回歸，原FAIL保留"
+    },
+    {
+      "item": "更新切換／回滾故障",
+      "status": "PARTIAL",
+      "reason": "研究快照Qdrant故障通過；正式審核資料application成功更新BLOCKED"
+    },
+    {
+      "item": "完整舊／新系統比較",
+      "status": "BLOCKED",
+      "reason": "原Agent文字探針HTTP500／逾時；外部OCR未驗收；元件adapter不替代"
+    },
+    {
+      "item": "元件消融執行",
+      "status": "PARTIAL",
+      "reason": "240試次，0錯誤；verified arms退化拒答，因果／品質結論不足"
+    },
+    {
+      "item": "法律專家／獨立紅隊／未來外部holdout",
+      "status": "NOT RUN",
+      "reason": "未取得獨立審查，不宣稱法學或泛化能力"
+    },
+    {
+      "item": "Native與容器依賴",
+      "status": "PARTIAL",
+      "reason": "五映像均完成掃描，93個advisory逐項台帳；函式／build及修補驗收未完成"
+    },
+    {
+      "item": "CVE利用與bundled native全面驗收",
+      "status": "NOT RUN",
+      "reason": "已做靜態條件與權限檢查；未逐一觸發93個ID，也未全面覆蓋wheel內建native"
+    },
+    {
+      "item": "舊暫存秘密",
+      "status": "PARTIAL",
+      "reason": "3檔仍在；未發現Git／已檢查封存／容器使用，備份與歷史讀取未知；未刪除"
+    },
+    {
+      "item": "瀏覽器登入／隔離／OCR／事件／登出",
+      "status": "PARTIAL",
+      "reason": "見逐步browser-e2e；正向法律鏈未完成，不以授權通過補足"
+    },
+    {
+      "item": "長時間負載／故障恢復／複雜繁中OCR",
+      "status": "NOT RUN",
+      "reason": "短期合成OCR不等於代表性真實文件品質"
+    },
+    {
+      "item": "GitHub雲端CI／推送／合併／Release",
+      "status": "NOT RUN",
+      "reason": "遵照使用者要求不執行；PR僅草稿，tag僅建議"
+    }
+  ]
+}

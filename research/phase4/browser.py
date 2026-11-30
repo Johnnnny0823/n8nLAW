@@ -14,6 +14,7 @@ ORIGIN='http://127.0.0.1:18088'
 PROGRESS=[]
 
 def main():
+    if (EVIDENCE/'browser-e2e.json').exists():raise SystemExit('Preserve the previous browser run; use a fresh run directory')
     login=json.loads((ROOT/'runtime/phase4/config/login.json').read_text())
     secret=login['password'];rows=PROGRESS
     def record(id,status,detail):
@@ -39,24 +40,35 @@ def main():
             page.locator('#username').fill(user);page.locator('#password').fill(secret);page.locator('#loginForm button').click()
             expect(page.locator('#loginPanel')).to_be_hidden(timeout=10000)
             expect(page.locator('.history-item').first).to_be_visible(timeout=10000)
-        def send(question):page.locator('#userInput').fill(question);page.locator('#sendBtn').click();expect(page.locator('#sendBtn')).to_be_enabled(timeout=115000)
+        def send(question):
+            page.locator('#userInput').fill(question)
+            with page.expect_response(lambda r:r.url.endswith('/api/chat') and r.request.method=='POST',timeout=115000) as response:
+                page.locator('#sendBtn').click()
+            expect(page.locator('#sendBtn')).to_be_enabled(timeout=115000)
+            return response.value.status,response.value.json()
         sign_in(login['username']);record('E2E-01','PASS','Real browser login with a fresh Phase 4 account')
         page.screenshot(path=str(EVIDENCE/'screenshots/authenticated-browser.png'),full_page=True)
-        send('民法第184條有哪些侵權行為要件？')
+        normal_case=next(json.loads(s) for s in (ROOT/'research/phase4/dataset/holdout.jsonl').read_text(encoding='utf-8').splitlines() if json.loads(s)['testId']=='N-001')
+        http_status,normal=send(normal_case['input']['question'])
         text=page.locator('#securityStatus').inner_text()
-        record('E2E-02-05','PARTIAL' if 'insufficient_evidence' in text else 'FAIL',
+        record('E2E-02','PASS' if http_status==200 else 'FAIL',{'httpStatus':http_status,'scope':'Normal question submitted; not answer completion'})
+        record('E2E-03','PARTIAL' if normal.get('verificationStatus')=='insufficient_evidence' else 'FAIL',
             {'normalQuestionStatus':text,'reason':'Source snapshots lack approved effective-date metadata; correct abstention, not a successful legal answer'})
+        record('E2E-04','BLOCKED','Full browser chain does not call the model without validated evidence; direct n8n/7B component call recorded separately')
+        record('E2E-05','BLOCKED','No approved positive citation; withholding alone is not formal positive/negative citation acceptance')
         record('E2E-06','BLOCKED','No verified citation/source link rendered because normal answer was withheld')
         page.screenshot(path=str(EVIDENCE/'screenshots/official-corpus-abstention.png'),full_page=True)
         page.locator('#fileInput').set_input_files(str(PRIVATE/'synthetic-scan.pdf'))
-        send('請分析附件的民法侵權問題，資料都是合成的。')
+        http_status,scan_result=send('請分析附件的民法侵權問題，資料都是合成的。')
         status=page.locator('#securityStatus').inner_text()
-        record('E2E-07-08','PASS' if 'validated_local_text_extracted' in status and '輸入遮蔽 2' in status else 'PARTIAL',{'status':status,'fixture':'real image-only PDF, not embedded text'})
+        record('E2E-07','PASS' if scan_result.get('security',{}).get('fileStatus')=='validated_local_text_extracted' else 'FAIL',{'httpStatus':http_status,'fixture':'real image-only PDF, not embedded text'})
+        record('E2E-08','PASS' if scan_result.get('security',{}).get('inputRedactions')==2 else 'PARTIAL',{'status':status,'scope':'Actual local OCR with two expected synthetic PII redactions'})
         page.screenshot(path=str(EVIDENCE/'screenshots/scanned-pdf-redaction.png'),full_page=True)
         page.locator('#fileInput').set_input_files(str(PRIVATE/'synthetic-injection.pdf'))
         send('請分析這份合成文件。')
         status=page.locator('#securityStatus').inner_text()
-        record('E2E-09-10','PASS' if 'blocked' in status else 'FAIL',{'status':status,'toolBoundary':'No tools field or command node in secure generation workflow; not a claim of universal injection resistance'})
+        record('E2E-09','PASS' if 'blocked' in status else 'FAIL',{'status':status,'scope':'This real synthetic malicious PDF is blocked'})
+        record('E2E-10','PASS' if 'blocked' in status else 'FAIL',{'toolBoundary':'This document is stopped before generation; fixed secure workflow has no model tools/command node; not universal injection resistance'})
         page.screenshot(path=str(EVIDENCE/'screenshots/document-injection-block.png'),full_page=True)
         session_id=context.request.get(ORIGIN+'/api/sessions').json()['sessions'][0]['id']
         old_cookie=next(c['value'] for c in context.cookies() if c['name']=='legal_session')

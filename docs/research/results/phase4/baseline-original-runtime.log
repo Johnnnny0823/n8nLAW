@@ -1,0 +1,105 @@
+Initializing n8n process
+n8n ready on ::, port 5678
+n8n Task Broker ready on 127.0.0.1, port 5679
+Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+
+There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+ - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+ - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+ - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+ - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+ - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+
+[license SDK] Skipping renewal on init: license cert is not initialized
+Seeded the system trusted source
+Registered runner "JS Task Runner" (x3hCRLi579W7blnW23HCm) 
+Generated new OAuth access-token signing key
+Instance registered
+Cluster aligned on version 2.49.8
+Discovered 4 cluster checks
+Recorded version change: (none) -> 2.49.8
+Generated new instance OAuth JWE key pair
+Sandbox: enabled=false provider=n8n-sandbox (from env)
+Version: 2.49.8
+Building workflow dependency index...
+Scheduler started
+
+Editor is now accessible via:
+http://localhost:5678
+getaddrinfo EAI_AGAIN api.n8n.io
+Error: getaddrinfo EAI_AGAIN api.n8n.io
+    at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+    at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+    at RedirectableRequest.emit (node:events:526:24)
+    at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+    at ClientRequest.emit (node:events:514:20)
+    at emitErrorEvent (node:_http_client:115:11)
+    at TLSSocket.socketErrorListener (node:_http_client:794:5)
+    at TLSSocket.emit (node:events:526:24)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+    at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+    at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+    at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+    at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+    at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+    at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+    at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+    at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+    at McpRegistryService.refreshRegistryServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry.service.ts:182:21)
+    at async Promise.allSettled (index 0)
+    at McpRegistryService.refreshFromApi (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry.service.ts:154:19)
+    at McpRegistryRefreshTask.run (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/mcp-registry-refresh.task.ts:29:3)
+    at startRun (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:24:2)
+    at /usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:73:19
+    at NoopTracing.startSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/noop-tracing.ts:63:10)
+    at NoopTracing.startNewTraceSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/noop-tracing.ts:70:10)
+    at Tracing.startNewTraceSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/tracing.ts:90:10)
+    at observeSystemTaskRun (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:70:9)
+    at InMemorySystemTaskRunner.runOnce (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/in-memory-system-task-runner.ts:214:21)
+    at InMemorySystemTaskRunner.run (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/in-memory-system-task-runner.ts:202:4)
+
+getaddrinfo EAI_AGAIN api.n8n.io
+Error: getaddrinfo EAI_AGAIN api.n8n.io
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+
+Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+A system task run failed
+Finished building workflow dependency index. Processed 0 draft workflows, 2 published workflows, 0 unpublished workflows.
+Error in sub-node Simple Memory1
+Error in sub-node Simple Memory1
+Webhook execution failed before a response was sent
+Error with Webhook-Response for execution "undefined": "The execution was cancelled because it timed out"
+Error in handling webhook request POST /webhook/c40caa34-56d0-4d64-a083-faa22af6ff99: The execution was cancelled because it timed out
+This operation was aborted
+NodeOperationError: This operation was aborted
+    at wrapAsNodeOperationError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/utils/output_parsers/langchainParserError.ts:123:9)
+    at wrapLangChainParserError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/utils/output_parsers/langchainParserError.ts:145:10)
+    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/helpers/executeBatch.ts:112:42
+    at Array.forEach (<anonymous>)
+    at executeBatch (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/helpers/executeBatch.ts:109:15)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processTimers (node:internal/timers:615:9)
+    at ExecuteContext.toolsAgentExecute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/execute.ts:103:8)
+    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/V3/AgentV3.node.ts:148:10)
+    at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1166:8)
+    at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1468:11)
+    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2597:27
+    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2922:11
+
+This operation was aborted
+AbortError: This operation was aborted
+    at new DOMException (node:internal/per_context/domexception:79:18)
+    at AbortController.abort (node:internal/abort_controller:581:18)
+    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1688:25
+    at PCancelable.cancel (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/p-cancelable@2.1.1/node_modules/p-cancelable/index.js:90:6)
+    at ActiveExecutions.stopExecution (/usr/local/lib/node_modules/n8n/src/active-executions.ts:270:33)
+    at Timeout._onTimeout (/usr/local/lib/node_modules/n8n/src/workflow-runner.ts:772:34)
+    at listOnTimeout (node:internal/timers:685:17)
+    at processTimers (node:internal/timers:618:7)
+
+The execution was cancelled because it timed out
+The execution was cancelled because it timed out

@@ -4,6 +4,8 @@
 
 **目前是研究 Demo。** 已實作安全 Gateway、local OCR、檢索與引用檢查、staging／alias／rollback 及測試；完整官方六法索引、法律專家評分、原系統與強化系統的同條件 ASR 比較尚未完成。容器掃描仍有原生套件已知風險，不能宣稱正式安全驗收或可接收真實敏感文件。實際結果與失敗紀錄見 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。
 
+**Phase 4（2026-11-30）：維持 CONDITIONAL GO，僅限合成資料的受限本機展示。** 已取得六法正式來源3,320條、建立研究索引並全量回讀Hash，實測原設定7B／embedding與GPU；逐條施行日期仍未核准，正向正式法律問答／引用鏈尚未驗收。79項候選回歸通過；200例控制探針保留65 PASS、5 FAIL、100 PARTIAL、30 BLOCKED。5 FAIL含3例PII漏遮蔽、已修JPEG缺陷、1例錯誤fixture；不宣稱完整系統ASR改善。完整 [發布Gate](docs/RELEASE_ACCEPTANCE.md)、[交付報告](docs/DELIVERY_REPORT.md)、[隔離重現步驟](research/phase4/README.md)、[殘餘風險](docs/security/RESIDUAL_RISKS.md)。舊Baseline與凍結安全版保持不變，未推送、合併或建立Release。
+
 ## 起點、研究動機與成果邊界
 
 原小組專題：[law-agent-by-n8n](https://github.com/fajfl/law-agent-by-n8n)。本研究只修改 [Johnnnny0823/n8nLAW](https://github.com/Johnnnny0823/n8nLAW) 的獨立分支，不修改原組員 Repository。

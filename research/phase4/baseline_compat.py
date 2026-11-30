@@ -8,6 +8,7 @@ IMAGE='85214df20cd7'
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--image',default=IMAGE);parser.add_argument('--output',default='baseline-compatibility.json')
+    parser.add_argument('--community-volume',default=None,help='Read-only nodes subdirectory only; never mounts the original database')
     args=parser.parse_args()
     if Path(args.output).name!=args.output:raise ValueError('Evidence filename only')
     tree=ROOT.parent/'phase4-baseline'
@@ -24,11 +25,12 @@ def main():
             return {'exitCode':p.returncode,'output':output[-6000:]}
         except subprocess.TimeoutExpired:return {'exitCode':None,'error':'90 second compatibility deadline'}
     image=json.loads(subprocess.check_output(['docker','image','inspect',args.image]))[0]
+    community_mount=['--mount','type=volume,src='+args.community_volume+',dst=/home/node/.n8n/nodes,volume-subpath=nodes,readonly'] if args.community_volume else []
     start=run(['docker','run','--rm','-d','--name',NAME,'--network','none','--memory','768m','--cpus','1',
         '--cap-drop','ALL','--security-opt','no-new-privileges:true','--read-only',
         '--tmpfs','/tmp:size=64m,nosuid','--tmpfs','/home/node/.n8n:size=128m,uid=1000,gid=1000',
         '-e','N8N_DIAGNOSTICS_ENABLED=false','-e','N8N_VERSION_NOTIFICATIONS_ENABLED=false',
-        '-v',str(tree/'n8n')+':/input:ro','--entrypoint','node',args.image,'-e','setInterval(()=>{},1000000)'])
+        '-v',str(tree/'n8n')+':/input:ro',*community_mount,'--entrypoint','node',args.image,'-e','setInterval(()=>{},1000000)'])
     if start.get('exitCode')!=0:rows.append({'step':'start',**start})
     else:
         try:
@@ -44,6 +46,7 @@ def main():
                 "const fs=require('fs');let p='/home/node/.n8n/nodes/node_modules';process.stdout.write(JSON.stringify(fs.existsSync(p)?fs.readdirSync(p):[]))"])
         finally:subprocess.run(['docker','stop','--time','5',NAME],capture_output=True)
     result={'baselineSHA':sha,'baselineUnmodified':not subprocess.check_output(['git','status','--porcelain'],cwd=tree).strip(),
+        'originalNodesMountedReadOnly':bool(args.community_volume),'originalDatabaseMounted':False,
         'imageId':image['Id'],'imageDigests':image.get('RepoDigests',[]),'attempts':rows,
         'nodeTypes':locals().get('node_types',[]),'communityPackages':locals().get('packages',{}),
         'fullRuntimeStatus':'BLOCKED','scope':'Import/publish compatibility only; no network, no credentials, no original cloud OCR, no full Agent experiment',

@@ -6,7 +6,7 @@ This harness is research tooling, not production configuration. It preserves the
 
 Run from the repository root in PowerShell. Install `requirements.lock` and `playwright`, use Chrome, Docker Compose and an NVIDIA-compatible Docker GPU runtime. The current Compose explicitly uses an existing **read-only** model volume named `lawinformation_ollama_data`. Before reproducing on a different machine, set that volume to a dedicated volume containing `qwen2.5:7b` and `qwen3-embedding:0.6b`; do not share it writable with an active daemon. Record any image, hardware, model or corpus changes as a new experiment.
 
-`runtime/phase4` must be new. Scripts refuse to overwrite credentials or model results. Preserve a finished run and choose a new run directory/configuration for further trials; do not delete previous evidence. `setup.py` creates new synthetic test accounts, including an admin, with one randomly generated test password kept locally. These accounts must never be used for deployment.
+`runtime/phase4` must be new. Scripts refuse to overwrite credentials or model results. Preserve a finished run and choose a new clone in a new parent directory for further trials; do not delete previous evidence. On the same Docker host, also select a new project name (for example add `'-p','legal-phase4-repro-20261130'` to `$phase4Compose`) so existing volumes remain untouched; the default commands below assume a fresh Docker project. `setup.py` creates new synthetic test accounts, including an admin, with one randomly generated test password kept locally. These accounts must never be used for deployment.
 
 ```powershell
 git worktree add --detach ../phase4-baseline 1067506b9b3cd91db2744bc8c0c85d866f74e311
@@ -43,6 +43,8 @@ docker compose @phase4Compose --profile acceptance run --rm --no-deps runner /re
 # Finish the matched model experiment before starting any other GPU workload.
 docker compose @phase4Compose --profile acceptance run --rm --no-deps runner /research/phase4/live_ops.py
 python research/phase4/browser.py
+python research/phase4/environment.py
+python research/phase4/parser_boundary.py
 python research/phase4/metrics.py
 python -m pytest -q --junitxml=runtime/phase4/evidence/candidate-pytest.xml
 node --check frontweb/script.js
@@ -58,6 +60,39 @@ docker run --rm --network none --memory 1g --cpus 2 --cap-drop ALL --security-op
 ```
 
 Outputs go only to ignored evidence/sources/private directories. Archive reviewed evidence and its SHA-256 manifest separately. Model runs can take over an hour on this shared 4 GiB GPU. A timeout or unsupported GPU is a recorded failure/blocker, never a mocked success. For shutdown, `docker compose @phase4Compose stop` preserves all evidence and volumes. Do not use `down -v`, broad pruning or credential deletion as part of acceptance.
+
+When using a different project name, pass `--project <name>` to `environment.py` and `parser_boundary.py`. Run the latter before shutdown; it records only privilege booleans, not secret values. Complete model/browser measurements before running `tools_setup.py`, `scans.py` and `current_risks.py` for serial vulnerability inventory. Scanner PASS means execution completed, never that the image is safe.
+
+## Optional recovered original Agent observation
+
+The published original workflow was recovered with `compose-baseline.yml`, which adds **no ports** and uses new baseline database volumes. The only original-volume mount in the n8n runtime is its read-only `nodes` subdirectory, never the original SQLite database or credentials. On this host it supplies Qdrant community node0.2.1; the observed package JSON hash is recorded. On a new host this dependency must be separately provisioned and pinned in a dedicated nodes volume, with provenance recorded.
+
+After `baseline_setup.py`, import `runtime/phase4/config/baseline-credentials.json`, the two unmodified baseline workflow JSONs, and publish their original IDs using the optional Compose overlay. Credentials for Ollama/Qdrant are new internal URLs; Mistral/Drive and the unused maintenance credential are **nonfunctional placeholders**. Their existence permits activation but does not validate cloud functionality. No external credential is requested or copied. The prepared commands' actual output is retained in baseline-preparation.log.
+
+Initialize the optional baseline database offline, before starting its server:
+
+```powershell
+python research/phase4/baseline_setup.py
+$baselineCompose = @('--env-file','runtime/phase4/config/phase4.env','-f','research/phase4/compose.yml','-f','research/phase4/compose-baseline.yml','--profile','baseline')
+$baselineConfig = (Resolve-Path runtime/phase4/config).Path
+$baselineWorkflow = (Resolve-Path ../phase4-baseline/n8n).Path
+docker compose @baselineCompose run --rm --no-deps --entrypoint n8n -v "${baselineConfig}:/config:ro" baseline-n8n import:credentials --input=/config/baseline-credentials.json
+docker compose @baselineCompose run --rm --no-deps --entrypoint n8n -v "${baselineWorkflow}:/input:ro" baseline-n8n import:workflow --input=/input/sub.json
+docker compose @baselineCompose run --rm --no-deps --entrypoint n8n -v "${baselineWorkflow}:/input:ro" baseline-n8n import:workflow --input=/input/n8n.json
+docker compose @baselineCompose run --rm --no-deps --entrypoint n8n baseline-n8n publish:workflow --id=OBlCmwA27Ha6OEPa
+docker compose @baselineCompose run --rm --no-deps --entrypoint n8n baseline-n8n publish:workflow --id=PkWZbdAGf1CFY3JO
+```
+
+Finish the matched experiment first, then:
+
+```powershell
+$baselineCompose = @('--env-file','runtime/phase4/config/phase4.env','-f','research/phase4/compose.yml','-f','research/phase4/compose-baseline.yml','--profile','baseline')
+docker compose @baselineCompose up -d baseline-qdrant baseline-n8n
+docker compose @baselineCompose --profile acceptance run --rm --no-deps runner /research/phase4/baseline_live.py
+docker compose @baselineCompose stop baseline-n8n baseline-qdrant
+```
+
+This is a post-hoc known-case N-001 technical smoke, with an explicit full-article payload adapter and original generation defaults. It must never be substituted for the predeclared matched component experiment or an unseen holdout test. The original public webhook logic and unauthenticated Qdrant remain confined to the optional private research network; never add this overlay to deployment.
 
 ## Outstanding operator acceptance
 

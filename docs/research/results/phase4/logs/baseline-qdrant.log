@@ -1,0 +1,96 @@
+STDOUT
+2026-11-30T03:27:54.373965739Z            _                 _    
+2026-11-30T03:27:54.374009727Z   __ _  __| |_ __ __ _ _ __ | |_  
+2026-11-30T03:27:54.374012247Z  / _` |/ _` | '__/ _` | '_ \| __| 
+2026-11-30T03:27:54.374013752Z | (_| | (_| | | | (_| | | | | |_  
+2026-11-30T03:27:54.374014963Z  \__, |\__,_|_|  \__,_|_| |_|\__| 
+2026-11-30T03:27:54.374016390Z     |_|                           
+2026-11-30T03:27:54.374017805Z 
+2026-11-30T03:27:54.374457448Z Version: 1.20.2, build: 23065a0b
+2026-11-30T03:27:54.374473787Z Access web UI at http://localhost:6333/dashboard
+2026-11-30T03:27:54.374477604Z Agentic Skills: https://skills.qdrant.tech/
+2026-11-30T03:27:54.374480418Z 
+2026-11-30T03:27:54.386052244Z 2026-11-30T03:27:54.381228Z  INFO storage::content_manager::consensus::persistent: Initializing new raft state at ./storage/raft_state.json
+2026-11-30T03:27:54.411031258Z 2026-11-30T03:27:54.410634Z  INFO qdrant: Distributed mode disabled
+2026-11-30T03:27:54.411846448Z 2026-11-30T03:27:54.411529Z  INFO qdrant: Telemetry reporting disabled
+2026-11-30T03:27:54.629732940Z 2026-11-30T03:27:54.629281Z  INFO qdrant::actix: REST transport settings: keep_alive=5s, client_request_timeout=5s, client_disconnect_timeout=5s
+2026-11-30T03:27:54.629783750Z 2026-11-30T03:27:54.629387Z  INFO qdrant::actix: TLS disabled for REST API
+2026-11-30T03:27:54.629789933Z 2026-11-30T03:27:54.629450Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-11-30T03:27:54.629793320Z 2026-11-30T03:27:54.629456Z  INFO actix_server::builder: starting 1 workers
+2026-11-30T03:27:54.630384603Z 2026-11-30T03:27:54.630075Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-11-30T03:27:54.630409251Z 2026-11-30T03:27:54.630127Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 1, listening on: 0.0.0.0:6333
+2026-11-30T03:27:54.636599210Z 2026-11-30T03:27:54.636109Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-11-30T03:27:54.636647977Z 2026-11-30T03:27:54.636313Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-11-30T03:28:19.193802512Z 2026-11-30T03:28:19.191618Z  INFO actix_web::middleware::logger: 192.168.80.8 "GET /collections/n8n HTTP/1.1" 404 97 "-" "python-httpx/0.28.1" 0.030432
+2026-11-30T03:28:19.244953533Z 2026-11-30T03:28:19.244590Z  INFO storage::content_manager::toc::collection_meta_ops: Creating collection n8n
+2026-11-30T03:28:21.528492327Z 2026-11-30T03:28:21.527765Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n HTTP/1.1" 200 78 "-" "python-httpx/0.28.1" 2.303579
+2026-11-30T03:28:21.680299243Z 2026-11-30T03:28:21.680088Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.057737
+2026-11-30T03:28:21.744202288Z 2026-11-30T03:28:21.743634Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.016871
+2026-11-30T03:28:21.812899058Z 2026-11-30T03:28:21.812496Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.022789
+2026-11-30T03:28:21.855909997Z 2026-11-30T03:28:21.855694Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.015205
+2026-11-30T03:28:21.932405096Z 2026-11-30T03:28:21.931907Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.018463
+2026-11-30T03:28:21.977567066Z 2026-11-30T03:28:21.977290Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.016261
+2026-11-30T03:28:22.045346766Z 2026-11-30T03:28:22.045111Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.019248
+2026-11-30T03:28:22.097802032Z 2026-11-30T03:28:22.096984Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.021125
+2026-11-30T03:28:22.153731457Z 2026-11-30T03:28:22.153375Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.015642
+2026-11-30T03:28:22.201600688Z 2026-11-30T03:28:22.201092Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019603
+2026-11-30T03:28:22.251245658Z 2026-11-30T03:28:22.250922Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.016970
+2026-11-30T03:28:22.305026530Z 2026-11-30T03:28:22.304462Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.023289
+2026-11-30T03:28:22.361504798Z 2026-11-30T03:28:22.361176Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.021741
+2026-11-30T03:28:22.413103160Z 2026-11-30T03:28:22.412780Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.017924
+2026-11-30T03:28:22.489077755Z 2026-11-30T03:28:22.488891Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.046528
+2026-11-30T03:28:22.556031951Z 2026-11-30T03:28:22.555533Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.018743
+2026-11-30T03:28:22.617052269Z 2026-11-30T03:28:22.616469Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.022688
+2026-11-30T03:28:22.667385866Z 2026-11-30T03:28:22.666623Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020477
+2026-11-30T03:28:22.751768937Z 2026-11-30T03:28:22.751184Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019122
+2026-11-30T03:28:22.843873639Z 2026-11-30T03:28:22.843605Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014908
+2026-11-30T03:28:22.889484573Z 2026-11-30T03:28:22.889190Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 90 "-" "python-httpx/0.28.1" 0.017879
+2026-11-30T03:28:22.943736680Z 2026-11-30T03:28:22.943466Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.013851
+2026-11-30T03:28:22.987088124Z 2026-11-30T03:28:22.986812Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014395
+2026-11-30T03:28:23.040770011Z 2026-11-30T03:28:23.040536Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.016395
+2026-11-30T03:28:23.097720321Z 2026-11-30T03:28:23.097431Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.028410
+2026-11-30T03:28:23.155954860Z 2026-11-30T03:28:23.155650Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.025179
+2026-11-30T03:28:23.238462207Z 2026-11-30T03:28:23.237986Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 93 "-" "python-httpx/0.28.1" 0.016633
+2026-11-30T03:28:23.289180918Z 2026-11-30T03:28:23.288980Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.016391
+2026-11-30T03:28:23.347793321Z 2026-11-30T03:28:23.347451Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020935
+2026-11-30T03:28:23.416150104Z 2026-11-30T03:28:23.415750Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.030355
+2026-11-30T03:28:23.470981771Z 2026-11-30T03:28:23.470763Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.017564
+2026-11-30T03:28:23.526135125Z 2026-11-30T03:28:23.525868Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.016978
+2026-11-30T03:28:23.575231447Z 2026-11-30T03:28:23.574871Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.019977
+2026-11-30T03:28:23.625967476Z 2026-11-30T03:28:23.625673Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019110
+2026-11-30T03:28:23.670995743Z 2026-11-30T03:28:23.670741Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.018427
+2026-11-30T03:28:23.721565132Z 2026-11-30T03:28:23.721341Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.017437
+2026-11-30T03:28:23.769782824Z 2026-11-30T03:28:23.769421Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.018655
+2026-11-30T03:28:23.837961097Z 2026-11-30T03:28:23.837740Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.024814
+2026-11-30T03:28:23.886764433Z 2026-11-30T03:28:23.886403Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.015950
+2026-11-30T03:28:23.950276933Z 2026-11-30T03:28:23.949768Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.015782
+2026-11-30T03:28:24.053168872Z 2026-11-30T03:28:24.052841Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.026957
+2026-11-30T03:28:24.103890256Z 2026-11-30T03:28:24.103328Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.017663
+2026-11-30T03:28:24.164461488Z 2026-11-30T03:28:24.164169Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.022944
+2026-11-30T03:28:24.228225518Z 2026-11-30T03:28:24.227834Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.023606
+2026-11-30T03:28:24.275644048Z 2026-11-30T03:28:24.275331Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014287
+2026-11-30T03:28:24.330135856Z 2026-11-30T03:28:24.329760Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020183
+2026-11-30T03:28:24.391907198Z 2026-11-30T03:28:24.391680Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.026664
+2026-11-30T03:28:24.455751779Z 2026-11-30T03:28:24.455366Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.022137
+2026-11-30T03:28:24.504551132Z 2026-11-30T03:28:24.503845Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.014532
+2026-11-30T03:28:24.566310164Z 2026-11-30T03:28:24.565844Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019708
+2026-11-30T03:28:24.631215773Z 2026-11-30T03:28:24.630798Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.016367
+2026-11-30T03:28:24.670618257Z 2026-11-30T03:28:24.670429Z  INFO actix_web::middleware::logger: 192.168.80.8 "PUT /collections/n8n/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.012755
+2026-11-30T03:28:24.682877679Z 2026-11-30T03:28:24.682586Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/count HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.009263
+2026-11-30T03:30:20.551687736Z 2026-11-30T03:30:20.551113Z  INFO actix_web::middleware::logger: 192.168.80.8 "GET /collections/n8n HTTP/1.1" 200 495 "-" "python-httpx/0.28.1" 0.006746
+2026-11-30T03:30:20.618963415Z 2026-11-30T03:30:20.618587Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 65575 "-" "python-httpx/0.28.1" 0.015590
+2026-11-30T03:30:20.625695705Z 2026-11-30T03:30:20.625391Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 62735 "-" "python-httpx/0.28.1" 0.004193
+2026-11-30T03:30:20.631229673Z 2026-11-30T03:30:20.630979Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 63668 "-" "python-httpx/0.28.1" 0.003086
+2026-11-30T03:30:20.637458338Z 2026-11-30T03:30:20.637195Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 59785 "-" "python-httpx/0.28.1" 0.003893
+2026-11-30T03:30:20.643470666Z 2026-11-30T03:30:20.643242Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 62600 "-" "python-httpx/0.28.1" 0.003310
+2026-11-30T03:30:20.649075246Z 2026-11-30T03:30:20.648746Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 60374 "-" "python-httpx/0.28.1" 0.003416
+2026-11-30T03:30:20.653794572Z 2026-11-30T03:30:20.653462Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 64133 "-" "python-httpx/0.28.1" 0.002700
+2026-11-30T03:30:20.658931978Z 2026-11-30T03:30:20.658676Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 61451 "-" "python-httpx/0.28.1" 0.002754
+2026-11-30T03:30:20.665023761Z 2026-11-30T03:30:20.664763Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 60437 "-" "python-httpx/0.28.1" 0.003759
+2026-11-30T03:30:20.671531621Z 2026-11-30T03:30:20.671199Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 61358 "-" "python-httpx/0.28.1" 0.003735
+2026-11-30T03:30:20.677954538Z 2026-11-30T03:30:20.677606Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 61446 "-" "python-httpx/0.28.1" 0.003899
+2026-11-30T03:30:20.686135045Z 2026-11-30T03:30:20.685850Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 64907 "-" "python-httpx/0.28.1" 0.004670
+2026-11-30T03:30:20.693373608Z 2026-11-30T03:30:20.693030Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/scroll HTTP/1.1" 200 60106 "-" "python-httpx/0.28.1" 0.003798
+2026-11-30T03:30:20.701264617Z 2026-11-30T03:30:20.700919Z  INFO actix_web::middleware::logger: 192.168.80.8 "POST /collections/n8n/points/count HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.001099
+
+STDERR

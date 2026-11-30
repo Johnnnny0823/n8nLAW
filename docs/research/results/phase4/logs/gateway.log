@@ -1,0 +1,7 @@
+STDOUT
+
+STDERR
+2026-11-29T19:16:31.211257317Z INFO:     Started server process [1]
+2026-11-29T19:16:31.211310523Z INFO:     Waiting for application startup.
+2026-11-29T19:16:31.213625070Z INFO:     Application startup complete.
+2026-11-29T19:16:31.213828905Z INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)

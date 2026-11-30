@@ -1,0 +1,4617 @@
+{
+  "checkedAt": "2026-11-29T19:17:32.467913+00:00",
+  "inputScope": "Prior pinned images; freshly built OS packages may differ and require new scan",
+  "advisories": [
+    {
+      "cve": "CVE-2026-76642",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-76642",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+      "affected": [
+        {
+          "vendor": "util-linux",
+          "product": "util-linux",
+          "defaultStatus": "unaffected",
+          "packageURL": "pkg:github/util-linux/util-linux",
+          "versions": [
+            {
+              "version": "2.39",
+              "lessThan": "2.41.6",
+              "status": "affected",
+              "versionType": "custom"
+            },
+            {
+              "version": "2.42",
+              "lessThan": "2.42.3",
+              "status": "affected",
+              "versionType": "custom"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
+        "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
+        "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
+        "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
+        "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
+        "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
+        "https://github.com/util-linux/util-linux",
+        "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-78408",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-78408",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.40.2-18.el10_2.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10.2"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Cost Management On-Premise 1",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "costmanagement/costmanagement-ui-rhel10",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793825318",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cost_management_on_premise:1::el10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "util-linux-main",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "2.42.2-3.4.hum1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-runtime",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-sdk",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-8",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 5",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:5"
+          ]
+        }
+      ],
+      "references": [
+        "https://access.redhat.com/errata/RHSA-2026:63162",
+        "https://access.redhat.com/errata/RHSA-2026:93461",
+        "https://access.redhat.com/errata/RHSA-2026:95365",
+        "https://access.redhat.com/security/cve/CVE-2026-78408",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-78409",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-78409",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "util-linux-main",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "2.42.2-3.4.hum1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-runtime",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-sdk",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-8",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 5",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:5"
+          ]
+        }
+      ],
+      "references": [
+        "https://access.redhat.com/errata/RHSA-2026:63162",
+        "https://access.redhat.com/security/cve/CVE-2026-78409",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2522607",
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-8f2p-47x3-43mv"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-78410",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "bsdutils",
+          "version": "1:2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libblkid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "liblastlog2-2",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libmount1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsmartcols1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libuuid1",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "login",
+          "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "mount",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "util-linux",
+          "version": "2.41.5-0+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-78410",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.40.2-18.el10_2.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10.2"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Cost Management On-Premise 1",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "costmanagement/costmanagement-ui-rhel10",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793825318",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cost_management_on_premise:1::el10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "util-linux-main",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "2.42.2-3.4.hum1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-runtime",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhel8/flatpak-sdk",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "util-linux",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-8",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 5",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:5"
+          ]
+        }
+      ],
+      "references": [
+        "https://access.redhat.com/errata/RHSA-2026:63162",
+        "https://access.redhat.com/errata/RHSA-2026:93461",
+        "https://access.redhat.com/errata/RHSA-2026:95365",
+        "https://access.redhat.com/security/cve/CVE-2026-78410",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-54369",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libacl1",
+          "version": "2.3.2-2+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libacl1",
+          "version": "2.3.2-2+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-54369",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.",
+      "affected": [
+        {
+          "defaultStatus": "affected",
+          "vendor": "acl project",
+          "product": "acl",
+          "repo": "https://savannah.nongnu.org/projects/acl/",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver",
+              "lessThan": "2.4.0"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://cgit.git.savannah.nongnu.org/cgit/acl.git/commit/?id=3589787cd589b34bdd9265936e17190b6d3f17d1",
+        "https://cgit.git.savannah.nongnu.org/cgit/acl.git/commit/?id=24a227d0ab8576612194f8a56c2314389adc74a5",
+        "https://www.vulncheck.com/advisories/acl-symlink-traversal-privilege-escalation-via-libacl-functions"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-12064",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libcurl4t64",
+          "version": "8.14.1-2+deb13u7",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-12064",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "When a user invokes curl using a schemeless URL combined with\n`--proto-default` sftp (or scp), a disconnect occurs between the tool layer\nand libcurl. The tool layer incorrectly infers the URL scheme, which\nerroneously bypasses the initialization of critical SSH security options like\nCURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 and CURLOPT_SSH_KNOWNHOSTS. Conversely, the\nlibcurl runtime successfully honors CURLOPT_DEFAULT_PROTOCOL and establishes\nthe connection via SFTP/SCP as specified. Because the tool layer skipped the\nsecurity configuration, these SSH host verification options are silently\nomitted, causing curl to connect to an unverified SSH remote host without\nthrowing an error.",
+      "affected": [
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "7.81.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.14.2"
+            },
+            {
+              "version": "8.15.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.16.1"
+            },
+            {
+              "version": "8.17.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.20.1"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "18270893abdb19f0ca170c118f8a2847dbd304be",
+              "status": "affected",
+              "versionType": "git",
+              "lessThan": "ab3bb8cd8be8f9d4acb97da0418abc279182041e"
+            }
+          ],
+          "defaultStatus": "unaffected",
+          "repo": "https://github.com/curl/curl.git"
+        },
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "8.20.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.19.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.18.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.17.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.16.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.15.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.14.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.14.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.13.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.12.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.12.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.11.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.11.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.10.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.10.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.9.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.9.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.7.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.7.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.6.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.5.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.4.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.3.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.2.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.2",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.0.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.88.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.88.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.87.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.86.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.85.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.84.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.83.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.83.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.82.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.81.0",
+              "status": "affected"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://curl.se/docs/CVE-2026-12064.json",
+        "https://curl.se/docs/CVE-2026-12064.html",
+        "https://hackerone.com/reports/3797526"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-8458",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libcurl4t64",
+          "version": "8.14.1-2+deb13u7",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-8458",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "libcurl might in some circumstances reuse the wrong connection when asked to\ndo Negotiate-authenticated ones, even when they are set to use different\n\"services\".\n\nlibcurl features a pool of recent connections so that subsequent requests can\nreuse an existing connection to avoid overhead.\n\nWhen reusing a connection a range of criteria must be met. Due to a logical\nerror in the code, a request that was issued by an application could\nwrongfully reuse an existing connection to the same server that was\nauthenticated using different services.",
+      "affected": [
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "7.43.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.14.2"
+            },
+            {
+              "version": "8.15.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.16.1"
+            },
+            {
+              "version": "8.17.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "8.20.1"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "97c272e5d173ad5f706443e2477f0a84f0044edd",
+              "status": "affected",
+              "versionType": "git",
+              "lessThan": "5e99b73cf441d9c369768b9cd48b5389b9a2503d"
+            }
+          ],
+          "defaultStatus": "unaffected",
+          "repo": "https://github.com/curl/curl.git"
+        },
+        {
+          "vendor": "curl",
+          "product": "curl",
+          "versions": [
+            {
+              "version": "8.20.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.19.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.18.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.17.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.16.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.15.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.14.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.14.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.13.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.12.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.12.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.11.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.11.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.10.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.10.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.9.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.9.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.8.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.7.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.7.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.6.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.5.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.4.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.3.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.2.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.2",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.1.0",
+              "status": "affected"
+            },
+            {
+              "version": "8.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "8.0.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.88.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.88.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.87.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.86.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.85.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.84.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.83.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.83.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.82.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.81.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.80.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.79.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.79.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.78.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.77.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.76.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.76.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.75.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.74.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.73.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.72.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.71.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.71.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.70.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.69.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.69.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.68.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.67.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.66.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.65.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.65.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.65.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.65.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.64.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.64.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.63.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.62.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.61.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.61.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.60.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.59.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.58.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.57.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.56.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.56.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.55.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.55.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.54.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.54.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.53.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.53.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.52.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.52.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.51.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.50.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.50.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.50.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.50.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.49.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.49.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.48.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.47.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.47.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.46.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.45.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.44.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.43.0",
+              "status": "affected"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://curl.se/docs/CVE-2026-8458.json",
+        "https://curl.se/docs/CVE-2026-8458.html",
+        "https://hackerone.com/reports/3721183"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-113351",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libexpat1",
+          "version": "2.9.0-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-113351",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "libexpat 2.7.2 through 2.9.0 contains a denial of service vulnerability because XML_ParserReset zeroes the direct byte count but never offsets tracked heap allocations. Attackers can submit a large XML document so later documents on the same reset parser fail with XML_ERROR_NO_MEMORY until it is recreated.",
+      "affected": [
+        {
+          "vendor": "libexpat",
+          "product": "libexpat",
+          "packageURL": "pkg:github/libexpat/libexpat",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "2.7.2",
+              "lessThanOrEqual": "2.9.0",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "repo": "https://github.com/libexpat/libexpat"
+        }
+      ],
+      "references": [
+        "https://github.com/libexpat/libexpat/pull/1431",
+        "https://github.com/libexpat/libexpat/blob/a76b1174c1ea52abb639a4c69d52b630a8a106a2/expat/lib/xmlparse.c#L860-L884",
+        "https://github.com/libexpat/libexpat/blob/a76b1174c1ea52abb639a4c69d52b630a8a106a2/expat/lib/xmlparse.c#L1560",
+        "https://github.com/libexpat/libexpat",
+        "https://www.vulncheck.com/advisories/libexpat-2.7.2-through-2.9.0-denial-of-service-via-xml-parserreset"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-115506",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libexpat1",
+          "version": "2.9.0-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-115506",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "libexpat through 2.9.0 contains a denial of service vulnerability because billion laughs protection in accountingDiffTolerated() in xmlparse.c detects entity amplification too late. Attackers can supply a moderately sized XML document with a large DTD and nested entity expansions to consume tens of seconds of CPU per parse.",
+      "affected": [
+        {
+          "vendor": "libexpat",
+          "product": "libexpat",
+          "packageURL": "pkg:github/libexpat/libexpat",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThanOrEqual": "2.9.0"
+            }
+          ],
+          "repo": "https://github.com/libexpat/libexpat"
+        }
+      ],
+      "references": [
+        "https://github.com/libexpat/libexpat/pull/1433",
+        "https://github.com/libexpat/libexpat/issues/1160",
+        "https://github.com/hannob/lololol",
+        "https://github.com/libexpat/libexpat",
+        "https://www.vulncheck.com/advisories/libexpat-through-2.9.0-denial-of-service-via-billion-laughs-detection-delay"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-117610",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libexpat1",
+          "version": "2.9.0-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-117610",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an external entity subparser, causing a later parse to crash the application.",
+      "affected": [
+        {
+          "vendor": "libexpat",
+          "product": "libexpat",
+          "repo": "https://github.com/libexpat/libexpat",
+          "packageURL": "pkg:github/libexpat/libexpat",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThanOrEqual": "2.9.0"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/libexpat/libexpat/pull/1444",
+        "https://github.com/libexpat/libexpat/commit/7b0d50e4b1d16fafd55876260701e04279a7489d",
+        "https://github.com/libexpat/libexpat/blob/a76b1174c1ea52abb639a4c69d52b630a8a106a2/expat/lib/xmlparse.c#L3468-L3510",
+        "https://github.com/libexpat/libexpat",
+        "https://www.vulncheck.com/advisories/libexpat-through-2.9.0-null-pointer-dereference-via-external-entity-subparser"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-118370",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libexpat1",
+          "version": "2.9.0-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-118370",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying over 2^30 attributes to overflow attIndex and nPrefixes, crashing applications or corrupting heap memory.",
+      "affected": [
+        {
+          "vendor": "libexpat",
+          "product": "libexpat",
+          "repo": "https://github.com/libexpat/libexpat",
+          "packageURL": "pkg:github/libexpat/libexpat",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThanOrEqual": "2.9.0"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/libexpat/libexpat/pull/1450",
+        "https://github.com/libexpat/libexpat/commit/1bac53c4fc460a03cd9860f39501c7979f6750ae",
+        "https://github.com/libexpat/libexpat/commit/621cb2c78b253ee023a86bc91d6ddb048481c04c",
+        "https://github.com/libexpat/libexpat/blob/a76b1174c1ea52abb639a4c69d52b630a8a106a2/expat/lib/xmlparse.c#L4138-L4140",
+        "https://github.com/libexpat/libexpat",
+        "https://www.vulncheck.com/advisories/libexpat-through-2.9.0-integer-overflow-in-storeatts-via-attindex-and-nprefixes"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2025-69720",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libncursesw6",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libtinfo6",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "ncurses-base",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "ncurses-bin",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libtinfo6",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "ncurses-base",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "ncurses-bin",
+          "version": "6.5+20250216-2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2025-69720",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "ncurses",
+          "vendor": "GNU",
+          "versions": [
+            {
+              "lessThan": "6.5-20251213",
+              "status": "affected",
+              "version": "0",
+              "versionType": "custom"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://marc.info/?l=ncurses-bug&m=176539968328570&w=2",
+        "https://marc.info/?l=ncurses-bug&m=176540731801330&w=2",
+        "https://marc.info/?l=ncurses-bug&m=176545557728083&w=2",
+        "https://github.com/Cao-Wuhui/CVE-2025-69720",
+        "https://invisible-island.net/archives/ncurses/6.5/",
+        "https://invisible-island.net/ncurses/"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-119373",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-119373",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
+      "affected": [
+        {
+          "vendor": "SQLite",
+          "product": "SQLite",
+          "collectionURL": "https://sqlite.org/",
+          "repo": "https://github.com/sqlite/sqlite",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "3.54.0"
+            }
+          ],
+          "platforms": [
+            "All platforms where SQLITE_ENABLE_FTS5 is defined"
+          ]
+        }
+      ],
+      "references": [
+        "https://sqlite.org/bugs/info/2026-08-04T08:49:27Z",
+        "https://sqlite.org/src/info/a7f8c92f62",
+        "https://github.com/sqlite/sqlite/commit/e1c9934f9f11a499029abb020ea715a08970da80",
+        "https://github.com/sqlite/sqlite/blob/version-3.53.4/ext/fts5/fts5_index.c#L6107",
+        "https://sqlite.org/releaselog/3_54_0.html",
+        "https://abraxaslabs.tech/research/sqlite-fts5-rowidmerge",
+        "https://github.com/sqlite/sqlite",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.54.0-fts5-heap-buffer-overflow-via-fts5mergerowidlists"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-119374",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-119374",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
+      "affected": [
+        {
+          "vendor": "SQLite",
+          "product": "SQLite",
+          "collectionURL": "https://sqlite.org/",
+          "repo": "https://github.com/sqlite/sqlite",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "3.54.0"
+            }
+          ],
+          "platforms": [
+            "All platforms where SQLITE_ENABLE_FTS5 is defined"
+          ]
+        }
+      ],
+      "references": [
+        "https://sqlite.org/src/info/9cd4f9e920",
+        "https://github.com/sqlite/sqlite/commit/d9de6eedbe918c074c7556400fa21df5960704d9",
+        "https://github.com/sqlite/sqlite/blob/version-3.53.4/ext/fts5/fts5_index.c#L5525",
+        "https://sqlite.org/releaselog/3_54_0.html",
+        "https://abraxaslabs.tech/research/sqlite-fts5-securedel",
+        "https://github.com/sqlite/sqlite",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.54.0-heap-buffer-overflow-via-fts5-fts5dosecuredelete"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-119379",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsqlite3-0",
+          "version": "3.46.1-7+deb13u2",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-119379",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
+      "affected": [
+        {
+          "vendor": "SQLite",
+          "product": "SQLite",
+          "collectionURL": "https://sqlite.org/",
+          "repo": "https://github.com/sqlite/sqlite",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "3.54.0"
+            }
+          ],
+          "platforms": [
+            "All platforms where SQLITE_ENABLE_SESSION is defined"
+          ]
+        }
+      ],
+      "references": [
+        "https://sqlite.org/bugs/info/2026-08-16T10:15:25Z",
+        "https://sqlite.org/src/info/3f57024aecea0f3b",
+        "https://github.com/sqlite/sqlite/commit/64459c87cc702d600704fb77ee40ca1782398a52",
+        "https://github.com/sqlite/sqlite/blob/version-3.53.4/ext/session/sqlite3session.c#L5619",
+        "https://sqlite.org/releaselog/3_54_0.html",
+        "https://abraxaslabs.tech/research/sqlite-session-ncol",
+        "https://github.com/sqlite/sqlite",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.54.0-heap-buffer-overflow-via-session-extension-sessionupdatefind"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-107494",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libssl3t64",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "openssl",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "openssl-provider-legacy",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libssl3t64",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "openssl",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "openssl-provider-legacy",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-107494",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "OpenSSL",
+          "vendor": "OpenSSL",
+          "versions": [
+            {
+              "lessThan": "4.1.1",
+              "status": "affected",
+              "version": "4.1.0",
+              "versionType": "semver"
+            },
+            {
+              "lessThan": "4.0.4",
+              "status": "affected",
+              "version": "4.0.0",
+              "versionType": "semver"
+            },
+            {
+              "lessThan": "3.5.10",
+              "status": "affected",
+              "version": "3.5.0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://openssl-library.org/news/secadv/20261124.txt",
+        "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+        "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+        "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-124709",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libssl3t64",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "openssl",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "openssl-provider-legacy",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libssl3t64",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "openssl",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "openssl-provider-legacy",
+          "version": "3.5.9-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-124709",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "OpenSSL",
+          "vendor": "OpenSSL",
+          "versions": [
+            {
+              "lessThan": "4.1.1",
+              "status": "affected",
+              "version": "4.1.0",
+              "versionType": "semver"
+            },
+            {
+              "lessThan": "4.0.4",
+              "status": "affected",
+              "version": "4.0.0",
+              "versionType": "semver"
+            },
+            {
+              "lessThan": "3.5.10",
+              "status": "affected",
+              "version": "3.5.0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://openssl-library.org/news/secadv/20261117.txt",
+        "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
+        "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+        "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-16742",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libsystemd0",
+          "version": "257.13-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libudev1",
+          "version": "257.13-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libsystemd0",
+          "version": "257.13-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "libudev1",
+          "version": "257.13-1~deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-16742",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
+      "affected": [
+        {
+          "vendor": "systemd",
+          "product": "systemd-homed",
+          "platforms": [
+            "Linux"
+          ],
+          "repo": "https://github.com/systemd/systemd",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "245",
+              "lessThan": "262, 261.2, 260.4, 259.8, 258.10",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://github.com/systemd/systemd/security/advisories/GHSA-jm29-p7hh-vjhv"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-73066",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-73066",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. Prior to 5.5.3, a crafted .traineddata LSTM model component loaded through Tesseract's deserializer can cause an unchecked signed integer multiplication in Convolve::DeSerialize in src/lstm/convolve.cpp to wrap the convolution output-channel count, undersizing the forward-pass output buffer while writes use the unwrapped element count and causing a heap out-of-bounds write during OCR recognition. This issue is fixed in version 5.5.3.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "< 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-7j76-5rq5-5jg8",
+        "https://github.com/tesseract-ocr/tesseract/pull/4588",
+        "https://github.com/tesseract-ocr/tesseract/commit/2f4d2f4bf45c363785d7bf1da29b6628f8939a72",
+        "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.3"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88047",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88047",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. In version 5.5.3 and earlier, Classify::ReadNormProtos in src/classify/normmatch.cpp parses the NORMPROTO component of a .traineddata file and uses std::istream::operator>>(char*) to extract a whitespace-delimited token into a fixed 61-byte stack buffer without setting a stream width. The 100-byte line buffer can carry a token of up to 99 characters, so a token longer than 60 characters writes up to 39 attacker-controlled bytes past the buffer during TessBaseAPI::Init of the legacy engine, causing stack corruption, denial of service, and potentially control-flow hijacking on affected standard-library implementations. Builds using Apple's libc++ C++20 bounded array overload are incidentally protected, while typical libstdc++ builds remain affected. No fixed release is available as of this review.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "<= 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-5j2p-r5vc-q7f3",
+        "https://github.com/tesseract-ocr/tesseract/commit/1bda5079b1c8a7e25f523486837426903d29ce84"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88048",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88048",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. In version 5.5.3 and earlier, FullyConnected::DeSerialize in src/lstm/fullyconnected.cpp does not validate the deserialized layer scalars ni_ and no_ against the weight-matrix dimensions. During FullyConnected::Forward, MatrixDotVector in src/lstm/weightmatrix.cpp writes w.dim1() results into temp_line, which is sized from no_, and reads w.dim2() minus one inputs from curr_input, which is sized from ni_. A crafted .traineddata NT_SOFTMAX layer can therefore use inconsistent dimensions to cause a heap out-of-bounds write and read on the default LSTM engine, resulting in heap corruption, a crash, information disclosure, or potentially controlled corruption. No fixed release is available as of this review.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "<= 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-q44c-23p6-5mw6",
+        "https://github.com/tesseract-ocr/tesseract/commit/103dc134eb36411ddc6833ec20aa2c76795bd0ff"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88051",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88051",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. In version 5.5.3 and earlier, the callback form of GenericVector::read in src/ccutil/genericvector.h reads the independent int32 fields reserved and size_used_ from a .traineddata model without a cap or an invariant check. reserve(reserved) allocates the backing array, but the callback loop writes size_used_ elements. A crafted TESSDATA_INTTEMP component with version_id 4 or later can therefore set reserved to a small value and size_used_ to a large value when fontinfo_table_.read(fp, read_info) is called from src/classify/intproto.cpp, causing a heap out-of-bounds write of FontInfo structures, heap corruption, a crash, or potentially controlled corruption. No fixed release is available as of this review.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "<= 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-88qp-4g94-3rf3",
+        "https://github.com/tesseract-ocr/tesseract/commit/56e09ca12e751623fe796ce1554ce704bffd2ef0"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88052",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88052",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. In version 5.5.3 and earlier, UNICHARSET::load_via_fgets in src/ccutil/unicharset.cpp trusts the declared unichar count as a loop bound and uses id as an unchecked index into the unichars vector. unichar_insert_backwards_compatible can leave the vector unchanged for an empty, duplicate, or already-encodable representation, causing id to become larger than unichars.size(). Subsequent set_* calls and the write to unichars[id].properties.enabled then write UNICHAR_PROPERTIES beyond the vector during initialization in both the default LSTM and legacy engines, causing heap corruption, a crash, or potentially controlled corruption. No fixed release is available as of this review.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "<= 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-2hm8-q5c7-c373",
+        "https://github.com/tesseract-ocr/tesseract/commit/2d04d640db2e8c7e3bab2369d599343b5a8b8443"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88053",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtesseract5",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "tesseract-ocr",
+          "version": "5.5.0-1+b1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88053",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Tesseract is an open source OCR engine. In version 5.5.3 and earlier, Classify::ReadIntTemplates in src/classify/intproto.cpp reads NumClassPruners, NumClasses, and NumProtoSets from the TESSDATA_INTTEMP component of a crafted .traineddata file and uses those values as loop bounds without validating them against MAX_NUM_CLASS_PRUNERS, MAX_NUM_CLASSES, and MAX_NUM_PROTO_SETS. The loops store heap pointers into fixed-capacity ClassPruners and ProtoSets arrays in INT_TEMPLATES_STRUCT and INT_CLASS_STRUCT, so an oversized count causes heap out-of-bounds pointer writes during legacy-classifier initialization before OCR begins, resulting in heap corruption, a crash, or potentially controlled corruption. No fixed release is available as of this review.",
+      "affected": [
+        {
+          "vendor": "tesseract-ocr",
+          "product": "tesseract",
+          "versions": [
+            {
+              "version": "<= 5.5.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/tesseract-ocr/tesseract/security/advisories/GHSA-rphx-x795-5qjv",
+        "https://github.com/tesseract-ocr/tesseract/commit/8b0574680f3b22f246ade6a4c8e3029104255c63"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-36849",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtiff6",
+          "version": "4.7.0-3+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-36849",
+      "httpStatus": 404,
+      "recordState": "UNVERIFIED",
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-52490",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libtiff6",
+          "version": "4.7.0-3+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-52490",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "An issue in libtiff 85f2ac8e0b01cb7db2bbecf4a3b891bdbef67938 allows an attacker to execute arbitrary code via the process_command_opts() function in tools/tiffcrop.c",
+      "affected": [
+        {
+          "vendor": "n/a",
+          "product": "n/a",
+          "versions": [
+            {
+              "version": "n/a",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://gitlab.com/libtiff/libtiff/-/work_items/846",
+        "https://gist.github.com/okyfh/122c2d72e991a78c8af80a3af3be8671"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88806",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libx11-6",
+          "version": "2:1.8.12-1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "gateway",
+          "package": "libx11-data",
+          "version": "2:1.8.12-1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88806",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "A malicious X server could exploit a buffer overflow in libX11 before 1.8.14 during handling of XkbGetMap overflowing the key_sym_map.",
+      "affected": [
+        {
+          "vendor": "x.org",
+          "product": "libX11",
+          "packageName": "libX11",
+          "repo": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "1.8.14",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/309"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-6653",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "CRITICAL",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-6653",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Use After Free in libxml2's xmlParseInternalSubset from GNOME libxml2 version 2.9.11 to 2.11.0 allows a remote attacker to cause a denial-of-service via maliciously crafted XML input with improper entity resolution handling.",
+      "affected": [
+        {
+          "vendor": "GNOME",
+          "product": "libxml2",
+          "packageName": "libxml2",
+          "repo": "https://gitlab.gnome.org/GNOME/libxml2",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "2.9.11",
+              "lessThan": "2.11.0",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://bugs.launchpad.net/ubuntu/+source/libxml2/+bug/2141260",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1058"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-74860",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-74860",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "A flaw was found in libxml2 with Python bindings enabled. A remote attacker could exploit this vulnerability by providing a specially crafted XML document containing a Document Type Definition (DTD) with enumerated attribute values. This triggers a double-free error in the SAX attributeDecl callback handler, where a string is freed twice. This flaw can lead to a denial of service (DoS) due to a reproducible crash in Python applications using the libxml2 SAX bindings.",
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.12.5-10.el10_2.4",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10.2"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.12.5-15.el10_3.2",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10.3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10.0 Extended Update Support",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.12.5-9.el10_0.9",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux_eus:10.0"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 7 Extended Lifecycle Support",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.1-6.el7_9.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-21.el8_10.9",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:8::appstream",
+            "cpe:/o:redhat:enterprise_linux:8::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-21.el8_10.9",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:8::appstream",
+            "cpe:/o:redhat:enterprise_linux:8::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.4 Advanced Mission Critical Update Support",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-9.el8_4.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_aus:8.4::appstream",
+            "cpe:/a:redhat:rhel_eus_long_life:8.4::appstream",
+            "cpe:/o:redhat:rhel_aus:8.4::baseos",
+            "cpe:/o:redhat:rhel_eus_long_life:8.4::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.4 Extended Update Support Long-Life Add-On",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-9.el8_4.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_aus:8.4::appstream",
+            "cpe:/a:redhat:rhel_eus_long_life:8.4::appstream",
+            "cpe:/o:redhat:rhel_aus:8.4::baseos",
+            "cpe:/o:redhat:rhel_eus_long_life:8.4::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.6 Advanced Mission Critical Update Support",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-13.el8_6.24",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_aus:8.6::appstream",
+            "cpe:/a:redhat:rhel_eus_long_life:8.6::appstream",
+            "cpe:/o:redhat:rhel_aus:8.6::baseos",
+            "cpe:/o:redhat:rhel_eus_long_life:8.6::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.6 Extended Update Support Long-Life Add-On",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-13.el8_6.24",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_aus:8.6::appstream",
+            "cpe:/a:redhat:rhel_eus_long_life:8.6::appstream",
+            "cpe:/o:redhat:rhel_aus:8.6::baseos",
+            "cpe:/o:redhat:rhel_eus_long_life:8.6::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.8 Telecommunications Update Service",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-16.el8_8.24",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_e4s:8.8::appstream",
+            "cpe:/a:redhat:rhel_tus:8.8::appstream",
+            "cpe:/o:redhat:rhel_e4s:8.8::baseos",
+            "cpe:/o:redhat:rhel_tus:8.8::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8.8 Update Services for SAP Solutions",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.7-16.el8_8.24",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_e4s:8.8::appstream",
+            "cpe:/a:redhat:rhel_tus:8.8::appstream",
+            "cpe:/o:redhat:rhel_e4s:8.8::baseos",
+            "cpe:/o:redhat:rhel_tus:8.8::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-14.el9_8.5",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:9::appstream",
+            "cpe:/o:redhat:enterprise_linux:9::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-18.el9_9.1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:9::appstream",
+            "cpe:/o:redhat:enterprise_linux:9::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-14.el9_8.5",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:9::appstream",
+            "cpe:/o:redhat:enterprise_linux:9::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-18.el9_9.1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:enterprise_linux:9::appstream",
+            "cpe:/o:redhat:enterprise_linux:9::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-3.el9_2.20",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_e4s:9.2::appstream",
+            "cpe:/o:redhat:rhel_e4s:9.2::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-13.el9_4.10",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_e4s:9.4::appstream",
+            "cpe:/o:redhat:rhel_e4s:9.4::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9.6 Extended Update Support",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "0:2.9.13-13.el9_6",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhel_eus:9.6::appstream",
+            "cpe:/o:redhat:rhel_eus:9.6::baseos"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Cert Manager support for Red Hat OpenShift release 1.20",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "cert-manager/jetstack-cert-manager-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1790589912",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cert_manager:1.20::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Cert Manager support for Red Hat OpenShift release 1.20",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "cert-manager/cert-manager-istio-csr-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1790589914",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cert_manager:1.20::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Cert Manager support for Red Hat OpenShift release 1.20",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "cert-manager/cert-manager-operator-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1790589855",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cert_manager:1.20::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Cost Management On-Premise 1",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "costmanagement/costmanagement-ui-rhel10",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791460851",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:cost_management_on_premise:1::el10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "libxml2-main",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "2.15.4-0.1.hum1",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-spyre-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793041986",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-rocm-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793041981",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042072",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042067",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-tpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793041987",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793329709",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.0",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793328358",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.0::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-rocm-7.1-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042006",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-12.9-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042145",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-tpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042006",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-gaudi-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042011",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-13.0-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042086",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042088",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-rocm-6.4-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793041995",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-spyre-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042074",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-neuron-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042008",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-13.0-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793326837",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-tpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042010",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cpu-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042162",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-gaudi-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042004",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-rubin-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042092",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-12.9-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042117",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-13.0-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042093",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-spyre-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042114",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-rocm-7.14-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042024",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-neuron-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793042008",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI 3.5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhai/base-image-cuda-12.9-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1793327660",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai:3.5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Update Infrastructure 5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhui5/cds-kubernetes-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791978534",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhui:5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Update Infrastructure 5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhui5/cds-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791978528",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhui:5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Update Infrastructure 5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhui5/haproxy-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791978528",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhui:5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Update Infrastructure 5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhui5/installer-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791964013",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhui:5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Update Infrastructure 5",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhui5/rhua-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "1791978693",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:rhui:5::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "podman",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 6",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libxml2",
+          "defaultStatus": "unknown",
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:6"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "container-tools:rhel8/podman",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "podman",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "swift-lang",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-kserve-controller-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-kserve-llmisvc-controller-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-llama-stack-k8s-operator-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-model-serving-api-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-8",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "podman",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Container Platform 5",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift/ose-rhel-coreos-9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift:5"
+          ]
+        }
+      ],
+      "references": [
+        "https://access.redhat.com/errata/RHSA-2026:64463",
+        "https://access.redhat.com/errata/RHSA-2026:71585",
+        "https://access.redhat.com/errata/RHSA-2026:71586",
+        "https://access.redhat.com/errata/RHSA-2026:71641",
+        "https://access.redhat.com/errata/RHSA-2026:72470",
+        "https://access.redhat.com/errata/RHSA-2026:72475",
+        "https://access.redhat.com/errata/RHSA-2026:72476",
+        "https://access.redhat.com/errata/RHSA-2026:79357",
+        "https://access.redhat.com/errata/RHSA-2026:82939",
+        "https://access.redhat.com/errata/RHSA-2026:89750",
+        "https://access.redhat.com/errata/RHSA-2026:89759",
+        "https://access.redhat.com/errata/RHSA-2026:90309"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86138",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86138",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In libxml2 before 2.15.4, xmlDictAddQString in dict.c has an integer overflow and resultant heap-based buffer overflow.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/a4cba4b5b5a8c42e155ed42d2d2a44955465a2e4"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86139",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86139",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In libxml2 before 2.15.4, xmlURIEscapeStr in uri.c has an integer overflow.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/8edbbdb09f24d26a2f900141fddc2b9d014f53b0"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86140",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86140",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In libxml2 before 2.15.4, xmlSnprintfElements in valid.c has a strcat stack-based buffer overflow.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/d1686f91dbda141a752200419d35639fd6b38340"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86142",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86142",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In libxml2 before 2.15.4, there is a heap-based buffer overflow in xmlXPtrEvalXPtrPart because of xmlXPtrEval xpointer length saturation.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/6b3a736c0edc74ceec3d82f5252499d7911b3a58",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1113"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86143",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86143",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In xmlIO in libxml2 before 2.15.4, an inconsistency in xmlOutputWriteCallback and xmlBufUse causes negative lengths to reach write callbacks, aka a lack of a check for integer overflow before calling writecallback. This has security relevance for many types of uses of that length value within a callback.",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/90f293ba74d28b1d570920382e707586f68ebf35",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1111"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-86144",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxml2",
+          "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-86144",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "In xinclude in libxml2 before 2.15.4, xmlXIncludeProcess and xmlXIncludeProcessTree do not propagate parseFlags. This has security relevance for, for example, the XML_PARSE_NONET flag, if (without it) a custom resource loader accesses the internet and triggers XML external entity injection, SSRF, or a denial of service (e.g., for an attacker-controlled internet resource that is intentionally slow).",
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "libxml2",
+          "vendor": "xmlsoft",
+          "versions": [
+            {
+              "lessThan": "2.15.4",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4",
+        "https://github.com/GNOME/libxml2/commit/b63cd517afecb76582dd9488c55e54ceaf50de61"
+      ],
+      "runtimeReachability": "Potential native parsing path; malicious-file preconditions require advisory and call-path review",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-88807",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "libxrender1",
+          "version": "1:0.9.12-1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-88807",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "A heap overflow in libXrender before 0.9.13 in RenderQueryPictFormats could be used by malicious X servers to inject code into attached X clients.",
+      "affected": [
+        {
+          "vendor": "X.org",
+          "product": "libXrender",
+          "packageName": "libXrender",
+          "repo": "https://gitlab.freedesktop.org/xorg/lib/libxrender",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "0.9.13",
+              "versionType": "rpmver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "references": [
+        "https://gitlab.freedesktop.org/xorg/lib/libxrender/-/merge_requests/19"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    },
+    {
+      "cve": "CVE-2026-9538",
+      "packages": [
+        {
+          "image": "gateway",
+          "package": "perl-base",
+          "version": "5.40.1-6+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        },
+        {
+          "image": "qdrant_patched",
+          "package": "perl-base",
+          "version": "5.40.1-6+deb13u1",
+          "scannerSeverity": "HIGH",
+          "scannerFix": ""
+        }
+      ],
+      "primarySource": "https://cveawg.mitre.org/api/cve/CVE-2026-9538",
+      "httpStatus": 200,
+      "recordState": "PUBLISHED",
+      "description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
+      "affected": [
+        {
+          "collectionURL": "https://cpan.org/modules",
+          "defaultStatus": "unaffected",
+          "packageName": "Archive-Tar",
+          "product": "Archive::Tar",
+          "programFiles": [
+            "lib/Archive/Tar.pm"
+          ],
+          "programRoutines": [
+            {
+              "name": "Archive::Tar::_read_tar"
+            }
+          ],
+          "repo": "https://github.com/jib/archive-tar-new",
+          "vendor": "BINGOS",
+          "versions": [
+            {
+              "lessThan": "3.10",
+              "status": "affected",
+              "version": "0",
+              "versionType": "custom"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://github.com/jib/archive-tar-new/commit/f9af01426038e29d9578825a0cd3626946ab08c7.patch",
+        "https://metacpan.org/release/BINGOS/Archive-Tar-3.10/changes"
+      ],
+      "runtimeReachability": "Package presence alone insufficient; executable or library call-path applicability unproven",
+      "exploitationReproduced": false,
+      "mitigations": [
+        "loopback/internal services",
+        "cap_drop ALL",
+        "no-new-privileges",
+        "bounded parser child",
+        "synthetic files only during acceptance"
+      ],
+      "upgradeRisk": "ABI/parser/OCR or service regression; re-run pinned corpus and end-to-end tests after update",
+      "releaseDisposition": "BLOCKS public sensitive-document release pending applicability triage or accepted remediation"
+    }
+  ],
+  "confirmedExploitable": 0,
+  "warning": "Unreproduced is not safe; failed primary lookup is not evidence that an advisory is false."
+}

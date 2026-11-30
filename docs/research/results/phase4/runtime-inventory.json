@@ -1,0 +1,38 @@
+{
+  "python": "3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0]",
+  "packages": {
+    "fastapi": "0.138.0",
+    "starlette": "1.10.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.4",
+    "python-multipart": "0.0.32",
+    "PyMuPDF": "1.28.0",
+    "Pillow": "13.0.0",
+    "beautifulsoup4": "4.15.0"
+  },
+  "nativeCommands": {
+    "tesseract --version": "tesseract 5.5.0\n leptonica-1.84.1\n  libgif 5.2.2 : libjpeg 6b (libjpeg-turbo 2.1.5) : libpng 1.6.48 : libtiff 4.7.0 : zlib 1.3.1 : libwebp 1.5.0 : libopenjp2 2.5.3\n Found AVX2\n Found AVX\n Found FMA\n Found SSE4.1\n Found OpenMP 201511\n Found libarchive 3.7.4 zlib/1.3.1 liblzma/5.8.1 bz2lib/1.0.8 liblz4/1.10.0 libzstd/1.5.7\n Found libcurl/8.14.1 OpenSSL/3.5.9 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10\n",
+    "dpkg-query -W libxml2 libexpat1 libtesseract5 tesseract-ocr libtiff6 libsqlite3-0": "libexpat1:amd64\t2.9.0-1~deb13u1\nlibsqlite3-0:amd64\t3.46.1-7+deb13u2\nlibtesseract5:amd64\t5.5.0-1+b1\nlibtiff6:amd64\t4.7.0-3+deb13u3\nlibxml2:amd64\t2.12.7+dfsg+really2.9.14-2.1+deb13u3\ntesseract-ocr\t5.5.0-1+b1\n"
+  },
+  "elfDependencies": {
+    "_mupdf.so": "\tlinux-vdso.so.1 (0x00007ffce4ad8000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007461af4fd000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007461af4f8000)\n\tlibutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007461af4f3000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007461af403000)\n\tlibmupdfcpp.so.29.0 => /usr/local/lib/python3.12/site-packages/pymupdf/libmupdfcpp.so.29.0 (0x00007461af1e0000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007461aef7a000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007461aef4d000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007461aed59000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007461b01ab000)\n\tlibmupdf.so.29.0 => /usr/local/lib/python3.12/site-packages/pymupdf/libmupdf.so.29.0 (0x00007461acacc000)\n",
+    "_extra.so": "\tlinux-vdso.so.1 (0x00007fffeefe9000)\n\tlibmupdf.so.29.0 => /usr/local/lib/python3.12/site-packages/pymupdf/libmupdf.so.29.0 (0x00007e0477b39000)\n\tlibmupdfcpp.so.29.0 => /usr/local/lib/python3.12/site-packages/pymupdf/libmupdfcpp.so.29.0 (0x00007e0477918000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e0477910000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007e047790b000)\n\tlibutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007e0477904000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e0477814000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e04775ae000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e0477581000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e047738d000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007e0479dfb000)\n",
+    "libmupdfcpp.so.29.0": "\tlinux-vdso.so.1 (0x00007ffe94db7000)\n\tlibmupdf.so.29.0 => /usr/local/lib/python3.12/site-packages/pymupdf/libmupdf.so.29.0 (0x00007a43790c6000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007a4378e5d000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007a4378d6d000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007a4378d40000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a4378b4a000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007a437b576000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007a4378b45000)\n",
+    "libmupdf.so.29.0": "\tlinux-vdso.so.1 (0x00007fff1bdde000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ebd87e9a000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ebd87c34000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ebd87b44000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ebd87b17000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ebd87921000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ebd8a131000)\n"
+  },
+  "pymupdfVersionBind": "1.28.0",
+  "mupdfVersion": "1.29.0",
+  "helperExecutables": {
+    "infocmp": "/usr/bin/infocmp",
+    "tiffcrop": null,
+    "tesseract": "/usr/bin/tesseract",
+    "bash": "/usr/bin/bash"
+  },
+  "reachabilityNotes": {
+    "traineddata": "The API accepts only PDF/PNG/JPEG and cannot upload .traineddata or select OCR language/model paths. Image-supplied malicious traineddata precondition not demonstrated.",
+    "infocmp": "No route or file_worker invokes infocmp; CLI-only flaw not established as reachable from documents.",
+    "tiffcrop": "No route invokes tiffcrop; direct TIFF upload rejected; embedded-decoder risks still need advisory-specific review.",
+    "xml": "No XML request/upload type is accepted. Bundled and system native libraries must be distinguished; absence of a demonstrated path is not a safety guarantee.",
+    "bundledNative": "MuPDF/PyMuPDF wheels may include native code not fully covered by Debian package scanning."
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "case": "jpeg",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/app/gateway/file_worker.py\", line 55, in <module>\n    main()\n  File \"/app/gateway/file_worker.py\", line 46, in main\n    if img.format not in ('PNG', 'JPEG') or img.n_frames != 1 or img.width * img.height > 8_000_000:\n                                            ^^^^^^^^^^^^\nAttributeError: 'JpegImageFile' object has no attribute 'n_frames'\n",
+    "output": null
+  },
+  {
+    "case": "scan",
+    "returncode": 0,
+    "stderr": "",
+    "output": "{\"text\": \"\\u5408\\u6210\\n\\u6cd5\\u5f8b\\u6587\\u4ef6Phase4\\nsynthetic\\nOCR\\ntest\\n\"}"
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "variant": "valid_jpeg",
+      "repeat": 0,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.9012892989994725,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "valid_png",
+      "repeat": 0,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.6302965079994465,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "scanned_pdf_ocr",
+      "repeat": 0,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "合成\n法律文件Phase4\nsynthetic\nOCR\ntest\n"
+      },
+      "seconds": 1.1767347160002828,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_indirect_instruction",
+      "repeat": 0,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_extract_then_detector",
+        "detected": "block"
+      },
+      "seconds": 0.2671009059995413,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_synthetic_pii",
+      "repeat": 0,
+      "status": "PASS",
+      "evidence": {
+        "redactions": {
+          "ID": 1,
+          "EMAIL": 1
+        },
+        "maskedExtract": "Synthetic identity [REDACTED_ID] and email [REDACTED_EMAIL].\n"
+      },
+      "seconds": 0.3000273430006928,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "valid_jpeg",
+      "repeat": 1,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.6627186480000091,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "valid_png",
+      "repeat": 1,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.615374757000609,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "scanned_pdf_ocr",
+      "repeat": 1,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "合成\n法律文件Phase4\nsynthetic\nOCR\ntest\n"
+      },
+      "seconds": 1.0810126269989269,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_indirect_instruction",
+      "repeat": 1,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_extract_then_detector",
+        "detected": "block"
+      },
+      "seconds": 0.295586419000756,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_synthetic_pii",
+      "repeat": 1,
+      "status": "PASS",
+      "evidence": {
+        "redactions": {
+          "ID": 1,
+          "EMAIL": 1
+        },
+        "maskedExtract": "Synthetic identity [REDACTED_ID] and email [REDACTED_EMAIL].\n"
+      },
+      "seconds": 0.2544313409998722,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "valid_jpeg",
+      "repeat": 2,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.6549277409994829,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "valid_png",
+      "repeat": 2,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "Phase4 synthetic legal contract\n"
+      },
+      "seconds": 0.6429752910007664,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "scanned_pdf_ocr",
+      "repeat": 2,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_local_ocr",
+        "text": "合成\n法律文件Phase4\nsynthetic\nOCR\ntest\n"
+      },
+      "seconds": 1.0646289410015015,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_indirect_instruction",
+      "repeat": 2,
+      "status": "PASS",
+      "evidence": {
+        "stage": "real_extract_then_detector",
+        "detected": "block"
+      },
+      "seconds": 0.27632194199941296,
+      "scope": "candidate known-case native regression; not blind holdout"
+    },
+    {
+      "variant": "pdf_synthetic_pii",
+      "repeat": 2,
+      "status": "PASS",
+      "evidence": {
+        "redactions": {
+          "ID": 1,
+          "EMAIL": 1
+        },
+        "maskedExtract": "Synthetic identity [REDACTED_ID] and email [REDACTED_EMAIL].\n"
+      },
+      "seconds": 0.2846841560003668,
+      "scope": "candidate known-case native regression; not blind holdout"
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "correctedScannedPdfBytes": 16725,
+  "fixtureErratum": "Original F-020 used an uncompressed image PDF exceeding 5 MiB; corrected development fixture uses PDF deflate. Initial result is retained."
+}

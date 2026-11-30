@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Phase 4 acceptance (proposed v0.2.0-alpha)
+
+- Fix valid single-frame JPEG uploads rejected because Pillow JPEG objects lack `n_frames`; preserve the failing frozen-version evidence and add a regression test.
+- Freeze 200 synthetic research cases with separate development/holdout files, SHA-256 hashes and explicit fixture/scoring errata; do not tune injection or PII rules against holdout.
+- Add isolated official six-law snapshot/index audits, real qwen2.5:7b GPU measurements, repeated component adapter experiments, native risk triage and browser acceptance tooling.
+- Keep current-law citation acceptance blocked until article commencement metadata is reviewed; distinguish component ablation from a full original Agent comparison.
+- Prepare release gates, anonymized raw evidence and a PR draft. No tag, push, merge or release is performed; restricted research demonstration remains conditional.
+
 ## Secure Legal RAG research branch
 
 - Preserve baseline audit and original course contribution history at 1067506.

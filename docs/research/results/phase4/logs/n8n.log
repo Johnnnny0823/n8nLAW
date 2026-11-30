@@ -1,0 +1,370 @@
+STDOUT
+2026-11-29T19:16:53.153571291Z Initializing n8n process
+2026-11-29T19:16:56.400993792Z n8n ready on ::, port 5678
+2026-11-29T19:16:56.492582258Z Migrations in progress, please do NOT stop the process.
+2026-11-29T19:16:56.493304686Z Starting migration AddProjectIdToInstanceAiThread1784000000028
+2026-11-29T19:16:56.157712585Z Migration "AddProjectIdToInstanceAiThread1784000000028" failed, error: SQLITE_ERROR: duplicate column name: projectId
+2026-11-29T19:16:56.158707545Z There was an error running database migrations
+2026-11-29T19:16:56.175381098Z There was an error running database migrations
+2026-11-29T19:16:56.175412167Z Error: There was an error running database migrations
+2026-11-29T19:16:56.175414182Z     at Start.exitWithCrash (/usr/local/lib/node_modules/n8n/src/commands/base-command.ts:378:28)
+2026-11-29T19:16:56.175420378Z     at /usr/local/lib/node_modules/n8n/src/commands/base-command.ts:162:18
+2026-11-29T19:16:56.175421726Z     at Start.init (/usr/local/lib/node_modules/n8n/src/commands/base-command.ts:158:4)
+2026-11-29T19:16:56.175423036Z     at Start.init (/usr/local/lib/node_modules/n8n/src/commands/start.ts:220:3)
+2026-11-29T19:16:56.175424295Z     at CommandRegistry.execute (/usr/local/lib/node_modules/n8n/src/command-registry.ts:98:4)
+2026-11-29T19:16:56.175425616Z     at /usr/local/lib/node_modules/n8n/bin/n8n:70:2
+2026-11-29T19:16:56.175427130Z 
+2026-11-29T19:16:56.176203464Z SQLITE_ERROR: duplicate column name: projectId
+2026-11-29T19:16:56.176215988Z QueryFailedError: SQLITE_ERROR: duplicate column name: projectId
+2026-11-29T19:16:56.176218160Z     at Statement.handler (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+typeorm@file++++home+runner+_work+n8n+n8n+packages+@n8n+typeorm/node_modules/@n8n/typeorm/dist/driver/sqlite-pooled/SqliteLibrary.js:101:39)
+2026-11-29T19:16:56.176226738Z     at Statement.replacement (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/sqlite3@5.1.7/node_modules/sqlite3/lib/trace.js:25:27)
+2026-11-29T19:16:56.176228304Z     at Statement.replacement (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/sqlite3@5.1.7/node_modules/sqlite3/lib/trace.js:25:27)
+2026-11-29T19:16:56.176229755Z 
+2026-11-29T19:17:17.981954942Z Last session crashed
+2026-11-29T19:17:27.642641385Z Initializing n8n process
+2026-11-29T19:17:29.100081467Z n8n ready on ::, port 5678
+2026-11-29T19:17:29.164373076Z Migrations in progress, please do NOT stop the process.
+2026-11-29T19:17:29.165782000Z Starting migration AddInstanceAiThreadHistoryIndex1789131391410
+2026-11-29T19:17:29.197189870Z Finished migration AddInstanceAiThreadHistoryIndex1789131391410
+2026-11-29T19:17:29.215453490Z Starting migration AddKindCreatedAtIndexToTypeAvailabilityPolicy1789137988234
+2026-11-29T19:17:29.220035839Z Finished migration AddKindCreatedAtIndexToTypeAvailabilityPolicy1789137988234
+2026-11-29T19:17:29.229520394Z Starting migration AddSourceToAiPreference1789479099132
+2026-11-29T19:17:29.300787096Z Finished migration AddSourceToAiPreference1789479099132
+2026-11-29T19:17:29.310558860Z Starting migration AddDescriptionToCredentials1789558029357
+2026-11-29T19:17:29.315360404Z Finished migration AddDescriptionToCredentials1789558029357
+2026-11-29T19:17:29.324144110Z Starting migration AddThreadIdToAgentCheckpoints1789717191125
+2026-11-29T19:17:29.330009054Z [AddThreadIdToAgentCheckpoints1789717191125] Backfilled 0 checkpoint thread IDs; skipped 0 checkpoints.
+2026-11-29T19:17:29.334010255Z Finished migration AddThreadIdToAgentCheckpoints1789717191125
+2026-11-29T19:17:29.343202832Z Starting migration AddExecutionScopesToCustomRoles1789995003141
+2026-11-29T19:17:29.349388558Z Finished migration AddExecutionScopesToCustomRoles1789995003141
+2026-11-29T19:17:29.358517762Z Starting migration AddAgentThreadOwnership1790014447117
+2026-11-29T19:17:29.447430579Z Finished migration AddAgentThreadOwnership1790014447117
+2026-11-29T19:17:29.454973765Z Starting migration PreventDeploymentKeyDeletion1790054384570
+2026-11-29T19:17:29.457148588Z Finished migration PreventDeploymentKeyDeletion1790054384570
+2026-11-29T19:17:29.465081824Z Starting migration AddConcurrencyLimitToScheduledJob1790073725529
+2026-11-29T19:17:29.487102851Z Finished migration AddConcurrencyLimitToScheduledJob1790073725529
+2026-11-29T19:17:29.495839902Z Starting migration CreateWorkflowPublicationRetryStateTable1790162967151
+2026-11-29T19:17:29.498381880Z Finished migration CreateWorkflowPublicationRetryStateTable1790162967151
+2026-11-29T19:17:29.506874127Z Starting migration AllowTeamsAgentChatSubscriptions1790231058977
+2026-11-29T19:17:29.539062772Z Finished migration AllowTeamsAgentChatSubscriptions1790231058977
+2026-11-29T19:17:29.552839068Z Starting migration CreateAgentMessageQueue1790241069212
+2026-11-29T19:17:29.561798017Z Finished migration CreateAgentMessageQueue1790241069212
+2026-11-29T19:17:29.572160692Z Starting migration AddPendingAuthorizationToCredentials1790319787160
+2026-11-29T19:17:29.579602606Z Finished migration AddPendingAuthorizationToCredentials1790319787160
+2026-11-29T19:17:29.598910563Z Starting migration CreateInstanceAiThreadTabsTable1790342771626
+2026-11-29T19:17:29.603332724Z Finished migration CreateInstanceAiThreadTabsTable1790342771626
+2026-11-29T19:17:29.615777980Z Starting migration AddReportDateToInstanceMonitoringReport1790583238183
+2026-11-29T19:17:29.657125149Z Finished migration AddReportDateToInstanceMonitoringReport1790583238183
+2026-11-29T19:17:29.674097204Z Starting migration AddAgentExecutionMessages1790590278292
+2026-11-29T19:17:29.702102561Z Finished migration AddAgentExecutionMessages1790590278292
+2026-11-29T19:17:29.716388067Z Starting migration CreateMigrationFindingTables1790598807675
+2026-11-29T19:17:29.723470220Z Finished migration CreateMigrationFindingTables1790598807675
+2026-11-29T19:17:29.737511689Z Starting migration AddAgentQueueMessageReferences1790605116208
+2026-11-29T19:17:29.824286690Z Finished migration AddAgentQueueMessageReferences1790605116208
+2026-11-29T19:17:29.837006160Z Starting migration CreateTrustedSourceTables1790672501346
+2026-11-29T19:17:29.845027850Z Finished migration CreateTrustedSourceTables1790672501346
+2026-11-29T19:17:29.857206814Z Starting migration AddAgentMessageSteering1790683443934
+2026-11-29T19:17:29.920916906Z Finished migration AddAgentMessageSteering1790683443934
+2026-11-29T19:17:29.932682124Z Starting migration AddSuspendedAgentBackgroundJobStatus1790689944845
+2026-11-29T19:17:29.997502887Z Finished migration AddSuspendedAgentBackgroundJobStatus1790689944845
+2026-11-29T19:17:30.008398275Z Starting migration MigrateMcpToolPermissions1790758111050
+2026-11-29T19:17:30.057504780Z Finished migration MigrateMcpToolPermissions1790758111050
+2026-11-29T19:17:30.065361374Z Starting migration AllowSendingInstanceReportStatus1790774580617
+2026-11-29T19:17:30.096665370Z Finished migration AllowSendingInstanceReportStatus1790774580617
+2026-11-29T19:17:30.105882693Z Starting migration CreateAgentThreadGrantTable1790837340960
+2026-11-29T19:17:30.107770806Z Finished migration CreateAgentThreadGrantTable1790837340960
+2026-11-29T19:17:30.115743276Z Starting migration AddAgentMessageQueuePosition1790853539575
+2026-11-29T19:17:30.126800924Z Finished migration AddAgentMessageQueuePosition1790853539575
+2026-11-29T19:17:30.136207296Z Starting migration CreateWorkflowSuggestionTables1790928780672
+2026-11-29T19:17:30.150830577Z Finished migration CreateWorkflowSuggestionTables1790928780672
+2026-11-29T19:17:30.163687970Z Starting migration AddAgentMessageQueueSteeringPairCheck1790936314732
+2026-11-29T19:17:30.193660985Z Finished migration AddAgentMessageQueueSteeringPairCheck1790936314732
+2026-11-29T19:17:30.202850443Z Starting migration AddAgentBackgroundJobPause1790937677019
+2026-11-29T19:17:30.284152079Z Finished migration AddAgentBackgroundJobPause1790937677019
+2026-11-29T19:17:30.300164427Z Starting migration CreateAgentPlanTables1791187410548
+2026-11-29T19:17:30.313242616Z Finished migration CreateAgentPlanTables1791187410548
+2026-11-29T19:17:30.327624447Z Starting migration AddOAuthSigningKeyIndexToDeploymentKey1791199417265
+2026-11-29T19:17:30.330730108Z Finished migration AddOAuthSigningKeyIndexToDeploymentKey1791199417265
+2026-11-29T19:17:30.339049854Z Starting migration CreateAgentBudgetSpendTables1791209478293
+2026-11-29T19:17:30.341565384Z Finished migration CreateAgentBudgetSpendTables1791209478293
+2026-11-29T19:17:30.349927570Z Starting migration AddMetadataToTrustedSource1791276719782
+2026-11-29T19:17:30.376331240Z Finished migration AddMetadataToTrustedSource1791276719782
+2026-11-29T19:17:30.382853998Z Starting migration AllowWhatsAppAgentChatSubscriptions1791276719783
+2026-11-29T19:17:30.410843040Z Finished migration AllowWhatsAppAgentChatSubscriptions1791276719783
+2026-11-29T19:17:30.419141483Z Starting migration CreateMigrationWorkflowOwnerTable1791366497000
+2026-11-29T19:17:30.421618324Z Finished migration CreateMigrationWorkflowOwnerTable1791366497000
+2026-11-29T19:17:30.428750368Z Starting migration AddWorkflowSuggestionReviewState1791374893870
+2026-11-29T19:17:30.510243364Z Finished migration AddWorkflowSuggestionReviewState1791374893870
+2026-11-29T19:17:30.516550901Z Starting migration AllowGitLabPromotionProvider1791377741439
+2026-11-29T19:17:30.551858662Z Finished migration AllowGitLabPromotionProvider1791377741439
+2026-11-29T19:17:30.560975352Z Starting migration CreateSelfHealingResultTable1791378361769
+2026-11-29T19:17:30.569731734Z Finished migration CreateSelfHealingResultTable1791378361769
+2026-11-29T19:17:30.579470939Z Starting migration AddVerdictToAgentEvalResult1791448888000
+2026-11-29T19:17:30.584147822Z Finished migration AddVerdictToAgentEvalResult1791448888000
+2026-11-29T19:17:30.592255140Z Starting migration AddActivityEventResourceIndex1791463714234
+2026-11-29T19:17:30.595170934Z Finished migration AddActivityEventResourceIndex1791463714234
+2026-11-29T19:17:30.602502777Z Starting migration CreateIdempotencyKeyTable1791540050944
+2026-11-29T19:17:30.606158683Z Finished migration CreateIdempotencyKeyTable1791540050944
+2026-11-29T19:17:30.614620106Z Starting migration AddTimeoutSecondsToScheduler1791542683581
+2026-11-29T19:17:30.635835885Z Finished migration AddTimeoutSecondsToScheduler1791542683581
+2026-11-29T19:17:30.646772385Z Starting migration MigrateAgentMcpToolPermissions1791809300081
+2026-11-29T19:17:30.648792596Z [MigrateAgentMcpToolPermissions1791809300081] Processed 0 agents rows; migrated 0; skipped 0 malformed rows.
+2026-11-29T19:17:30.650480344Z [MigrateAgentMcpToolPermissions1791809300081] Processed 0 agent_history rows; migrated 0; skipped 0 malformed rows.
+2026-11-29T19:17:30.650513535Z Finished migration MigrateAgentMcpToolPermissions1791809300081
+2026-11-29T19:17:30.658069389Z Starting migration CreateSkillsHubTables1791818723687
+2026-11-29T19:17:30.670570794Z Finished migration CreateSkillsHubTables1791818723687
+2026-11-29T19:17:30.680069214Z Starting migration AddInstanceScopeToAgents1792051765225
+2026-11-29T19:17:30.775424166Z Finished migration AddInstanceScopeToAgents1792051765225
+2026-11-29T19:17:30.784024387Z Starting migration DeleteInstanceAgentsOnRevert1792139680416
+2026-11-29T19:17:30.784492137Z Finished migration DeleteInstanceAgentsOnRevert1792139680416
+2026-11-29T19:17:30.794751093Z Starting migration CreatePromotionRunAndReviewTables1792139680417
+2026-11-29T19:17:30.811370265Z Finished migration CreatePromotionRunAndReviewTables1792139680417
+2026-11-29T19:17:30.829101997Z Starting migration ReplacePromotionConnectionsWithEnvironments1792417570699
+2026-11-29T19:17:30.881316304Z Finished migration ReplacePromotionConnectionsWithEnvironments1792417570699
+2026-11-29T19:17:30.908283855Z Starting migration AddSkillAssistantAvailability1792418677997
+2026-11-29T19:17:30.915555767Z Finished migration AddSkillAssistantAvailability1792418677997
+2026-11-29T19:17:30.934151914Z Starting migration CreateApps1792496430067
+2026-11-29T19:17:31.039571172Z Finished migration CreateApps1792496430067
+2026-11-29T19:17:31.051052247Z Starting migration CreateSelfHealingInvestigationTable1792578704944
+2026-11-29T19:17:31.061334050Z Finished migration CreateSelfHealingInvestigationTable1792578704944
+2026-11-29T19:17:31.073190965Z Starting migration AddSourceExecutionToAgentBackgroundJob1792584485669
+2026-11-29T19:17:31.132887117Z Finished migration AddSourceExecutionToAgentBackgroundJob1792584485669
+2026-11-29T19:17:31.140494669Z Starting migration AddTaskStopToAgentExecutionThreads1792584485670
+2026-11-29T19:17:31.145007419Z Finished migration AddTaskStopToAgentExecutionThreads1792584485670
+2026-11-29T19:17:31.152084190Z Starting migration AddPlanTaskToAgentBackgroundJob1792584485671
+2026-11-29T19:17:31.200331512Z Finished migration AddPlanTaskToAgentBackgroundJob1792584485671
+2026-11-29T19:17:31.209753715Z Starting migration AddGuardrailStopToAgentExecution1792597769231
+2026-11-29T19:17:31.222060641Z Finished migration AddGuardrailStopToAgentExecution1792597769231
+2026-11-29T19:17:31.232086891Z Starting migration RemoveUnusedInstanceAiSettings1792597769232
+2026-11-29T19:17:31.235682840Z Finished migration RemoveUnusedInstanceAiSettings1792597769232
+2026-11-29T19:17:31.243399655Z Starting migration AddAgentExecutionUsageAndLinks1792679908817
+2026-11-29T19:17:31.276420854Z Finished migration AddAgentExecutionUsageAndLinks1792679908817
+2026-11-29T19:17:31.283834465Z Starting migration CreateSelfHealingConfigurations1792742505678
+2026-11-29T19:17:31.402286380Z Finished migration CreateSelfHealingConfigurations1792742505678
+2026-11-29T19:17:31.409114288Z Starting migration AddKindToUserTable1792742505679
+2026-11-29T19:17:31.414346475Z Finished migration AddKindToUserTable1792742505679
+2026-11-29T19:17:31.421393209Z Starting migration ReplaceSelfHealingInvestigationBaseline1792750863544
+2026-11-29T19:17:31.469120975Z Finished migration ReplaceSelfHealingInvestigationBaseline1792750863544
+2026-11-29T19:17:31.480942955Z Starting migration MigrateAgentSkillsToHub1792764566513
+2026-11-29T19:17:31.482569745Z [MigrateAgentSkillsToHub1792764566513] Copied inline agent skills into the skills hub
+2026-11-29T19:17:31.482754435Z Finished migration MigrateAgentSkillsToHub1792764566513
+2026-11-29T19:17:31.490461030Z Starting migration AddSkillMcpAvailability1793000146414
+2026-11-29T19:17:31.495545312Z Finished migration AddSkillMcpAvailability1793000146414
+2026-11-29T19:17:31.502928785Z Starting migration AddAgentVersionMetadata1793035272968
+2026-11-29T19:17:31.515995631Z Finished migration AddAgentVersionMetadata1793035272968
+2026-11-29T19:17:31.523185832Z Starting migration CreateAgentPublishHistory1793035273653
+2026-11-29T19:17:31.533196155Z Finished migration CreateAgentPublishHistory1793035273653
+2026-11-29T19:17:31.544464856Z Starting migration BackfillAgentDraftVersions1793036689320
+2026-11-29T19:17:31.546067359Z Finished migration BackfillAgentDraftVersions1793036689320
+2026-11-29T19:17:31.555867480Z Starting migration CreateServiceAccountDetailsTable1793100089202
+2026-11-29T19:17:31.557702946Z Finished migration CreateServiceAccountDetailsTable1793100089202
+2026-11-29T19:17:31.565144782Z Starting migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688
+2026-11-29T19:17:31.571579227Z Finished migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688
+2026-11-29T19:17:31.579334587Z Starting migration DropInstanceAiIterationLogs1793117284364
+2026-11-29T19:17:31.585047244Z Finished migration DropInstanceAiIterationLogs1793117284364
+2026-11-29T19:17:31.593362078Z Starting migration AddCreatedByThreadIdToAgentChatAttachments1793118209000
+2026-11-29T19:17:31.646252314Z Finished migration AddCreatedByThreadIdToAgentChatAttachments1793118209000
+2026-11-29T19:17:31.657198817Z Starting migration CreateAgentFileGrantsTable1793118209500
+2026-11-29T19:17:31.661138770Z Finished migration CreateAgentFileGrantsTable1793118209500
+2026-11-29T19:17:31.673310134Z Starting migration AddDeletedStatusToAgentMemory1793182079956
+2026-11-29T19:17:31.821821763Z Finished migration AddDeletedStatusToAgentMemory1793182079956
+2026-11-29T19:17:31.828672670Z Starting migration AddSkillSyncTables1793183326821
+2026-11-29T19:17:31.845337528Z Finished migration AddSkillSyncTables1793183326821
+2026-11-29T19:17:31.852212699Z Starting migration StoreAgentMemoryEmbeddingsAsBinary1793204018114
+2026-11-29T19:17:31.880308389Z Finished migration StoreAgentMemoryEmbeddingsAsBinary1793204018114
+2026-11-29T19:17:31.888391765Z Starting migration CreateExecutionLedgerTable1793280161358
+2026-11-29T19:17:31.890486303Z Finished migration CreateExecutionLedgerTable1793280161358
+2026-11-29T19:17:31.900962055Z Starting migration ResetAgentPlansForJobStatus1793353273511
+2026-11-29T19:17:31.904138623Z Finished migration ResetAgentPlansForJobStatus1793353273511
+2026-11-29T19:17:31.911176117Z Starting migration AddExecutionEntityWorkflowIdIndex1793353882390
+2026-11-29T19:17:31.914895725Z Finished migration AddExecutionEntityWorkflowIdIndex1793353882390
+2026-11-29T19:17:31.921960363Z Starting migration AddFirstAuthenticatedAtToTrustedSource1793354377949
+2026-11-29T19:17:31.962643937Z Finished migration AddFirstAuthenticatedAtToTrustedSource1793354377949
+2026-11-29T19:17:31.970116852Z Starting migration AddFilesToAgentBackgroundJob1793362577724
+2026-11-29T19:17:32.009574217Z Finished migration AddFilesToAgentBackgroundJob1793362577724
+2026-11-29T19:17:32.016218566Z Starting migration MoveAgentSkillsToProjects1793370894943
+2026-11-29T19:17:32.019875602Z [MoveAgentSkillsToProjects1793370894943] Renamed agent skills whose name the project already had
+2026-11-29T19:17:32.088604298Z Finished migration MoveAgentSkillsToProjects1793370894943
+2026-11-29T19:17:32.095095356Z Starting migration AddResumeAttemptsToExecutionEntity1793553583760
+2026-11-29T19:17:32.102345271Z Finished migration AddResumeAttemptsToExecutionEntity1793553583760
+2026-11-29T19:17:32.110167949Z Starting migration AddLastDispatchedAtToScheduledJob1793603668718
+2026-11-29T19:17:32.119575603Z Finished migration AddLastDispatchedAtToScheduledJob1793603668718
+2026-11-29T19:17:32.130230615Z Starting migration AddBindingsToAppVersion1793610863974
+2026-11-29T19:17:32.140343677Z Finished migration AddBindingsToAppVersion1793610863974
+2026-11-29T19:17:32.149703177Z Starting migration RemovePublicAppVisibility1793612194540
+2026-11-29T19:17:32.222732755Z Finished migration RemovePublicAppVisibility1793612194540
+2026-11-29T19:17:32.232377158Z Starting migration AddDescriptionToAppVersion1793691670599
+2026-11-29T19:17:32.243763119Z Finished migration AddDescriptionToAppVersion1793691670599
+2026-11-29T19:17:32.254586452Z Starting migration AddContentHashToAgentChatAttachments1794216623022
+2026-11-29T19:17:32.267713513Z Finished migration AddContentHashToAgentChatAttachments1794216623022
+2026-11-29T19:17:32.277697420Z Starting migration AddWaitingStatusToAgentExecution1794238837510
+2026-11-29T19:17:32.357965025Z Finished migration AddWaitingStatusToAgentExecution1794238837510
+2026-11-29T19:17:32.367483650Z Starting migration AddWakeAttemptToAgentBackgroundJob1794310439584
+2026-11-29T19:17:32.422513546Z Finished migration AddWakeAttemptToAgentBackgroundJob1794310439584
+2026-11-29T19:17:32.431764068Z Starting migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000
+2026-11-29T19:17:32.441400790Z Finished migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000
+2026-11-29T19:17:32.452792661Z Starting migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000
+2026-11-29T19:17:32.558982082Z Finished migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000
+2026-11-29T19:17:32.566423729Z Starting migration IndexSelfHealingInvestigationActivity1794320826000
+2026-11-29T19:17:32.569730648Z Finished migration IndexSelfHealingInvestigationActivity1794320826000
+2026-11-29T19:17:32.579588329Z Starting migration AddObservationResumeState1794346847057
+2026-11-29T19:17:32.624102879Z Finished migration AddObservationResumeState1794346847057
+2026-11-29T19:17:32.632231302Z Starting migration AddIsArchivedToAgents1794419301361
+2026-11-29T19:17:32.697593104Z Finished migration AddIsArchivedToAgents1794419301361
+2026-11-29T19:17:32.705191733Z Starting migration CreateAgentTagMappingTable1794480123907
+2026-11-29T19:17:32.708179730Z Finished migration CreateAgentTagMappingTable1794480123907
+2026-11-29T19:17:32.715024731Z Starting migration CreateProjectExecutionLimitTable1794487608531
+2026-11-29T19:17:32.716510744Z Finished migration CreateProjectExecutionLimitTable1794487608531
+2026-11-29T19:17:32.723670463Z Starting migration AddSettingsToWorkflowHistory1794508199000
+2026-11-29T19:17:32.729757522Z Finished migration AddSettingsToWorkflowHistory1794508199000
+2026-11-29T19:17:32.742190798Z Starting migration AddIdentityIdToAgents1794559557165
+2026-11-29T19:17:32.819943007Z Finished migration AddIdentityIdToAgents1794559557165
+2026-11-29T19:17:32.827464282Z Starting migration AddSkillSourceCredentialRequired1794561467357
+2026-11-29T19:17:32.832838697Z Finished migration AddSkillSourceCredentialRequired1794561467357
+2026-11-29T19:17:32.839447802Z Starting migration AddAgentFolderPlacement1794826383663
+2026-11-29T19:17:32.961445089Z Finished migration AddAgentFolderPlacement1794826383663
+2026-11-29T19:17:32.971891118Z Starting migration AddObservationWorkingSet1795024440192
+2026-11-29T19:17:33.035102379Z Finished migration AddObservationWorkingSet1795024440192
+2026-11-29T19:17:33.045299130Z Starting migration AddMigrationReportScopeToCustomInstanceRoles1795177275551
+2026-11-29T19:17:33.048191346Z Finished migration AddMigrationReportScopeToCustomInstanceRoles1795177275551
+2026-11-29T19:17:33.257019526Z n8n Task Broker ready on 127.0.0.1, port 5679
+2026-11-29T19:17:33.348823976Z Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+2026-11-29T19:17:33.533666157Z 
+2026-11-29T19:17:33.533693334Z There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+2026-11-29T19:17:33.533695690Z  - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+2026-11-29T19:17:33.533698792Z  - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+2026-11-29T19:17:33.533700760Z  - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+2026-11-29T19:17:33.533702427Z  - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+2026-11-29T19:17:33.533704011Z  - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+2026-11-29T19:17:33.533718249Z 
+2026-11-29T19:17:33.582749063Z [license SDK] Skipping renewal on init: license cert is not initialized
+2026-11-29T19:17:42.870694317Z Seeded the system trusted source
+2026-11-29T19:17:43.166549075Z Generated new OAuth access-token signing key
+2026-11-29T19:17:44.181966435Z Instance registered
+2026-11-29T19:17:44.182339904Z Cluster aligned on version 2.49.8
+2026-11-29T19:17:44.232143019Z Discovered 4 cluster checks
+2026-11-29T19:17:44.290165037Z Recorded version change: (none) -> 2.49.8
+2026-11-29T19:17:44.639213719Z Generated new instance OAuth JWE key pair
+2026-11-29T19:17:45.684005136Z Sandbox: enabled=false provider=n8n-sandbox (from env)
+2026-11-29T19:17:46.554841465Z Registered runner "JS Task Runner" (daagTbYln_zcnv88UhdbN) 
+2026-11-29T19:17:49.128045048Z Version: 2.49.8
+2026-11-29T19:17:49.129549130Z Building workflow dependency index...
+2026-11-29T19:17:49.235345351Z Scheduler started
+2026-11-29T19:17:49.268913051Z 
+2026-11-29T19:17:49.268946528Z Editor is now accessible via:
+2026-11-29T19:17:49.268949429Z http://localhost:5678
+2026-11-29T19:17:49.321069988Z Finished building workflow dependency index. Processed 0 draft workflows, 0 published workflows, 0 unpublished workflows.
+2026-11-29T19:17:54.337321860Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:17:54.337368899Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:17:54.337375730Z     at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+2026-11-29T19:17:54.337380374Z     at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+2026-11-29T19:17:54.337384701Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-29T19:17:54.337388353Z     at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+2026-11-29T19:17:54.337392988Z     at ClientRequest.emit (node:events:514:20)
+2026-11-29T19:17:54.337396640Z     at emitErrorEvent (node:_http_client:115:11)
+2026-11-29T19:17:54.337400468Z     at TLSSocket.socketErrorListener (node:_http_client:794:5)
+2026-11-29T19:17:54.337404223Z     at TLSSocket.emit (node:events:526:24)
+2026-11-29T19:17:54.337407948Z     at emitErrorNT (node:internal/streams/destroy:170:8)
+2026-11-29T19:17:54.337411715Z     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+2026-11-29T19:17:54.337415523Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-29T19:17:54.337434200Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-29T19:17:54.337438117Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-29T19:17:54.337441269Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-29T19:17:54.337444388Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-29T19:17:54.337448531Z     at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+2026-11-29T19:17:54.337451728Z     at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+2026-11-29T19:17:54.337454614Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+2026-11-29T19:17:54.337457635Z     at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+2026-11-29T19:17:54.337460180Z     at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+2026-11-29T19:17:54.337462850Z 
+2026-11-29T19:17:54.337465130Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:17:54.337467524Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:17:54.337469988Z     at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+2026-11-29T19:17:54.337472430Z 
+2026-11-29T19:17:54.337474712Z Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:17:54.338103912Z A system task run failed
+2026-11-29T19:18:42.854416952Z Received SIGTERM. Shutting down...
+2026-11-29T19:18:43.177742897Z Scheduler stopped
+2026-11-29T19:18:43.223500751Z 
+2026-11-29T19:18:43.223578885Z Stopping n8n...
+2026-11-29T19:19:21.468024128Z Initializing n8n process
+2026-11-29T19:19:22.869818096Z n8n ready on ::, port 5678
+2026-11-29T19:19:23.000641396Z n8n Task Broker ready on 127.0.0.1, port 5679
+2026-11-29T19:19:23.174357292Z Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+2026-11-29T19:19:23.382648970Z 
+2026-11-29T19:19:23.382690460Z There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+2026-11-29T19:19:23.382695910Z  - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+2026-11-29T19:19:23.382699967Z  - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+2026-11-29T19:19:23.382703653Z  - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+2026-11-29T19:19:23.382706638Z  - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+2026-11-29T19:19:23.382710110Z  - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+2026-11-29T19:19:23.382713039Z 
+2026-11-29T19:19:23.400729923Z [license SDK] Skipping renewal on init: license cert is not initialized
+2026-11-29T19:19:29.507231906Z Registered runner "JS Task Runner" (Lo7-BRURGKuFNndokdt_C) 
+2026-11-29T19:19:30.300763235Z Instance registered
+2026-11-29T19:19:30.301277169Z Cluster aligned on version 2.49.8
+2026-11-29T19:19:30.341343751Z Discovered 4 cluster checks
+2026-11-29T19:19:30.841103346Z Sandbox: enabled=false provider=n8n-sandbox (from env)
+2026-11-29T19:19:33.209907898Z Version: 2.49.8
+2026-11-29T19:19:33.220755387Z Building workflow dependency index...
+2026-11-29T19:19:33.307401123Z Scheduler started
+2026-11-29T19:19:33.334713598Z 
+2026-11-29T19:19:33.334754686Z Editor is now accessible via:
+2026-11-29T19:19:33.334760371Z http://localhost:5678
+2026-11-29T19:19:33.408714645Z Finished building workflow dependency index. Processed 0 draft workflows, 1 published workflows, 0 unpublished workflows.
+2026-11-29T19:19:38.366856919Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:19:38.366894552Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:19:38.366900191Z     at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+2026-11-29T19:19:38.366905659Z     at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+2026-11-29T19:19:38.366909933Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-29T19:19:38.366930309Z     at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+2026-11-29T19:19:38.366934507Z     at ClientRequest.emit (node:events:514:20)
+2026-11-29T19:19:38.366937074Z     at emitErrorEvent (node:_http_client:115:11)
+2026-11-29T19:19:38.366939471Z     at TLSSocket.socketErrorListener (node:_http_client:794:5)
+2026-11-29T19:19:38.366941913Z     at TLSSocket.emit (node:events:526:24)
+2026-11-29T19:19:38.366944276Z     at emitErrorNT (node:internal/streams/destroy:170:8)
+2026-11-29T19:19:38.366946740Z     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+2026-11-29T19:19:38.366949396Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-29T19:19:38.366952831Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-29T19:19:38.366955483Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-29T19:19:38.366958517Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-29T19:19:38.366961445Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-29T19:19:38.366965391Z     at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+2026-11-29T19:19:38.366968473Z     at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+2026-11-29T19:19:38.366971353Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+2026-11-29T19:19:38.366974200Z     at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+2026-11-29T19:19:38.366976806Z     at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+2026-11-29T19:19:38.366979601Z 
+2026-11-29T19:19:38.366981913Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:19:38.366984298Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:19:38.366986693Z     at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+2026-11-29T19:19:38.367015288Z 
+2026-11-29T19:19:38.367019263Z Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-29T19:19:38.367281198Z A system task run failed
+2026-11-30T03:33:04.946999691Z The service was not able to process your request
+2026-11-30T03:33:04.949161369Z 500 - "{\"error\":\"model requires more system memory (2.3 GiB) than is available (2.2 GiB)\"}"
+2026-11-30T03:33:04.949178895Z AxiosError: Request failed with status code 500
+2026-11-30T03:33:04.949181749Z     at settle (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:2530:12)
+2026-11-30T03:33:04.949184251Z     at RedirectableRequest.handleResponse (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4731:9)
+2026-11-30T03:33:04.949186629Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-30T03:33:04.949189025Z     at RedirectableRequest._processResponse (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:433:10)
+2026-11-30T03:33:04.949191268Z     at ClientRequest.RedirectableRequest._onNativeResponse (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:109:12)
+2026-11-30T03:33:04.949193632Z     at ClientRequest.wrapper (node:events:639:12)
+2026-11-30T03:33:04.949195621Z     at ClientRequest.emit (node:events:514:20)
+2026-11-30T03:33:04.949197686Z     at HTTPParser.parserOnIncomingClient (node:_http_client:1002:27)
+2026-11-30T03:33:04.949199696Z     at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+2026-11-30T03:33:04.949201793Z     at Socket.socketOnData (node:_http_client:837:22)
+2026-11-30T03:33:04.949203791Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-30T03:33:04.949207982Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-30T03:33:04.949212494Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-30T03:33:04.949215053Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-30T03:33:04.949218755Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-30T03:33:04.949221125Z     at sendLegacyRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/legacy-request.ts:103:6)
+2026-11-30T03:33:04.949233678Z     at executeLegacyRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/legacy-request.ts:57:10)
+2026-11-30T03:33:04.949235330Z     at Object.requestLegacy (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:228:13)
+2026-11-30T03:33:04.949236901Z     at proxyRequestToAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/legacy-request-adapter.ts:32:9)
+2026-11-30T03:33:04.949238650Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/node-execution-context/utils/request-helpers/factory.ts:163:11)
+2026-11-30T03:33:04.949240242Z 
+2026-11-30T03:33:06.818449499Z Webhook execution failed before a response was sent
+
+STDERR
