@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Phase 5 closeout / feature freeze
+
+- Freeze application behavior at f9a6685; make documentation and reproducibility corrections only.
+- Add seven-claim evidence mapping, user reproduction records, a code-grounded learning path and a five-minute synthetic local demo.
+- Declare observed production legal-answer completion 0/1 and preserve all Phase4/5 measurements and limitations.
+- Block public source alpha pending original-team/material rights and dependency-license review; keep local demo conditional and public service NO GO.
+- Classify all93 native advisories by source/local/public scope without equating scanner severity with exploitation.
+- Prepare PR/release-note/manual-checklist drafts only; no push, merge, tag or release.
+
 ## Unreleased — Phase 5 security convergence (proposed v0.2.0-alpha)
 
 - Redact observed unlabelled synthetic PII and Unicode/OCR variants using a normalized matching view while preserving original text outside matched spans.

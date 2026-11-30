@@ -1,5 +1,7 @@
 # Phase 5 最終交付（2026-11-30）
 
+結案更新：此文保留Phase5當時驗收；最新凍結與公開原始碼權利BLOCKED判定見 [CLOSEOUT_REPORT](CLOSEOUT_REPORT.md)。原始測試結果不變。
+
 **CONDITIONAL GO：僅合成資料的受限本機研究展示。公開法律／真實敏感文件部署 NO GO。Alpha 原始碼發布可準備審閱，但本次未推送、合併、建立Tag或Release，等待使用者確認。**
 
 ## 1. Phase 4 與 Phase 5

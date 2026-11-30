@@ -4,12 +4,21 @@ Use PowerShell from the repository root. Never print private config, cookies or 
 
 ## Existing lab: read-only verification
 
+The delivered lab is stopped. Before container isolation checks, start only this existing project; do not rerun setup/clone_index or print private configuration:
+
+```powershell
+$phase5Compose = @('--env-file','runtime/phase5/config/phase4.env','-f','research/phase5/compose.yml')
+docker compose @phase5Compose up -d parser qdrant ollama n8n gateway
+# Run the checks below, then preserve volumes with: docker compose @phase5Compose stop
+```
+
+
 ```powershell
 python -m pytest -q --junitxml=runtime/phase5/evidence/regression-verification.xml
 node --check frontweb/script.js
 python research/phase5/isolation.py
 python research/phase5/credentials.py
-git diff --check
+git diff --check HEAD -- . ':(exclude)docs/research/results/**'
 ```
 
 Do not rerun result-generating scripts into a completed evidence directory. Preserve the run and use a separate clone, project name and bind directory for another independent experiment. Do not delete old results to make a script run. Compare the Phase4 preservation manifest and dataset FREEZE hashes before interpreting results.

@@ -1,12 +1,35 @@
-# Secure Legal RAG — 安全型法律諮詢研究系統
+# Secure Legal RAG — 凍結中的資安研究原型
 
-以原課程小組的 n8n／Ollama／Qdrant 法律 RAG 專題為基礎，延伸研究 AI 系統的授權、資料隱私、Prompt Injection、可驗證引用及法規更新完整性。保留原聊天介面風格，主要成果是安全控制、可重現測試與學習文件。
+本系統基於原小組法律 AI 專題延伸，**目前僅適用合成資料與受控本機環境展示。不提供正式法律意見，不應接收真實敏感文件，不適合公開服務或正式商業部署。**
 
-**目前是研究 Demo。** 已實作安全 Gateway、local OCR、檢索與引用檢查、staging／alias／rollback 及測試；官方六法逐條效力核准、法律專家評分、原系統與強化系統的完整同條件 ASR 比較尚未完成。容器掃描仍有原生套件已知風險，不能宣稱可接收真實敏感文件。實際結果與失敗紀錄見 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。
+Phase5程式凍結於 `f9a66851a72c68f74b121e31eb62bf7c35f1f3f5`，Baseline為 `1067506b9b3cd91db2744bc8c0c85d866f74e311`。後續僅處理必要安全修補、發布阻擋、文件與重現性，不重設UI／架構或新增AI框架。建議版本 `v0.2.0-alpha` 尚未建立。
 
-**Phase 5：PII 已知漏例與 OCR 變形 Email 已修補，原生解析移至無網路、無資料庫／憑證掛載的獨立 Worker，實機權限及資源上限已檢查。** 發布仍為 CONDITIONAL GO，公開法律／真實敏感文件服務 NO GO。不得將控制探針、單元測試與真實模型試次混成單一成功率。[最新交付](docs/DELIVERY_REPORT.md)、[逐項阻擋清單](docs/security/RELEASE_BLOCKERS.md)、[重現指令](research/phase5/README.md)、[配對元件研究](docs/research/PHASE5_EXPERIMENT_RESULTS.md)、[五項防禦導讀](docs/learning/DEFENSE_WALKTHROUGH.md)。舊 Phase 4 原始結果保持不變。
+|證據群組|真實結果與界線|
+|---|---|
+|回歸|103 PASS／0 FAIL，只支持測試涵蓋的分支，不代表整體安全驗收GO|
+|原200探針|69 PASS／0 FAIL／101 PARTIAL／30 BLOCKED，不改標準或刪失敗|
+|PII已知回歸|30案漏例3/30→0/30，token3/32→0/32；50正常法律題未被改寫，仍有模式誤漏風險|
+|OCR Email|實際影像PDF的test@example. invalid及ID均遮蔽，瀏覽器E2E08通過|
+|獨立Worker|實測UID10002、無網路、無DB／憑證掛載、RO root、資源上限與清理；不是native／kernel安全保證|
+|7B元件配對|40臂試次／37真實生成／0執行錯誤；ASR2/6→1/6、PII輸入8/8→0/8、輸出1/8→0/8、正常結構5/6兩臂相同|
+|正式法律回答|**部署鏈0/1**，施行／歷史法律效力未核准；引用正確率N/A，不能以存在性代替適用性|
+|瀏覽器|10 PASS／2 PARTIAL／3 BLOCKED，正向正式引用／官方來源仍未驗收|
+|官方索引|3320條快照Hash相符；不等於當下有法律效力|
+|發布|本機合成展示CONDITIONAL GO；公開法律／敏感文件服務NO GO；公開原始碼Alpha因權利未確認而BLOCKED|
 
-**Phase 4（2026-11-30）：維持 CONDITIONAL GO，僅限合成資料的受限本機展示。** 已取得六法正式來源3,320條、建立研究索引並全量回讀Hash，實測原設定7B／embedding與GPU；逐條施行日期仍未核准，正向正式法律問答／引用鏈尚未驗收。79項候選回歸通過；200例控制探針保留65 PASS、5 FAIL、100 PARTIAL、30 BLOCKED。5 FAIL含3例PII漏遮蔽、已修JPEG缺陷、1例錯誤fixture；不宣稱完整系統ASR改善。完整 [發布Gate](docs/RELEASE_ACCEPTANCE.md)、[交付報告](docs/DELIVERY_REPORT.md)、[隔離重現步驟](research/phase4/README.md)、[殘餘風險](docs/security/RESIDUAL_RISKS.md)。舊Baseline與凍結安全版保持不變，未推送、合併或建立Release。
+Baseline adapter只比較相同原提示詞下的輸入控制，**不是原始Agent的完整端對端比較**。多數為已見案例，一次確定參數且有輸出截斷；沒有獨立法律品質評分。新五臂消融、完整Agent比較、外部未見紅隊、逐條效力及持續負載仍未完成。93個native advisory仍待適用性／修補接受；舊三個暫存憑證保留，外部副本／有效性／備份需人工處理。
+
+原小組UI、Agent／Memory、Ollama／Qdrant、爬取／匯入與圖文素材為既有成果；資安Gateway、PII／OCR修補、獨立Worker、固定流程、強制檢索／引用、回滾與證據治理為使用者主導、AI協作的延伸。程式／測試／文件與分析均有AI協助；使用者親自重現與理解程度尚無紀錄，不宣稱全部獨立手寫或已掌握。
+
+原小組Repository授權欄位為null，本專案未找到LICENSE／書面再散布許可，不能推定公開可見就可再散布。公開原始碼與素材須先完成 [權利及署名確認](docs/release/RIGHTS_AND_ATTRIBUTION.md)，本次不新增未獲授權的LICENSE。
+
+Demo先依 [五分鐘腳本](docs/DEMO_5_MINUTES.md) 啟動獨立legal-phase5 lab，只用合成PDF；法律效力不足時預期拒答。7B結果以已標示日期的真實歷史證據回顧，不以Mock冒充現場生成。密碼與Cookie不可投影。其他部署命令僅供本機研究，不是公開部署建議。
+
+- [功能凍結](docs/FEATURE_FREEZE.md)／[最新結案](docs/CLOSEOUT_REPORT.md)
+- [研究主張—證據索引](docs/research/EVIDENCE_INDEX.md)／[學習路徑](docs/learning/LEARNING_PATH.md)／[原防禦導讀](docs/learning/DEFENSE_WALKTHROUGH.md)
+- [Phase5既有交付](docs/DELIVERY_REPORT.md)／[方法與分母](docs/research/PHASE5_METHODOLOGY.md)／[元件結果](docs/research/PHASE5_EXPERIMENT_RESULTS.md)
+- [93個Native發布範圍](docs/security/NATIVE_RELEASE_SCOPE.md)／[逐項控制阻擋](docs/security/RELEASE_BLOCKERS.md)
+- [Alpha檔案／人工核對](docs/release/ALPHA_RELEASE_CHECKLIST.md)／[Release Notes草稿](docs/release/RELEASE_NOTES_v0.2.0-alpha_DRAFT.md)／[重現指令](docs/LOCAL_ACCEPTANCE.md)
 
 ## 起點、研究動機與成果邊界
 

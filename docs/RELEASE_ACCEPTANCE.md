@@ -1,5 +1,7 @@
 # Phase 5 發布驗收
 
+結案更新：此文保留Phase5當時驗收；最新凍結與公開原始碼權利BLOCKED判定見 [CLOSEOUT_REPORT](CLOSEOUT_REPORT.md)。原始測試結果不變。
+
 總判定 CONDITIONAL GO；公開法律／真實敏感文件服務 NO GO；受限本機合成研究展示可繼續。`v0.2.0-alpha` 原始碼草稿待使用者核准，不自動推送。
 
 |驗收群組|Phase 4|Phase 5|解讀|
