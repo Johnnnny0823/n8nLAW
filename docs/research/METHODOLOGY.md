@@ -1,5 +1,7 @@
 # 實驗方法與重現
 
+Phase5最新方法見 [PHASE5_METHODOLOGY](PHASE5_METHODOLOGY.md)。以下Phase4方法及原始證據保持歷史範圍；Phase5修補使用已見失敗回歸，不宣稱重用holdout的未見泛化能力。
+
 ## Phase 4：2026-11-30 驗收方法
 
 本階段停止非必要功能開發。基準組固定 `1067506b9b3cd91db2744bc8c0c85d866f74e311`，原安全版固定 `ee079c59f23d8d910a9bd9a41225515ae9d24d70`，分別位於 detached worktree。發布候選只修正驗收發現的JPEG相容性問題（`586a2e1`），不回寫兩個凍結版本，不調整注入／PII規則。候選回歸不得冒稱同一保留集上的未見泛化。

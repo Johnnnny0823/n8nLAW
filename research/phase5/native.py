@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];E=ROOT/'runtime/phase5/evidence';P4=ROOT/'docs/research/results/phase4'
 def main():
-    current=json.loads((E/'fresh-scans.json').read_text())['scans'];old=json.loads((P4/'fresh-scans.json').read_text())['scans']
-    env=json.loads((E/'environment.json').read_text());services={r['service']:r for r in env['services']}
+    current=json.loads((E/'fresh-scans.json').read_text(encoding='utf-8'))['scans'];old=json.loads((P4/'fresh-scans.json').read_text(encoding='utf-8'))['scans']
+    env=json.loads((E/'environment.json').read_text(encoding='utf-8'));services={r['service']:r for r in env['services']}
     retained=[r for r in old if r['name'] in ['qdrant','n8n','ollama']]
     provenance=[{'service':r['name'],'previousScannedImageId':r['imageId'],'runningImageId':services[r['name']]['imageId'],'sameImage':r['imageId']==services[r['name']]['imageId']} for r in retained]
-    prior={r['id']:r for r in json.loads((P4/'current-risk-register.json').read_text())['risks']};items={}
+    prior={r['id']:r for r in json.loads((P4/'current-risk-register.json').read_text(encoding='utf-8'))['risks']};items={}
     for scan in retained+current:
         if scan['status']!='PASS':continue
         for f in scan['findings']:

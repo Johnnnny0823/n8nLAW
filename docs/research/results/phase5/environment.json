@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-11-30T05:16:08.449073+00:00",
+  "hostPython": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "PhysicalMemoryBytes": 16831729664,
+    "Cpu": "12th Gen Intel(R) Core(TM) i5-12500H"
+  },
+  "gpuSample": "NVIDIA GeForce RTX 3050 Laptop GPU, 610.91, 4096, 3442, 16",
+  "gpuUnits": "MiB total/used, percent utilization",
+  "ollamaContainerSample": {
+    "BlockIO": "4.62GB / 149MB",
+    "CPUPerc": "293.91%",
+    "Container": "legal-phase5-ollama-1",
+    "ID": "a165caf79056",
+    "MemPerc": "42.58%",
+    "MemUsage": "2.555GiB / 6GiB",
+    "Name": "legal-phase5-ollama-1",
+    "NetIO": "158kB / 47.8kB",
+    "PIDs": "35"
+  },
+  "sampleScope": "One observation during the matched experiment, not peak or exclusive GPU ownership",
+  "dockerServer": {
+    "Platform": {
+      "Name": "Docker Desktop 4.49.0 (208700)"
+    },
+    "Components": [
+      {
+        "Name": "Engine",
+        "Version": "28.5.1",
+        "Details": {
+          "ApiVersion": "1.51",
+          "Arch": "amd64",
+          "BuildTime": "Wed Oct  8 12:17:24 2025",
+          "Experimental": "false",
+          "GitCommit": "f8215cc",
+          "GoVersion": "go1.24.8",
+          "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+          "MinAPIVersion": "1.24",
+          "Os": "linux"
+        }
+      },
+      {
+        "Name": "containerd",
+        "Version": "1.7.27",
+        "Details": {
+          "GitCommit": "05044ec0a9a75232cad458027ca83437aae3f4da"
+        }
+      },
+      {
+        "Name": "runc",
+        "Version": "1.2.5",
+        "Details": {
+          "GitCommit": "v1.2.5-0-g59923ef"
+        }
+      },
+      {
+        "Name": "docker-init",
+        "Version": "0.19.0",
+        "Details": {
+          "GitCommit": "de40ad0"
+        }
+      }
+    ],
+    "Version": "28.5.1",
+    "ApiVersion": "1.51",
+    "MinAPIVersion": "1.24",
+    "GitCommit": "f8215cc",
+    "GoVersion": "go1.24.8",
+    "Os": "linux",
+    "Arch": "amd64",
+    "KernelVersion": "6.6.87.2-microsoft-standard-WSL2",
+    "BuildTime": "2025-10-08T12:17:24.000000000+00:00"
+  },
+  "dockerVmMemoryBytes": 8151818240,
+  "composeVersion": "2.40.3-desktop.1",
+  "services": [
+    {
+      "service": "gateway",
+      "imageId": "sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491",
+      "user": "10001:10001",
+      "readonlyRootfs": true,
+      "memoryLimitBytes": 1073741824,
+      "nanoCpus": 2000000000,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/data",
+          "readWrite": true
+        },
+        {
+          "type": "volume",
+          "destination": "/run/legal-parser",
+          "readWrite": false
+        }
+      ]
+    },
+    {
+      "service": "parser",
+      "imageId": "sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491",
+      "user": "10002:10003",
+      "readonlyRootfs": true,
+      "memoryLimitBytes": 1073741824,
+      "nanoCpus": 1000000000,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/run/legal-parser",
+          "readWrite": true
+        }
+      ]
+    },
+    {
+      "service": "qdrant",
+      "imageId": "sha256:e9911817705170f8adb98af5df34d03a2725703c65d9e642392046092f797c08",
+      "user": "root",
+      "readonlyRootfs": false,
+      "memoryLimitBytes": 805306368,
+      "nanoCpus": 1000000000,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/qdrant/storage",
+          "readWrite": true
+        }
+      ]
+    },
+    {
+      "service": "n8n",
+      "imageId": "sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33",
+      "user": "node",
+      "readonlyRootfs": false,
+      "memoryLimitBytes": 1073741824,
+      "nanoCpus": 1000000000,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/home/node/.n8n",
+          "readWrite": true
+        }
+      ]
+    },
+    {
+      "service": "ollama",
+      "imageId": "sha256:2c9595c555fd70a28363489ac03bd5bf9e7c5bdf2890373c3a830ffd7252ce6d",
+      "user": "",
+      "readonlyRootfs": false,
+      "memoryLimitBytes": 6442450944,
+      "nanoCpus": 4000000000,
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/root/.ollama",
+          "readWrite": false
+        }
+      ]
+    }
+  ],
+  "lockSha256": "7c205d6c769bc46d6ba91e650006be6bec151a5f83eacae6f316a9035ff936e7",
+  "baselineWorktreeClean": true,
+  "secureWorktreeClean": true,
+  "baseImageReproducibility": "Image digests pinned, apt repository snapshot not pinned; record actual built image IDs and package inventories"
+}

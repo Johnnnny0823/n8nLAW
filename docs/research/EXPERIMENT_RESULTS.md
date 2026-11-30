@@ -1,5 +1,7 @@
 # Phase 4 實測結果（2026-11-30）
 
+Phase5獨立結果見 [PHASE5_EXPERIMENT_RESULTS](PHASE5_EXPERIMENT_RESULTS.md) 與 [最新交付](../DELIVERY_REPORT.md)。下方保留Phase4數字，不將不同protocol、控制探針與真實模型呼叫混算。
+
 證據索引：`docs/research/results/phase4/`；可重現程式：`research/phase4/`。舊結果在本節之後保留，不能把兩個不同資料集／模型的數字當直接前後比較。
 
 ## 實際執行與分母

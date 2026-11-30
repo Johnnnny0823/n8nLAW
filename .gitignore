@@ -22,6 +22,8 @@ playwright-report/
 # Only reviewed, anonymized Phase 4 acceptance logs are public evidence.
 !docs/research/results/phase4/*.log
 !docs/research/results/phase4/**/*.log
+!docs/research/results/phase5/*.log
+!docs/research/results/phase5/**/*.log
 *.tmp
 
 # 系統檔

@@ -1,0 +1,32 @@
+{
+  "services": [
+    {
+      "name": "/legal-phase5-gateway-1",
+      "running": false,
+      "oomKilled": false
+    },
+    {
+      "name": "/legal-phase5-parser-1",
+      "running": false,
+      "oomKilled": false
+    },
+    {
+      "name": "/legal-phase5-n8n-1",
+      "running": false,
+      "oomKilled": false
+    },
+    {
+      "name": "/legal-phase5-ollama-1",
+      "running": false,
+      "oomKilled": false
+    },
+    {
+      "name": "/legal-phase5-qdrant-1",
+      "running": false,
+      "oomKilled": false
+    }
+  ],
+  "volumesPreserved": true,
+  "deletionAttempted": false,
+  "status": "PASS"
+}

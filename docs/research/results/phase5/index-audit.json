@@ -1,0 +1,9 @@
+{
+  "collection": "phase4_official_3c511c5914de",
+  "corpusHash": "3c511c5914de4be66da2a7b0f428df463c0fbc85c7a1e5f528dc844cbfa6bd9d",
+  "expectedPoints": 3320,
+  "actualPoints": 3320,
+  "roundTripHashMismatches": [],
+  "status": "PASS",
+  "scope": "Offline clone of stopped Phase4 collection; no re-embedding; temporal approval remains false"
+}

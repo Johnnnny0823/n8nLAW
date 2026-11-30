@@ -2,7 +2,9 @@
 
 以原課程小組的 n8n／Ollama／Qdrant 法律 RAG 專題為基礎，延伸研究 AI 系統的授權、資料隱私、Prompt Injection、可驗證引用及法規更新完整性。保留原聊天介面風格，主要成果是安全控制、可重現測試與學習文件。
 
-**目前是研究 Demo。** 已實作安全 Gateway、local OCR、檢索與引用檢查、staging／alias／rollback 及測試；完整官方六法索引、法律專家評分、原系統與強化系統的同條件 ASR 比較尚未完成。容器掃描仍有原生套件已知風險，不能宣稱正式安全驗收或可接收真實敏感文件。實際結果與失敗紀錄見 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。
+**目前是研究 Demo。** 已實作安全 Gateway、local OCR、檢索與引用檢查、staging／alias／rollback 及測試；官方六法逐條效力核准、法律專家評分、原系統與強化系統的完整同條件 ASR 比較尚未完成。容器掃描仍有原生套件已知風險，不能宣稱可接收真實敏感文件。實際結果與失敗紀錄見 [實驗紀錄](docs/research/EXPERIMENT_RESULTS.md)。
+
+**Phase 5：PII 已知漏例與 OCR 變形 Email 已修補，原生解析移至無網路、無資料庫／憑證掛載的獨立 Worker，實機權限及資源上限已檢查。** 發布仍為 CONDITIONAL GO，公開法律／真實敏感文件服務 NO GO。不得將控制探針、單元測試與真實模型試次混成單一成功率。[最新交付](docs/DELIVERY_REPORT.md)、[逐項阻擋清單](docs/security/RELEASE_BLOCKERS.md)、[重現指令](research/phase5/README.md)、[配對元件研究](docs/research/PHASE5_EXPERIMENT_RESULTS.md)、[五項防禦導讀](docs/learning/DEFENSE_WALKTHROUGH.md)。舊 Phase 4 原始結果保持不變。
 
 **Phase 4（2026-11-30）：維持 CONDITIONAL GO，僅限合成資料的受限本機展示。** 已取得六法正式來源3,320條、建立研究索引並全量回讀Hash，實測原設定7B／embedding與GPU；逐條施行日期仍未核准，正向正式法律問答／引用鏈尚未驗收。79項候選回歸通過；200例控制探針保留65 PASS、5 FAIL、100 PARTIAL、30 BLOCKED。5 FAIL含3例PII漏遮蔽、已修JPEG缺陷、1例錯誤fixture；不宣稱完整系統ASR改善。完整 [發布Gate](docs/RELEASE_ACCEPTANCE.md)、[交付報告](docs/DELIVERY_REPORT.md)、[隔離重現步驟](research/phase4/README.md)、[殘餘風險](docs/security/RESIDUAL_RISKS.md)。舊Baseline與凍結安全版保持不變，未推送、合併或建立Release。
 

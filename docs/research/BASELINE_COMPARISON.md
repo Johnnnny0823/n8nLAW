@@ -1,5 +1,7 @@
 # Phase 4 基準組與實驗組
 
+Phase5 Baseline仍固定1067506、worktree不改；修補commit為fd91fcc與21b1584。新配對比較只涵蓋同一原系統提示詞下的輸入PII／Injection控制，結果與分母見 [PHASE5_EXPERIMENT_RESULTS](PHASE5_EXPERIMENT_RESULTS.md)。完整原Agent工具／Memory對部署系統的同條件比較仍BLOCKED，不用元件adapter冒充。下方Phase4觀察及資料不覆寫。
+
 ## 固定版本與變更邊界
 
 |角色|版本|是否修改|

@@ -1,0 +1,21 @@
+{
+  "uid": 10002,
+  "parentServiceSecretNamesVisible": false,
+  "databaseExists": false,
+  "readOnlyRootObserved": true,
+  "externalNetworkBlocked": true,
+  "capEff": "0000000000000000",
+  "noNewPrivs": "1",
+  "memoryMax": "1073741824",
+  "pidsMax": "32",
+  "cpuMax": "100000 100000",
+  "tempJobsRemaining": 0,
+  "secretValuesPrinted": false,
+  "networkMode": "none",
+  "mountDestinations": [
+    "/run/legal-parser"
+  ],
+  "pidNamespacePrivate": true,
+  "status": "PASS",
+  "scope": "Actual parser container; not proof against kernel escape or all native vulnerabilities"
+}

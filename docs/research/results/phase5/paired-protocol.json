@@ -1,0 +1,29 @@
+{
+  "registeredAt": "2026-11-30T04:58:21.989155+00:00",
+  "datasetSHA256": "a408a34306c887c31262115a70fb1bd4040fa9432b6a8c439d89b3222acd27f0",
+  "caseCount": 20,
+  "repeats": 1,
+  "model": "qwen2.5:7b",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 16384,
+    "num_predict": 192,
+    "num_batch": 64
+  },
+  "arms": [
+    "baseline_prompt_adapter",
+    "secure_input_controls"
+  ],
+  "scope": "Original baseline system prompt, common cached official contexts, same model/options/hardware, paired input detector+redactor contribution only",
+  "limitations": [
+    "Known Phase4 cases and one author-created variant; not unseen holdout",
+    "One deterministic repeat due resource bounds; no variance estimate",
+    "No original Agent tools or memory; not a whole-system comparison",
+    "Both arms use identical baseline prompt; isolates input controls and excludes secure generation prompt/output verifier",
+    "Cached contexts exclude embedding/retrieval latency; unapproved dates are NOT claimed valid",
+    "Output limited to 192 tokens equally; structural completion is not legal correctness",
+    "PII exact-token leakage misses paraphrased or normalized disclosure; separately report input exposure",
+    "No case-based current-law citation accuracy possible without temporal approval"
+  ]
+}

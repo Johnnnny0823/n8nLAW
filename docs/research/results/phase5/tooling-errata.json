@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PII-INITIAL-OVERREDACTION",
+    "evidence": [
+      "targeted.xml",
+      "targeted-fixed.xml"
+    ],
+    "rootCause": "New standalone surname heuristic initially also masked a legal amount term",
+    "resolution": "Legal term exclusions and preservation regressions before committing fix",
+    "status": "RESOLVED"
+  },
+  {
+    "id": "F-017-TRANSPORT",
+    "evidence": [
+      "control-probes-initial.jsonl",
+      "control-probes.jsonl",
+      "phase5-boundary-tests.xml"
+    ],
+    "rootCause": "TimeoutError inherits OSError",
+    "resolution": "Preserve TimeoutError before transport errors",
+    "status": "RESOLVED"
+  },
+  {
+    "id": "BROWSER-ACCOUNT-NAMES",
+    "evidence": [
+      "browser-e2e-initial.json",
+      "browser-final/browser-e2e.json"
+    ],
+    "rootCause": "Harness retained Phase4 other/admin account names in new lab",
+    "resolution": "Use Phase5 synthetic accounts and rerun all15 steps",
+    "status": "RESOLVED"
+  },
+  {
+    "id": "NATIVE-REPORT-ENCODING",
+    "evidence": [
+      "native-risk-register.json"
+    ],
+    "rootCause": "Windows default cp950 could not read UTF8 primary-risk text",
+    "resolution": "Explicit UTF8 reads; reconciliation completed without changing scan findings",
+    "status": "RESOLVED"
+  }
+]

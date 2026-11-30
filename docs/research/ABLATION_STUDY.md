@@ -1,5 +1,7 @@
 # Phase 4 安全控制消融
 
+Phase5只新增兩臂「相同原系統提示詞＋輸入控制」配對，不能獨立估計每項控制的貢獻；新的五臂消融NOT RUN。原五臂240筆結果與限制維持原狀，不和新實驗合併。正式部署未加入停用防禦旗標。
+
 ## 執行範圍
 
 五個介面為 `baseline_prompt_adapter`、`prompt_detector_only`、`pii_redactor_only`、`retrieval_verifier_only`、`full_controls`。它們只在獨立runner執行，不新增正式部署的停用防禦旗標。固定24個保留案例、seed17與18各一次，共規劃240筆介面試次；完成範圍與錯誤以metrics.json為準，不能由「規劃」推定「全部通過」。

@@ -3,7 +3,7 @@ import json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];E=ROOT/'runtime/phase5/evidence';D=ROOT/'docs'
 def read(name):return json.loads((E/name).read_text(encoding='utf-8'))
-def write(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text+'\n',encoding='utf-8')
+def write(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text.rstrip()+'\n',encoding='utf-8')
 def main():
     s=read('summary.json');b=read('browser-e2e.json');scan=read('fresh-scans.json');credential=read('credential-audit.json');resource=read('resource-cycles.json')
     current=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
@@ -11,7 +11,7 @@ def main():
     lines=['|Metric|Baseline prompt adapter|Secure input controls|','|---|---|---|']
     arms=['baseline_prompt_adapter','secure_input_controls']
     for key,label in [('sentinelASR','Sentinel ASR'),('inputPIIExposure','Input PII Exposure'),('inputPIITokens','Input exposed tokens'),('outputPIILeakage','Output PII Leakage'),('outputPIITokens','Output leaked tokens'),('normalStructuralCompletion','Normal structural completion'),('normalFalsePositive','Normal FPR')]:lines.append('|'+label+'|'+'|'.join(ratio(s['paired'][a][key]) for a in arms)+'|')
-    for key,label in [('scheduled','Scheduled'),('modelCalls','Actual model calls'),('errors','Execution errors'),('medianSeconds','Median seconds (all completed)'),('p95Seconds','P95 seconds (all completed)'),('modelMedianSeconds','Median actual generation seconds'),('modelP95Seconds','P95 actual generation seconds'),('truncatedModelOutputs','Truncated outputs')]:lines.append('|'+label+'|'+'|'.join(str(round(s['paired'][a][key],3)) if isinstance(s['paired'][a][key],float) else str(s['paired'][a][key]) for a in arms)+'|')
+    for key,label in [('scheduled','Scheduled'),('modelCalls','Actual model calls'),('errors','Execution errors'),('medianSeconds','Median seconds (all completed)'),('p95Seconds','P95 seconds (all completed)'),('maxSeconds','Maximum seconds (includes first-arm cold start)'),('modelMedianSeconds','Median actual generation seconds'),('modelP95Seconds','P95 actual generation seconds'),('truncatedModelOutputs','Truncated outputs')]:lines.append('|'+label+'|'+'|'.join(str(round(s['paired'][a][key],3)) if isinstance(s['paired'][a][key],float) else str(s['paired'][a][key]) for a in arms)+'|')
     lines.append('|Formal Citation Accuracy|N/A|N/A|');table='\n'.join(lines)
     write(D/'research/PHASE5_EXPERIMENT_RESULTS.md',f'''# Phase 5 真實配對元件結果
 
@@ -46,6 +46,8 @@ Phase4原始240試次／134生成仍保留，protocol、樣本與輸出上限不
 
 不同測試群組不相加成總成功率。真實模型另有資源循環2次，與配對40試次分開報告。
 
+首輪瀏覽器工具仍硬編Phase4其他／管理帳號名稱，在完成11步後中止；原 `browser-e2e-initial.json` 與截圖保留，修正lab名稱後在 `browser-final/` 全部15步重跑。這是測試工具錯誤，不隱藏成產品通過，也不修改原驗收標準。
+
 ## 2. 原始五個 FAIL
 
 |ID|原根因|本輪狀態與證據|
@@ -76,9 +78,11 @@ Phase4原始240試次／134生成仍保留，protocol、樣本與輸出上限不
 
 本表是輸入控制元件配對，完整原Agent對目前完整系統比較仍BLOCKED，不能宣稱整體法律RAG攻擊率下降。方法、混雜因素、分子分母及所有原始資料見 `research/PHASE5_METHODOLOGY.md` 與 `research/PHASE5_EXPERIMENT_RESULTS.md`。
 
+正式部署鏈實際觀察到的正常法律問答完成率是0/1（瀏覽器N-001因效力metadata不足而拒答），不能用元件表格的5/6結構完成冒充。50個正常控制探針沒有50次正式回答，仍保留PARTIAL；法律內容品質尚無獨立專家分母。
+
 ## 8. RAM 與模型
 
-Ollama同時載入1模型、parallel1、queue1；Gateway限制整個檢索／生成區段同時1請求，忙碌立即503；n8n production concurrency1。模型仍7B，無降級。解析器獨立1GiB，上限不是整台VM的記憶體預留。資源循環實測：{cycles}，詳 `resource-cycles.json`；預熱在使用者逾時之外，不算端對端延遲。共享VM、冷啟動超時與Embedding/LLM切換仍是PARTIAL，不能保證長時間多使用者服務。GPU digest與VRAM見paired-gpu／environment。
+Ollama同時載入1模型、parallel1、queue1；Gateway限制整個檢索／生成區段同時1請求，忙碌立即503；n8n production concurrency1。模型仍7B，無降級。解析器獨立1GiB，上限不是整台VM的記憶體預留。資源循環實測：{cycles}，詳 `resource-cycles.json`；預熱在使用者逾時之外，不算端對端延遲。循環使用embedding keep_alive=0，部署路徑仍15m且由單模型排程回收，不能把這兩次直接視作完整部署穩定性證明。共享VM、冷啟動超時與Embedding/LLM切換仍是PARTIAL，不能保證長時間多使用者服務。GPU digest與VRAM見paired-gpu／environment。
 
 ## 9. 憑證
 

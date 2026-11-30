@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Phase 5 security convergence (proposed v0.2.0-alpha)
+
+- Redact observed unlabelled synthetic PII and Unicode/OCR variants using a normalized matching view while preserving original text outside matched spans.
+- Move production PDF/image/OCR parsing to a separate non-root, networkless, read-only Worker with no Gateway database or credential mounts; fail closed without a local fallback.
+- Bound model pipeline concurrency, loaded models and n8n executions; preserve real cold-start and memory limitations.
+- Re-run the unchanged 200 controls, retain historical failures and fixture errata, and add separate real-model, browser, temporal metadata and isolation evidence.
+- Track every prior non-PASS probe, browser gap and native advisory; keep current-law approval and full original Agent comparison incomplete where evidence is insufficient.
+- Add reproducible instructions and a five-mechanism student walkthrough. No push, tag, merge or release is authorized in this step.
+
 ## Unreleased — Phase 4 acceptance (proposed v0.2.0-alpha)
 
 - Fix valid single-frame JPEG uploads rejected because Pillow JPEG objects lack `n_frames`; preserve the failing frozen-version evidence and add a regression test.

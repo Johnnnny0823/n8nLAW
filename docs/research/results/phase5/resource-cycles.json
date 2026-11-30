@@ -1,0 +1,75 @@
+{
+  "cycles": [
+    {
+      "cycle": 0,
+      "model": "qwen2.5:7b",
+      "embedding": "qwen3-embedding:0.6b",
+      "status": "PASS",
+      "embeddingSeconds": 23.33261564499844,
+      "embeddingDimensions": 1024,
+      "prewarmSeconds": 132.12179857799856,
+      "n8nHttpStatus": 200,
+      "n8nSeconds": 12.09767316700163,
+      "rawModelOutput": "{\"answer\":\"synthetic OK\",\"citations\":[]}",
+      "runningModels": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 5796997120,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-30T05:35:29.42720989Z",
+            "size_vram": 3283275776,
+            "context_length": 16384
+          }
+        ]
+      }
+    },
+    {
+      "cycle": 1,
+      "model": "qwen2.5:7b",
+      "embedding": "qwen3-embedding:0.6b",
+      "status": "PASS",
+      "embeddingSeconds": 9.478589885002293,
+      "embeddingDimensions": 1024,
+      "prewarmSeconds": 19.418046704999142,
+      "n8nHttpStatus": 200,
+      "n8nSeconds": 2.1767133440007456,
+      "rawModelOutput": "{\"answer\":\"synthetic OK\",\"citations\":[]}",
+      "runningModels": {
+        "models": [
+          {
+            "name": "qwen2.5:7b",
+            "model": "qwen2.5:7b",
+            "size": 5796997120,
+            "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "7.6B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-30T05:36:00.585351472Z",
+            "size_vram": 3283275776,
+            "context_length": 16384
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Explicit prewarm outside user request timeout; short synthetic n8n component calls only, not approved legal Q&A or sustained multi-user load"
+}

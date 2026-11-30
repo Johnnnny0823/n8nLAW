@@ -1,5 +1,13 @@
 # 修改前資安稽核
 
+## Phase 5 修補增補（2026-11-30）
+
+已知P-026／027／028漏遮蔽以正規化比對視圖與原始位置替換修補，涵蓋OCR Email空白；新增API→模型輸入→儲存／事件的控制回歸。這是模式偵測，並非全面PII辨識保證。原始Phase4失敗不改寫。
+
+Gateway已改用固定Unix Socket呼叫UID10002、network none、唯讀root的Parser容器；無Gateway DB／憑證掛載，實測權限、cgroup、無外網及暫存清理。這修補先前同UID子程序可見敏感父環境的邊界，不宣稱已證明或排除native RCE。Ollama／n8n／Gateway限制並行，但冷啟動與共用主機RAM仍需保留PARTIAL。
+
+原五FAIL逐項與所有未完成結果見 [阻擋清單](RELEASE_BLOCKERS.md)；新實驗不取代 [Phase4原始證據](../research/results/phase4/)。所有最新實測、原生映像掃描與發布範圍以 [Phase5交付](../DELIVERY_REPORT.md) 為準。
+
 ## Phase 4 驗收增補（2026-11-30）
 
 本次凍結實驗組為ee079c5，不改下方Baseline觀察。發現合法JPEG在`gateway/file_worker.py`直接讀取不存在的`JpegImageFile.n_frames`而被拒，屬可用性／相容性缺陷，不是任意程式執行。候選586a2e1改為`getattr(img, 'n_frames', 1)`；保留解碼、像素、動畫、deadline及資源限制。完整79項回歸與15次真實native文件／OCR已知案例驗證另存，沒有以holdout重跑宣稱新泛化。

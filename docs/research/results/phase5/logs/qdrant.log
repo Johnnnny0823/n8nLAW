@@ -1,0 +1,131 @@
+STDOUT
+2026-11-30T04:46:29.315271059Z            _                 _    
+2026-11-30T04:46:29.315319900Z   __ _  __| |_ __ __ _ _ __ | |_  
+2026-11-30T04:46:29.315324667Z  / _` |/ _` | '__/ _` | '_ \| __| 
+2026-11-30T04:46:29.315327074Z | (_| | (_| | | | (_| | | | | |_  
+2026-11-30T04:46:29.315330495Z  \__, |\__,_|_|  \__,_|_| |_|\__| 
+2026-11-30T04:46:29.315333126Z     |_|                           
+2026-11-30T04:46:29.315335633Z 
+2026-11-30T04:46:29.315941115Z Version: 1.20.2, build: 23065a0b
+2026-11-30T04:46:29.317504342Z Access web UI at http://localhost:6333/dashboard
+2026-11-30T04:46:29.317543544Z Agentic Skills: https://skills.qdrant.tech/
+2026-11-30T04:46:29.317548327Z 
+2026-11-30T04:46:29.338586175Z 2026-11-30T04:46:29.328451Z  INFO storage::content_manager::consensus::persistent: Loading raft state from ./storage/raft_state.json
+2026-11-30T04:46:29.366912769Z 2026-11-30T04:46:29.366497Z  INFO storage::content_manager::toc: Loading collection: phase4_official_3c511c5914de
+2026-11-30T04:46:29.646587188Z 2026-11-30T04:46:29.645822Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/phase4_official_3c511c5914de/0: 0/1 (0%)
+2026-11-30T04:46:29.706115025Z 2026-11-30T04:46:29.705802Z  INFO collection::shards::local_shard: Recovered collection phase4_official_3c511c5914de: 1/1 (100%)
+2026-11-30T04:46:29.719177538Z 2026-11-30T04:46:29.718609Z  INFO storage::content_manager::toc: Loading collection: phase4_stage_3c511c5914de_ca648ca0
+2026-11-30T04:46:29.771195693Z 2026-11-30T04:46:29.770986Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/phase4_stage_3c511c5914de_ca648ca0/0: 0/1 (0%)
+2026-11-30T04:46:29.810399937Z 2026-11-30T04:46:29.810150Z  INFO collection::shards::local_shard: Recovered collection phase4_stage_3c511c5914de_ca648ca0: 1/1 (100%)
+2026-11-30T04:46:29.816095092Z 2026-11-30T04:46:29.815771Z  INFO qdrant: Distributed mode disabled
+2026-11-30T04:46:29.818678835Z 2026-11-30T04:46:29.817013Z  INFO qdrant: Telemetry reporting disabled
+2026-11-30T04:46:30.000690786Z 2026-11-30T04:46:30.000423Z  INFO qdrant::actix: REST transport settings: keep_alive=5s, client_request_timeout=5s, client_disconnect_timeout=5s
+2026-11-30T04:46:30.000716371Z 2026-11-30T04:46:30.000496Z  INFO qdrant::actix: TLS disabled for REST API
+2026-11-30T04:46:30.001781632Z 2026-11-30T04:46:30.001502Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-11-30T04:46:30.002712870Z 2026-11-30T04:46:30.002477Z  INFO actix_server::builder: starting 1 workers
+2026-11-30T04:46:30.003840017Z 2026-11-30T04:46:30.003310Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-11-30T04:46:30.004075598Z 2026-11-30T04:46:30.003928Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 1, listening on: 0.0.0.0:6333
+2026-11-30T04:46:30.015076016Z 2026-11-30T04:46:30.014613Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-11-30T04:46:30.015120012Z 2026-11-30T04:46:30.014892Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-11-30T04:57:29.604512543Z 2026-11-30T04:57:29.602931Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31717 "-" "python-httpx/0.28.1" 0.071516
+2026-11-30T04:57:29.638180118Z 2026-11-30T04:57:29.637819Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 35037 "-" "python-httpx/0.28.1" 0.024330
+2026-11-30T04:57:29.672157289Z 2026-11-30T04:57:29.671920Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32915 "-" "python-httpx/0.28.1" 0.023922
+2026-11-30T04:57:29.693002948Z 2026-11-30T04:57:29.692777Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33181 "-" "python-httpx/0.28.1" 0.011720
+2026-11-30T04:57:29.717340218Z 2026-11-30T04:57:29.716911Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33073 "-" "python-httpx/0.28.1" 0.014235
+2026-11-30T04:57:29.737522937Z 2026-11-30T04:57:29.737223Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32688 "-" "python-httpx/0.28.1" 0.010023
+2026-11-30T04:57:29.760805923Z 2026-11-30T04:57:29.760528Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 35413 "-" "python-httpx/0.28.1" 0.011591
+2026-11-30T04:57:29.782610151Z 2026-11-30T04:57:29.782339Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31956 "-" "python-httpx/0.28.1" 0.010139
+2026-11-30T04:57:29.797841198Z 2026-11-30T04:57:29.797573Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33271 "-" "python-httpx/0.28.1" 0.005403
+2026-11-30T04:57:29.812008830Z 2026-11-30T04:57:29.811713Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32003 "-" "python-httpx/0.28.1" 0.004611
+2026-11-30T04:57:29.830171885Z 2026-11-30T04:57:29.829880Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32495 "-" "python-httpx/0.28.1" 0.006204
+2026-11-30T04:57:29.847362540Z 2026-11-30T04:57:29.847131Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31525 "-" "python-httpx/0.28.1" 0.003662
+2026-11-30T04:57:29.862843671Z 2026-11-30T04:57:29.862579Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31253 "-" "python-httpx/0.28.1" 0.004002
+2026-11-30T04:57:29.879444070Z 2026-11-30T04:57:29.878891Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32425 "-" "python-httpx/0.28.1" 0.004659
+2026-11-30T04:57:29.891512904Z 2026-11-30T04:57:29.891285Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 30729 "-" "python-httpx/0.28.1" 0.002035
+2026-11-30T04:57:29.904420678Z 2026-11-30T04:57:29.904163Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 35390 "-" "python-httpx/0.28.1" 0.002729
+2026-11-30T04:57:29.918095266Z 2026-11-30T04:57:29.917858Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31740 "-" "python-httpx/0.28.1" 0.002265
+2026-11-30T04:57:29.931666314Z 2026-11-30T04:57:29.931488Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 31958 "-" "python-httpx/0.28.1" 0.002409
+2026-11-30T04:57:29.943166298Z 2026-11-30T04:57:29.942954Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33062 "-" "python-httpx/0.28.1" 0.001962
+2026-11-30T04:57:29.961786354Z 2026-11-30T04:57:29.961386Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33890 "-" "python-httpx/0.28.1" 0.003190
+2026-11-30T04:57:29.976822504Z 2026-11-30T04:57:29.976525Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 30950 "-" "python-httpx/0.28.1" 0.003398
+2026-11-30T04:57:29.996273337Z 2026-11-30T04:57:29.995658Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32058 "-" "python-httpx/0.28.1" 0.004656
+2026-11-30T04:57:30.018236015Z 2026-11-30T04:57:30.017842Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 33988 "-" "python-httpx/0.28.1" 0.004779
+2026-11-30T04:57:30.037438336Z 2026-11-30T04:57:30.037191Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 30852 "-" "python-httpx/0.28.1" 0.002398
+2026-11-30T04:57:30.051828668Z 2026-11-30T04:57:30.051554Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 32440 "-" "python-httpx/0.28.1" 0.002823
+2026-11-30T04:57:30.069016459Z 2026-11-30T04:57:30.068407Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase4_official_3c511c5914de/points/scroll HTTP/1.1" 200 30854 "-" "python-httpx/0.28.1" 0.004578
+2026-11-30T04:57:33.120328259Z 2026-11-30T04:57:33.120093Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /collections/phase5_stage_3c511c5914de_670ceeba HTTP/1.1" 404 126 "-" "python-httpx/0.28.1" 0.003358
+2026-11-30T04:57:33.134731481Z 2026-11-30T04:57:33.134236Z  INFO storage::content_manager::toc::collection_meta_ops: Creating collection phase5_stage_3c511c5914de_670ceeba
+2026-11-30T04:57:33.257032827Z 2026-11-30T04:57:33.256769Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba HTTP/1.1" 200 71 "-" "python-httpx/0.28.1" 0.129232
+2026-11-30T04:57:33.264756792Z 2026-11-30T04:57:33.264490Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 144 "-" "python-httpx/0.28.1" 0.000950
+2026-11-30T04:57:33.280776068Z 2026-11-30T04:57:33.280438Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/aliases HTTP/1.1" 200 71 "-" "python-httpx/0.28.1" 0.009748
+2026-11-30T04:57:33.409039715Z 2026-11-30T04:57:33.408726Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.067942
+2026-11-30T04:57:33.418255289Z 2026-11-30T04:57:33.418036Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase5_stage_3c511c5914de_670ceeba/points/count HTTP/1.1" 200 79 "-" "python-httpx/0.28.1" 0.003649
+2026-11-30T04:57:33.423924531Z 2026-11-30T04:57:33.423568Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 150 "-" "python-httpx/0.28.1" 0.000179
+2026-11-30T04:57:33.489034025Z 2026-11-30T04:57:33.488850Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.038588
+2026-11-30T04:57:33.536879962Z 2026-11-30T04:57:33.536506Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.020429
+2026-11-30T04:57:33.587883606Z 2026-11-30T04:57:33.587598Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.017763
+2026-11-30T04:57:33.627235603Z 2026-11-30T04:57:33.627000Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.011768
+2026-11-30T04:57:33.666127151Z 2026-11-30T04:57:33.665932Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.011776
+2026-11-30T04:57:33.719663767Z 2026-11-30T04:57:33.719458Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020231
+2026-11-30T04:57:33.782682628Z 2026-11-30T04:57:33.782417Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.028106
+2026-11-30T04:57:33.852282071Z 2026-11-30T04:57:33.851956Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.028317
+2026-11-30T04:57:33.892727374Z 2026-11-30T04:57:33.892541Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.009932
+2026-11-30T04:57:33.929088426Z 2026-11-30T04:57:33.928926Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010237
+2026-11-30T04:57:33.965108140Z 2026-11-30T04:57:33.964927Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010534
+2026-11-30T04:57:34.003093653Z 2026-11-30T04:57:34.002899Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.012105
+2026-11-30T04:57:34.041539271Z 2026-11-30T04:57:34.041305Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010323
+2026-11-30T04:57:34.078523886Z 2026-11-30T04:57:34.078329Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010645
+2026-11-30T04:57:34.116390574Z 2026-11-30T04:57:34.116186Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 93 "-" "python-httpx/0.28.1" 0.010969
+2026-11-30T04:57:34.153274792Z 2026-11-30T04:57:34.152851Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.009524
+2026-11-30T04:57:34.191909494Z 2026-11-30T04:57:34.191634Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.009638
+2026-11-30T04:57:34.227445544Z 2026-11-30T04:57:34.227235Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.008713
+2026-11-30T04:57:34.274550434Z 2026-11-30T04:57:34.274272Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020718
+2026-11-30T04:57:34.317898733Z 2026-11-30T04:57:34.317705Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.015249
+2026-11-30T04:57:34.365455231Z 2026-11-30T04:57:34.365115Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014226
+2026-11-30T04:57:34.407373875Z 2026-11-30T04:57:34.407182Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014400
+2026-11-30T04:57:34.445358760Z 2026-11-30T04:57:34.445098Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.012423
+2026-11-30T04:57:34.497581479Z 2026-11-30T04:57:34.497292Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019177
+2026-11-30T04:57:34.565054641Z 2026-11-30T04:57:34.564673Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.038618
+2026-11-30T04:57:34.640454921Z 2026-11-30T04:57:34.639959Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.037547
+2026-11-30T04:57:34.710692669Z 2026-11-30T04:57:34.710441Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.033711
+2026-11-30T04:57:34.756017602Z 2026-11-30T04:57:34.755625Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.011483
+2026-11-30T04:57:34.797054713Z 2026-11-30T04:57:34.796755Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.010263
+2026-11-30T04:57:34.840700643Z 2026-11-30T04:57:34.840310Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.012558
+2026-11-30T04:57:34.904727488Z 2026-11-30T04:57:34.904372Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.026770
+2026-11-30T04:57:34.958686188Z 2026-11-30T04:57:34.958439Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.018008
+2026-11-30T04:57:35.009570757Z 2026-11-30T04:57:35.009324Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.019013
+2026-11-30T04:57:35.058209649Z 2026-11-30T04:57:35.057976Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.015277
+2026-11-30T04:57:35.100929307Z 2026-11-30T04:57:35.100742Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014564
+2026-11-30T04:57:35.139082081Z 2026-11-30T04:57:35.138881Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010953
+2026-11-30T04:57:35.176020340Z 2026-11-30T04:57:35.175820Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010956
+2026-11-30T04:57:35.226239305Z 2026-11-30T04:57:35.226053Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.020870
+2026-11-30T04:57:35.264640424Z 2026-11-30T04:57:35.264330Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.011149
+2026-11-30T04:57:35.302419747Z 2026-11-30T04:57:35.302124Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.010075
+2026-11-30T04:57:35.342529015Z 2026-11-30T04:57:35.342240Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.013235
+2026-11-30T04:57:35.384242020Z 2026-11-30T04:57:35.384043Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.015521
+2026-11-30T04:57:35.425169537Z 2026-11-30T04:57:35.424997Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.014721
+2026-11-30T04:57:35.485861194Z 2026-11-30T04:57:35.485420Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.034378
+2026-11-30T04:57:35.558732604Z 2026-11-30T04:57:35.558415Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.035427
+2026-11-30T04:57:35.657840869Z 2026-11-30T04:57:35.657574Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.048228
+2026-11-30T04:57:35.708152191Z 2026-11-30T04:57:35.707905Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.011998
+2026-11-30T04:57:35.767849036Z 2026-11-30T04:57:35.767506Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.013565
+2026-11-30T04:57:35.822608587Z 2026-11-30T04:57:35.822216Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 91 "-" "python-httpx/0.28.1" 0.014159
+2026-11-30T04:57:35.991372852Z 2026-11-30T04:57:35.991000Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.118890
+2026-11-30T04:57:36.062601408Z 2026-11-30T04:57:36.062328Z  INFO actix_web::middleware::logger: 192.168.176.6 "PUT /collections/phase5_stage_3c511c5914de_670ceeba/points?wait=true HTTP/1.1" 200 92 "-" "python-httpx/0.28.1" 0.034949
+2026-11-30T04:57:36.072662344Z 2026-11-30T04:57:36.072430Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase5_stage_3c511c5914de_670ceeba/points/count HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.000893
+2026-11-30T04:57:36.081630135Z 2026-11-30T04:57:36.081293Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 149 "-" "python-httpx/0.28.1" 0.000140
+2026-11-30T04:57:36.099499303Z 2026-11-30T04:57:36.099178Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/aliases HTTP/1.1" 200 70 "-" "python-httpx/0.28.1" 0.007050
+2026-11-30T04:57:36.109899448Z 2026-11-30T04:57:36.109719Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase5_active/points/count HTTP/1.1" 200 80 "-" "python-httpx/0.28.1" 0.000969
+2026-11-30T04:57:36.124361010Z 2026-11-30T04:57:36.124069Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 164 "-" "python-httpx/0.28.1" 0.000162
+2026-11-30T04:57:36.141798708Z 2026-11-30T04:57:36.141418Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/aliases HTTP/1.1" 200 71 "-" "python-httpx/0.28.1" 0.005936
+2026-11-30T04:57:36.154107964Z 2026-11-30T04:57:36.153598Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/phase5_active/points/count HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.001481
+2026-11-30T04:57:36.164844083Z 2026-11-30T04:57:36.164495Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/aliases HTTP/1.1" 404 110 "-" "python-httpx/0.28.1" 0.000237
+2026-11-30T04:57:36.175680281Z 2026-11-30T04:57:36.175250Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 148 "-" "python-httpx/0.28.1" 0.000366
+2026-11-30T04:57:36.189019804Z 2026-11-30T04:57:36.188530Z  INFO actix_web::middleware::logger: 192.168.176.6 "GET /aliases HTTP/1.1" 200 151 "-" "python-httpx/0.28.1" 0.000157
+2026-11-30T04:57:36.203527630Z 2026-11-30T04:57:36.203252Z  INFO actix_web::middleware::logger: 192.168.176.6 "POST /collections/aliases HTTP/1.1" 200 71 "-" "python-httpx/0.28.1" 0.005182
+2026-11-30T05:21:32.168255804Z 2026-11-30T05:21:32.137589Z  INFO actix_web::middleware::logger: 192.168.176.4 "POST /collections/legal_current/points/search HTTP/1.1" 200 2190 "-" "python-httpx/0.28.1" 0.434714
+2026-11-30T05:21:35.724274928Z 2026-11-30T05:21:35.723890Z  INFO actix_web::middleware::logger: 192.168.176.4 "POST /collections/legal_current/points/search HTTP/1.1" 200 1923 "-" "python-httpx/0.28.1" 0.021239
+2026-11-30T05:22:25.962127344Z 2026-11-30T05:22:25.961895Z  INFO actix_web::middleware::logger: 192.168.176.4 "POST /collections/legal_current/points/search HTTP/1.1" 200 2191 "-" "python-httpx/0.28.1" 0.009112
+2026-11-30T05:22:27.595185324Z 2026-11-30T05:22:27.594870Z  INFO actix_web::middleware::logger: 192.168.176.4 "POST /collections/legal_current/points/search HTTP/1.1" 200 1922 "-" "python-httpx/0.28.1" 0.006953
+
+STDERR

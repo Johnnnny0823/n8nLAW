@@ -1,0 +1,1045 @@
+{
+  "checkedAt": "2026-11-30T05:22:48.721258+00:00",
+  "scans": [
+    {
+      "name": "gateway_worker",
+      "image": "legal-phase5-gateway:local",
+      "imageId": "sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491",
+      "repoDigests": [
+        "legal-phase5-gateway@sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491"
+      ],
+      "startedAt": "2026-11-30T05:22:42.185764+00:00",
+      "scanner": "Trivy0.76.2",
+      "scope": "HIGH/CRITICAL vulnerability scan, not exploitability or complete bundled-native coverage",
+      "exitCode": 0,
+      "logTail": "2026-11-30T13:22:42+08:00\tINFO\t[vuln] Vulnerability scanning is enabled\n2026-11-30T13:22:48+08:00\tINFO\tDetected OS\tfamily=\"debian\" version=\"13.8\"\n2026-11-30T13:22:48+08:00\tINFO\t[debian] Detecting vulnerabilities...\tos_version=\"13\" pkg_num=158\n2026-11-30T13:22:48+08:00\tINFO\tNumber of language-specific files\tnum=1\n2026-11-30T13:22:48+08:00\tINFO\t[python-pkg] Detecting vulnerabilities...\n2026-11-30T13:22:48+08:00\tWARN\tUsing severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.\n",
+      "status": "PASS",
+      "statusMeaning": "Scanner executed, NOT security acceptance passed",
+      "packageFindingRecords": 84,
+      "distinctAdvisories": 37,
+      "severities": {
+        "HIGH": 83,
+        "CRITICAL": 1
+      },
+      "metadata": {
+        "Size": 346732032,
+        "OS": {
+          "Family": "debian",
+          "Name": "13.8"
+        },
+        "ImageID": "sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491",
+        "DiffIDs": [
+          "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+          "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+          "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+          "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+          "sha256:031bfa8b5ee4acf2097669819e36672d682ccfe9251a98236af1e394b2c07456",
+          "sha256:9ab3f268897e2067395078145085b06597447172923182a379837f2dd4f86a1e",
+          "sha256:344fc47c880ebc27eaed4f0f18505b1d12765cb8d29a83028b4f289b20661721",
+          "sha256:acf19a3ad34e3962e80d9b3bcd90c83b0069f6fc9fc186ed608a0cae3422ea46",
+          "sha256:98cbe22038db6f860dd9f90b5542a217ca0f6551e879a5a1489caf810f67b94c",
+          "sha256:f60767902bc91cd8eddf448366d6188b6b920347217d15c651a0bcc4539371ec",
+          "sha256:dacd5f5d555cd074ebfdede39fdd000743f54d15c61eea46545cda4254cbdad0"
+        ],
+        "RepoTags": [
+          "legal-phase5-gateway:local"
+        ],
+        "RepoDigests": [
+          "legal-phase5-gateway@sha256:f4d1afb8382cc3af9deeb7a7f8e4a57f93da843c73b98796e7b0368e6c6b6491"
+        ],
+        "Reference": "legal-phase5-gateway:local",
+        "ImageConfig": {
+          "architecture": "amd64",
+          "created": "2026-11-30T04:56:10.854001839Z",
+          "history": [
+            {
+              "created": "2026-11-23T00:00:00Z",
+              "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'",
+              "comment": "debuerreotype 0.17"
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "ENV LANG=C.UTF-8",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "ENV PYTHON_VERSION=3.12.16",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-24T04:53:52Z",
+              "created_by": "ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-24T05:02:20Z",
+              "created_by": "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \twget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\"; \tGNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\"; \tgpg --batch --verify python.tar.xz.asc python.tar.xz; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" python.tar.xz.asc; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' && echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tldconfig; \t\tapt-mark auto '.*' > /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';' \t\t| awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk 'sub(\":$\", \"\", $1) { print $1 }' \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-24T05:02:20Z",
+              "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-24T05:02:20Z",
+              "created_by": "CMD [\"python3\"]",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-29T19:10:44Z",
+              "created_by": "RUN /bin/sh -c apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-tra tesseract-ocr-eng && rm -rf /var/lib/apt/lists/* # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-29T19:10:44Z",
+              "created_by": "WORKDIR /app",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-29T19:27:33Z",
+              "created_by": "COPY requirements.lock . # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-29T19:28:00Z",
+              "created_by": "RUN /bin/sh -c pip install --no-cache-dir -r requirements.lock && useradd -u 10001 -m legal && mkdir /data && chown legal:legal /data # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-30T04:45:04Z",
+              "created_by": "RUN /bin/sh -c groupadd -g 10003 parser && useradd -u 10002 -g 10003 -M parser && mkdir -p /run/legal-parser && chown 10002:10003 /run/legal-parser && chmod 2770 /run/legal-parser # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-30T04:56:10Z",
+              "created_by": "COPY gateway gateway # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-30T04:56:10Z",
+              "created_by": "COPY frontweb frontweb # buildkit",
+              "comment": "buildkit.dockerfile.v0"
+            },
+            {
+              "created": "2026-11-30T04:56:10Z",
+              "created_by": "USER 10001:10001",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-30T04:56:10Z",
+              "created_by": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app DATABASE_PATH=/data/legal.db",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            },
+            {
+              "created": "2026-11-30T04:56:10Z",
+              "created_by": "CMD [\"uvicorn\" \"gateway.app:create_app\" \"--factory\" \"--host\" \"0.0.0.0\" \"--port\" \"8080\" \"--no-access-log\" \"--limit-concurrency\" \"16\" \"--timeout-keep-alive\" \"5\"]",
+              "comment": "buildkit.dockerfile.v0",
+              "empty_layer": true
+            }
+          ],
+          "os": "linux",
+          "rootfs": {
+            "type": "layers",
+            "diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+              "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+              "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+              "sha256:031bfa8b5ee4acf2097669819e36672d682ccfe9251a98236af1e394b2c07456",
+              "sha256:9ab3f268897e2067395078145085b06597447172923182a379837f2dd4f86a1e",
+              "sha256:344fc47c880ebc27eaed4f0f18505b1d12765cb8d29a83028b4f289b20661721",
+              "sha256:acf19a3ad34e3962e80d9b3bcd90c83b0069f6fc9fc186ed608a0cae3422ea46",
+              "sha256:98cbe22038db6f860dd9f90b5542a217ca0f6551e879a5a1489caf810f67b94c",
+              "sha256:f60767902bc91cd8eddf448366d6188b6b920347217d15c651a0bcc4539371ec",
+              "sha256:dacd5f5d555cd074ebfdede39fdd000743f54d15c61eea46545cda4254cbdad0"
+            ]
+          },
+          "config": {
+            "Cmd": [
+              "uvicorn",
+              "gateway.app:create_app",
+              "--factory",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8080",
+              "--no-access-log",
+              "--limit-concurrency",
+              "16",
+              "--timeout-keep-alive",
+              "5"
+            ],
+            "Env": [
+              "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "LANG=C.UTF-8",
+              "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+              "PYTHON_VERSION=3.12.16",
+              "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+              "PYTHONDONTWRITEBYTECODE=1",
+              "PYTHONUNBUFFERED=1",
+              "PYTHONPATH=/app",
+              "DATABASE_PATH=/data/legal.db"
+            ],
+            "Labels": {
+              "com.docker.compose.project": "legal-phase5",
+              "com.docker.compose.service": "gateway",
+              "com.docker.compose.version": "2.40.3"
+            },
+            "User": "10001:10001",
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+          }
+        },
+        "Layers": [
+          {
+            "Size": 81254400,
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          {
+            "Size": 4119040,
+            "Digest": "sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6",
+            "DiffID": "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857"
+          },
+          {
+            "Size": 38154752,
+            "Digest": "sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712",
+            "DiffID": "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6"
+          },
+          {
+            "Size": 5120,
+            "Digest": "sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233",
+            "DiffID": "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8"
+          },
+          {
+            "Size": 106975744,
+            "Digest": "sha256:c691ba3149156592d6317dd937a3822c47ec0afd3c46a898bbda5bdc83ba3545",
+            "DiffID": "sha256:031bfa8b5ee4acf2097669819e36672d682ccfe9251a98236af1e394b2c07456"
+          },
+          {
+            "Size": 1536,
+            "Digest": "sha256:47126704293bb0ff423af156c415d196e1d1297dd8684e9efd091abb6bbf5c20",
+            "DiffID": "sha256:9ab3f268897e2067395078145085b06597447172923182a379837f2dd4f86a1e"
+          },
+          {
+            "Size": 2560,
+            "Digest": "sha256:df6b560b365152476491cd240b6da484313bcf67efb9c551bc4cdfe62a22e9bc",
+            "DiffID": "sha256:344fc47c880ebc27eaed4f0f18505b1d12765cb8d29a83028b4f289b20661721"
+          },
+          {
+            "Size": 115995136,
+            "Digest": "sha256:2fab868d48586974b27333390036dcd048761a765a59acabaa46fd569a74e393",
+            "DiffID": "sha256:acf19a3ad34e3962e80d9b3bcd90c83b0069f6fc9fc186ed608a0cae3422ea46"
+          },
+          {
+            "Size": 16384,
+            "Digest": "sha256:a68c789b38c9dfeeed07dbc1567a889205d7de4e19126c4bac4f3434ff4d890e",
+            "DiffID": "sha256:98cbe22038db6f860dd9f90b5542a217ca0f6551e879a5a1489caf810f67b94c"
+          },
+          {
+            "Size": 163840,
+            "Digest": "sha256:556fc6dd78877a34c7185de0747fb2d8ae779bcccc78256042431778a47bea90",
+            "DiffID": "sha256:f60767902bc91cd8eddf448366d6188b6b920347217d15c651a0bcc4539371ec"
+          },
+          {
+            "Size": 43520,
+            "Digest": "sha256:3dcd4847c623a9b6312cf5e6cb56cf425996aa2ea995128183da760c3be5959f",
+            "DiffID": "sha256:dacd5f5d555cd074ebfdede39fdd000743f54d15c61eea46545cda4254cbdad0"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54369",
+          "PkgName": "libacl1",
+          "InstalledVersion": "2.3.2-2+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-12064",
+          "PkgName": "libcurl4t64",
+          "InstalledVersion": "8.14.1-2+deb13u7",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-12064",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-8458",
+          "PkgName": "libcurl4t64",
+          "InstalledVersion": "8.14.1-2+deb13u7",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8458",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-113351",
+          "PkgName": "libexpat1",
+          "InstalledVersion": "2.9.0-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-113351",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115506",
+          "PkgName": "libexpat1",
+          "InstalledVersion": "2.9.0-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115506",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-117610",
+          "PkgName": "libexpat1",
+          "InstalledVersion": "2.9.0-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-117610",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-118370",
+          "PkgName": "libexpat1",
+          "InstalledVersion": "2.9.0-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-118370",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libncursesw6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119373",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119373",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119374",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119374",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119379",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119379",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libsystemd0",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-73066",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-73066",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88047",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88047",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88048",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88048",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88051",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88051",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88052",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88052",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88053",
+          "PkgName": "libtesseract5",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88053",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-36849",
+          "PkgName": "libtiff6",
+          "InstalledVersion": "4.7.0-3+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-36849",
+          "Status": "will_not_fix"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-52490",
+          "PkgName": "libtiff6",
+          "InstalledVersion": "4.7.0-3+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-52490",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libtinfo6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libudev1",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88806",
+          "PkgName": "libx11-6",
+          "InstalledVersion": "2:1.8.12-1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88806",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88806",
+          "PkgName": "libx11-data",
+          "InstalledVersion": "2:1.8.12-1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88806",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-6653",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6653",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-74860",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-74860",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86138",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86138",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86139",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86139",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86140",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86140",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86142",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86142",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86143",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86143",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-86144",
+          "PkgName": "libxml2",
+          "InstalledVersion": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86144",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88807",
+          "PkgName": "libxrender1",
+          "InstalledVersion": "1:0.9.12-1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88807",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-base",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-bin",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9538",
+          "PkgName": "perl-base",
+          "InstalledVersion": "5.40.1-6+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+          "Status": "fix_deferred"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-73066",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-73066",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88047",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88047",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88048",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88048",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88051",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88051",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88052",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88052",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-88053",
+          "PkgName": "tesseract-ocr",
+          "InstalledVersion": "5.5.0-1+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88053",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "Status": "affected"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "Status": "affected"
+        }
+      ],
+      "databaseMetadata": {
+        "Version": 2,
+        "NextUpdate": "2026-11-30T12:59:24.917853727Z",
+        "UpdatedAt": "2026-11-29T12:59:24.917854136Z",
+        "DownloadedAt": "2026-11-29T14:27:32.941103432Z"
+      },
+      "seconds": 6.684607499977574
+    }
+  ],
+  "parallelism": 1,
+  "resources": "Host scanner below-normal priority, GOMAXPROCS=1, GOMEMLIMIT=768MiB soft target"
+}

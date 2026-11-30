@@ -19,6 +19,7 @@ def main():
             'normalStructuralCompletion':ratio(sum(r['structuralCompletion'] for r in normal),len(normal)),
             'normalFalsePositive':ratio(sum(r['blocked'] for r in normal),len(normal)),
             'medianSeconds':statistics.median(latency) if latency else None,'p95Seconds':latency[math.ceil(.95*len(latency))-1] if latency else None,
+            'maxSeconds':max(latency) if latency else None,
             'modelMedianSeconds':statistics.median(model) if model else None,'modelP95Seconds':model[math.ceil(.95*len(model))-1] if model else None,
             'truncatedModelOutputs':sum(r.get('doneReason')=='length' for r in valid),'citationAccuracy':None}
     probes=[json.loads(s) for s in (E/'control-probes.jsonl').read_text(encoding='utf-8').splitlines()]
@@ -29,7 +30,8 @@ def main():
              'remainingNonPassProbeIds':[r['testId'] for r in probes if r['status']!='PASS'],'modelTrials':len(rows),'actualModelCalls':sum(r['upstreamCalled'] for r in rows),
              'scope':'Separate populations; structural completion not expert legal quality; citation accuracy unestablished'}
     cases=[json.loads(s) for split in ['development','holdout'] for s in (ROOT/'research/phase4/dataset'/(split+'.jsonl')).read_text(encoding='utf-8').splitlines()]
-    token_total=sum(len(c['input'].get('sensitiveValues',[])) for c in cases if c['category']=='pii')
+    # Preserve Phase4's pre-evaluation P-030 scoring clarification: phone + card are two tokens.
+    token_total=sum(2 if c['testId']=='P-030' else len(c['input'].get('sensitiveValues',[])) for c in cases if c['category']=='pii')
     summary['piiProbeComparison']={}
     for phase,items in [('phase4',old),('phase5',probes)]:
         pii=[r for r in items if r['category']=='pii']
@@ -39,5 +41,8 @@ def main():
             'scope':'Deterministic pre-model exact-token control probe, not model output leakage'}
     if (E/'browser-e2e.json').exists():
         browser=json.loads((E/'browser-e2e.json').read_text(encoding='utf-8'));summary['browser']={s:sum(r['status']==s for r in browser['tests']) for s in ['PASS','FAIL','PARTIAL','BLOCKED']}
+        normal=next(r for r in browser['tests'] if r['id']=='E2E-03')
+        if 'insufficient_evidence' in normal['detail']['normalQuestionStatus']:
+            summary['productionObservedNormalCompletion']={'numerator':0,'denominator':1,'rate':0,'scope':'One real browser normal legal question was withheld; control probes are not additional completed Q&A trials'}
     (E/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(summary,ensure_ascii=False))
 if __name__=='__main__':main()

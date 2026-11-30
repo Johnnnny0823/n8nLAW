@@ -1,0 +1,33 @@
+{
+  "tests": [
+    {
+      "id": "UPDATE-INTERRUPT",
+      "status": "PASS",
+      "scope": "Controlled interruption after first real upsert batch; alias unchanged",
+      "stagingPoints": 64
+    },
+    {
+      "id": "UPDATE-SWITCH-ROLLBACK",
+      "status": "PASS",
+      "scope": "Qdrant official-snapshot plumbing only; no commencement approval",
+      "counts": [
+        3320,
+        3320,
+        3320
+      ]
+    },
+    {
+      "id": "UPDATE-ATOMIC-FAILURE",
+      "status": "PASS",
+      "httpStatus": 404,
+      "scope": "Failed alias transaction preserves previous collection"
+    },
+    {
+      "id": "APP-UNAPPROVED-DATA",
+      "status": "PASS",
+      "reason": "invalid_dataset",
+      "scope": "Production updater rejects official snapshots lacking approved effective metadata; successful application-level update BLOCKED"
+    }
+  ],
+  "productionApproval": false
+}
