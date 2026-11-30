@@ -20,7 +20,9 @@ services:
       N8N_GATEWAY_KEY: ${N8N_GATEWAY_KEY:?Run scripts/bootstrap.py}
       QDRANT_READ_KEY: ${QDRANT_READ_KEY:?Run scripts/bootstrap.py}
       CHAT_MODEL: ${CHAT_MODEL:-qwen2.5:7b}
-    volumes: ["gateway_data:/data"]
+      PARSER_SOCKET: /run/legal-parser/worker.sock
+    group_add: ["10003"]
+    volumes: ["gateway_data:/data", "parser_socket:/run/legal-parser:ro"]
     read_only: true
     tmpfs: ["/tmp:size=128m,noexec,nosuid,uid=10001,gid=10001"]
     healthcheck:
@@ -28,7 +30,7 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-    depends_on: [n8n, ollama, qdrant]
+    depends_on: [n8n, ollama, qdrant, parser]
     networks: [ai_network, edge]
   n8n:
     <<: *common
@@ -43,6 +45,7 @@ services:
       N8N_PAYLOAD_SIZE_MAX: "1"
       EXECUTIONS_TIMEOUT: "100"
       EXECUTIONS_TIMEOUT_MAX: "100"
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "1"
       EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
       EXECUTIONS_DATA_SAVE_ON_ERROR: none
       EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
@@ -59,10 +62,10 @@ services:
     image: ollama/ollama@sha256:2c9595c555fd70a28363489ac03bd5bf9e7c5bdf2890373c3a830ffd7252ce6d
     environment:
       OLLAMA_NUM_PARALLEL: "1"
-      OLLAMA_MAX_LOADED_MODELS: "2"
-      OLLAMA_MAX_QUEUE: "4"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_MAX_QUEUE: "1"
     volumes: ["ollama_secure_data:/root/.ollama"]
-    mem_limit: 12g
+    mem_limit: 6g
     cpus: 4
     healthcheck:
       test: [CMD, ollama, list]
@@ -85,6 +88,21 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+  parser:
+    build: .
+    image: secure-legal-rag-gateway:local
+    entrypoint: [python, -m, gateway.parser_server]
+    user: "10002:10003"
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    volumes: ["parser_socket:/run/legal-parser"]
+    tmpfs: ["/tmp:size=128m,noexec,nosuid,uid=10002,gid=10003"]
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 32
+    restart: unless-stopped
   updater:
     <<: *common
     profiles: [maintenance]
@@ -103,6 +121,7 @@ networks:
     internal: true
   source_egress: {}
 volumes:
+  parser_socket: {}
   gateway_data: {}
   n8n_secure_data: {}
   ollama_secure_data: {}

@@ -3,6 +3,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 WORKDIR /app
 COPY requirements.lock .
 RUN pip install --no-cache-dir -r requirements.lock && useradd -u 10001 -m legal && mkdir /data && chown legal:legal /data
+RUN groupadd -g 10003 parser && useradd -u 10002 -g 10003 -M parser && mkdir -p /run/legal-parser && chown 10002:10003 /run/legal-parser && chmod 2770 /run/legal-parser
 COPY gateway gateway
 COPY frontweb frontweb
 USER 10001:10001

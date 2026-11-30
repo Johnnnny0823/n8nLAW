@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionId = id;
         chat.replaceChildren();
         for (const m of data.messages) message(m.content, m.role === 'user' ? 'user' : 'ai');
-        if (!data.messages.length) message('請描述法律問題。避免輸入真實個資；引用只驗證資料一致性，不保證適用個案。');
+        if (!data.messages.length) message('請描述法律問題。避免輸入真實個資；引用僅比對存在性、原文及來源版本資料。逐條施行日期與歷史效力尚未核准，不保證適用個案；證據不足時停止回答。');
         $('chatSidebar').classList.remove('open');
         renderSessions();
     }

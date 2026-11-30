@@ -65,7 +65,7 @@ class Generation(BaseModel):
 
 
 def verify_generation(raw, evidence, legal=True):
-    warnings = ['驗證只確認引用與檢索資料一致，不保證案件適用性；請核對官方現行版本。']
+    warnings = ['驗證只確認引用與檢索資料一致，不保證案件適用性；日期欄位通過檢查也不等於已完成逐條歷史效力審查，請核對官方現行版本。']
     try:
         generated = Generation.model_validate_json(raw)
         verified = []

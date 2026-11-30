@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.datastructures import UploadFile
 
 from .auth import password_hash, verify
-from .files import MAX_FILE, extract
+from .files import MAX_FILE, extract_isolated as extract, ParserUnavailable
 from .rag import ContextTooLarge, INSUFFICIENT, Pipeline, is_legal, verify_generation
 from .security import detect, digest, redact
 from .store import Store
@@ -165,6 +165,7 @@ def create_app(cfg=None, pipeline=None):
     app.add_middleware(Guard, settings=cfg, store=store)
     user_limits = Limits()
     file_slot = asyncio.Semaphore(1)
+    model_slot = asyncio.Semaphore(1)
     dummy = password_hash(secrets.token_urlsafe(32))
 
     @app.exception_handler(RequestValidationError)
@@ -281,6 +282,8 @@ def create_app(cfg=None, pipeline=None):
                         try:
                             async with file_slot:
                                 document = await extract(upload.filename, upload.content_type, await upload.read(MAX_FILE + 1))
+                        except ParserUnavailable:
+                            raise HTTPException(503, 'parser_unavailable')
                         except (ValueError, TimeoutError):
                             store.event('file_block', request.state.request_id, 'high', 'block', 'file_validation')
                             raise HTTPException(422, 'file_rejected_or_ocr_unavailable')
@@ -304,24 +307,29 @@ def create_app(cfg=None, pipeline=None):
         redactions = sum(qcounts.values()) + sum(dcounts.values())
         if redactions:
             store.event('pii_redaction', request.state.request_id, 'medium', 'redact', 'input_pii')
-        legal = is_legal(question, document)
-        evidence = await pipe.retrieve(question + '\n' + document[:4000]) if legal else []
-        if not legal:
-            result = {'answer': '您好！請描述您的法律問題；亦可上傳去識別的 PDF、PNG 或 JPEG。系統會先檢索法條並比對引用，證據不足時會告知。',
-                      'citations': [], 'verificationStatus': 'not_required', 'warnings': [], 'outputRedactions': 0}
-        elif not evidence:
-            result = {'answer': INSUFFICIENT, 'citations': [], 'verificationStatus': 'insufficient_evidence',
-                      'warnings': ['沒有通過來源、日期與完整性檢查的檢索結果。'], 'outputRedactions': 0}
-        else:
-            try:
-                raw = await pipe.generate(question, document, evidence, store.history(payload.sessionId))
-            except ContextTooLarge:
-                raise HTTPException(413, 'context_too_large')
-            result = verify_generation(raw, evidence, legal)
+        if model_slot.locked():
+            store.event('capacity_limit', request.state.request_id, 'medium', 'block', 'model_capacity')
+            raise HTTPException(503, 'model_capacity')
+        async with model_slot:
+            legal = is_legal(question, document)
+            evidence = await pipe.retrieve(question + '\n' + document[:4000]) if legal else []
+            if not legal:
+                result = {'answer': '您好！請描述您的法律問題；亦可上傳去識別的 PDF、PNG 或 JPEG。系統會先檢索法條並比對引用，證據不足時會告知。',
+                          'citations': [], 'verificationStatus': 'not_required', 'warnings': [], 'outputRedactions': 0}
+            elif not evidence:
+                result = {'answer': INSUFFICIENT, 'citations': [], 'verificationStatus': 'insufficient_evidence',
+                          'warnings': ['沒有通過來源、日期與完整性檢查的檢索結果。'], 'outputRedactions': 0}
+            else:
+                try:
+                    raw = await pipe.generate(question, document, evidence, store.history(payload.sessionId))
+                except ContextTooLarge:
+                    raise HTTPException(413, 'context_too_large')
+                result = verify_generation(raw, evidence, legal)
         if result['verificationStatus'] == 'insufficient_evidence':
             store.event('citation_failure', request.state.request_id, 'medium', 'withhold', 'evidence_check')
         if result['outputRedactions']:
             store.event('pii_redaction', request.state.request_id, 'medium', 'redact', 'output_pii')
+        result.setdefault('warnings', []).append('個資遮蔽不能保證辨識未標示姓名、地址或所有OCR變形；請先人工去識別，勿上傳真實敏感文件。')
         result['security'] = {'inputRedactions': redactions, 'outputRedactions': result.pop('outputRedactions'),
                               'fileStatus': file_status, 'retrievedCount': len(evidence),
                               'dataUpdatedAt': max((a['retrievedAt'] for a in evidence), default=None),
