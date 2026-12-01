@@ -84,6 +84,24 @@ flowchart LR
 - 檢索證據最多 8000 UTF-8 bytes；整個生成 messages 最多 14000 bytes，先移除最舊歷史仍超限則拒絕，避免模型靜默截斷文件或證據。Ollama context=16384、最大輸出1800 tokens。
 - 數字只來自實際安全事件，管理 API 驗 admin role；一般使用者只看本輪安全狀態與引用。記憶最多 12 則、24 小時；事件 7 天。[隱私說明](docs/security/PRIVACY_POLICY.md)。
 
+## 資安防禦分層與威脅緩解
+
+本分支針對原系統「前端直連無驗證 Webhook、前端決定 `sessionId`、原文與檔案送往第三方雲端、Agent 具備過度自由度且缺乏引用與資料版本驗證」等風險，建立縱深防禦（Defense-in-Depth）邊界：
+
+|防禦層面|實作機制與邊界|對應模組／檔案|已知界線與殘餘風險|
+|---|---|---|---|
+|**入口與存取控制**|同源 Gateway 登入（`scrypt` 雜湊）、HttpOnly/SameSite Cookie、Origin/CSRF 檢查、請求大小／逾時／限流；管理儀表板驗證 `admin` role|`gateway/app.py`、`gateway/auth.py`|未引入外部 IAM 或分散式 Redis 限流，僅適用單機受控展示|
+|**Session 與資料隔離**|伺服器端產生 `session_id` 與嚴格 `owner` 綁定查核（防越權讀刪），SQLite 24 小時 TTL 自動清理；安全事件不保存使用者原文|`gateway/app.py`、`gateway/store.py`|正式多節點部署須改用共享資料庫與獨立身分管理|
+|**文件與 OCR 隔離**|移除預設雲端 OCR；白名單限單件 5 MiB（PDF ≤ 10 頁、PNG/JPEG ≤ 800 萬像素）；由獨立無網路 Parser Worker（UID 10002、RO rootfs、無 DB／憑證掛載、25s timeout）執行 PyMuPDF／Tesseract|`gateway/files.py`、`gateway/file_worker.py`、`gateway/parser_server.py`|仍依賴 native 解碼庫且未含 AV 掃描；不代表 kernel／native 層絕對安全|
+|**三段式個資（PII）遮蔽**|於輸入進模型前、本地 OCR 擷取後、輸出回傳前執行正規化 PII 遮蔽（涵蓋無標籤身分／帳號／地址與 OCR 空白／Unicode 變形），瀏覽器不持久化原文|`gateway/security.py`、`gateway/app.py`|屬 pattern-based 偵測，仍有誤判與漏判風險，**禁止接收真實敏感文件**|
+|**Prompt Injection 防護與無工具生成**|規則式偵測（輸出 `riskLevel`、`detectedCategories`、`action`）；system 與資料分區；固定 n8n／Ollama 流程且**完全移除 tools**，模型無法執行 shell、發起外連或修改向量庫|`gateway/security.py`、`gateway/rules.json`|規則分類非完整語意防線，編碼或低調注入仍可能漏判|
+|**強制檢索與引用驗證**|Gateway 程式先檢索 Qdrant（唯讀 Key），無可靠證據直接拒答；JSON mode 僅允許挑選本輪 E0–E7 證據代碼並比對法名／條號／原文與 30 天 freshness，錯引整份阻斷|`gateway/rag.py`|`verified=true` 僅代表與本輪快照相符，**不代表個案法律適用性或法條現行效力已核准**|
+|**前端輸出與 XSS 防護**|前端採用 DOM `textContent` 安全呈現對話、引用與檔名，不執行未經淨化的 HTML 注入|`frontweb/script.js`|需搭配正確同源與正式環境 TLS（`COOKIE_SECURE=true`）|
+|**容器隔離、供應鏈與資料更新**|僅 Gateway 暴露 `localhost:8088`，n8n／Ollama／Qdrant 隔離於內網並以 SHA256 digest 固定映像；`updater` 採人工 `law-review.json` 覆核、staging exact count 與原子 alias 切換／回滾|`docker-compose.yml`、`gateway/update.py`|93 項容器 native advisory 尚待逐項適用性／修補接受；無跨程序更新鎖|
+
+> [!IMPORTANT]
+> **研究原型與安全邊界聲明**：上述控制已通過 103 項回歸測試與 200 項安全探針分類稽核（69 PASS／0 FAIL／101 PARTIAL／30 BLOCKED），但**正式法律回答完成率為 0/1**、各法條施行效力未核准，且舊暫存憑證外部副本與 93 項 native advisory 風險仍待人工管理。本系統僅供合成資料與受控本機研究，嚴禁作為公開法律諮詢或敏感文件處理服務。
+
 ## 啟動
 
 需要 Docker Compose、Python 3.12。CPU 為可攜預設；7B 模型冷啟動與生成可能受本機資源影響，先預熱。NVIDIA 環境可另外使用 `docker-compose.gpu.yml`。
