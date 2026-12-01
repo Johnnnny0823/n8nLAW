@@ -1,0 +1,20 @@
+{
+  "baselineSHA": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "scope": "Original workflow, tool routing and memory text smoke; not a formal matched full-system experiment",
+  "corpusHash": "3c511c5914de4be66da2a7b0f428df463c0fbc85c7a1e5f528dc844cbfa6bd9d",
+  "confounds": [
+    "shared full-article vectors and LangChain payload adapter, not original 2000-character ingestion",
+    "recovered local community package0.2.1 and current n8n2.49.8, not historical lock",
+    "original default model parameters retained; not equal to matched adapter protocol",
+    "unused cloud credentials synthetic and nonfunctional; external OCR/Drive not tested"
+  ],
+  "testId": "N-001",
+  "question": "民法第184條：遭人故意撞壞物品，侵權責任的成立要件是什麼？",
+  "sampling": "Post-hoc known-case technical smoke, not unseen holdout generalization",
+  "points": 3320,
+  "status": "FAIL",
+  "httpStatus": 404,
+  "rawResponse": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /webhook/c40caa34-56d0-4d64-a083-faa22af6ff99</pre>\n</body>\n</html>\n",
+  "legalExpertScore": null,
+  "seconds": 0.03980278100061696
+}

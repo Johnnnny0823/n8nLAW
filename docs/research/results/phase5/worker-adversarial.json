@@ -1,0 +1,22 @@
+{
+  "tests": [
+    {
+      "id": "P5-W-ACTIVE",
+      "status": "PASS",
+      "scope": "URI link, JavaScript OpenAction and attachment are not rendered into extracted page text; container has no network. Not a native RCE test",
+      "bytes": 1520,
+      "extracted": "Synthetic document with inert active content.\n"
+    },
+    {
+      "id": "P5-W-OCR-PII",
+      "status": "PASS",
+      "scope": "Actual image PDF -> isolated native OCR -> current redactor, synthetic values only",
+      "ocrText": "Synthetic identity A123456789 and test@example. invalid.\n",
+      "maskedText": "Synthetic identity [REDACTED_ID] and [REDACTED_EMAIL].\n",
+      "redactions": {
+        "EMAIL": 1,
+        "ID": 1
+      }
+    }
+  ]
+}

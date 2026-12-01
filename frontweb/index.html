@@ -5,9 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Legal Assistant</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -63,8 +60,24 @@
                     <h1>AI 法律顧問</h1>
                 </div>
                 <p class="subtitle">您的專業法律諮詢助手</p>
-                <button id="panicBtn" class="panic-btn" title="緊急離開 (清除紀錄並跳轉)">緊急離開</button>
+                <button id="panicBtn" class="panic-btn" title="立即離開；不代表伺服器資料已刪除">緊急離開</button>
             </header>
+
+            <section class="security-panel" id="loginPanel">
+                <form id="loginForm">
+                    <label>帳號 <input id="username" autocomplete="username" required maxlength="64"></label>
+                    <label>密碼 <input id="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+                    <button type="submit">登入</button>
+                </form>
+            </section>
+            <section class="security-panel">
+                <p>文件僅在本機解析及 OCR；不送往 Mistral。遮蔽可能漏掉姓名、地址等資料，請使用去識別文件。對話最多保存 24 小時；緊急離開不會刪除伺服器紀錄。</p>
+                <button id="logoutBtn">登出</button>
+                <button id="deleteAllBtn">刪除所有對話</button>
+                <button id="adminBtn" hidden>安全事件管理</button>
+                <p id="securityStatus" role="status" aria-live="polite">登入後可使用安全法律諮詢。</p>
+            </section>
+            <section id="adminPanel" class="security-panel" hidden aria-label="安全事件管理"></section>
 
             <main class="chat-window" id="chatWindow">
                 <div class="message ai-message welcome-message">
@@ -93,7 +106,7 @@
             <div id="filePreviewArea" class="file-preview-area"></div>
             <footer class="chat-input-area">
                 <div class="input-wrapper">
-                    <input type="file" id="fileInput" multiple accept="image/*,.pdf" style="display: none;">
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf" style="display: none;">
                     <button id="attachBtn" aria-label="上傳檔案">
                         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path

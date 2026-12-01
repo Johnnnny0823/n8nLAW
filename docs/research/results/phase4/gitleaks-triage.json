@@ -1,0 +1,16 @@
+[
+  {
+    "commit": "2876fa03f77c61fab9443b5980f38908f2e10ddf",
+    "file": ".env.example",
+    "line": 7,
+    "allCredentialAssignmentsEmpty": true,
+    "classification": "empty template / cross-line generic-key rule false positive"
+  },
+  {
+    "commit": "79bed82b62812f7fcfa91da81512c2707b32e252",
+    "file": ".env.example",
+    "line": 7,
+    "allCredentialAssignmentsEmpty": true,
+    "classification": "empty template / cross-line generic-key rule false positive"
+  }
+]

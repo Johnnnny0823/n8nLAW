@@ -1,0 +1,11 @@
+{
+  "uid": 10001,
+  "ownEnvContainsGatewayKey": false,
+  "parentCredentialNameVisible": true,
+  "gatewayDatabaseReadable": true,
+  "secretValuesPrinted": false,
+  "status": "PARTIAL",
+  "scope": "Read-only same-UID child privilege audit with the file-worker environment allowlist; not a native exploit",
+  "impact": "Environment filtering works, but a same-UID native compromise can read the parent environment and Gateway database in this deployment.",
+  "mitigationGap": "Resource limits, cap_drop and read-only rootfs are not a separate filesystem/process security boundary. Separate identity/container/namespace with no service secrets or database mount requires future work."
+}

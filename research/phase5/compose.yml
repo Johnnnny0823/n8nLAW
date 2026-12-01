@@ -1,0 +1,122 @@
+name: legal-phase5
+x-common: &common
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [isolated]
+  pids_limit: 160
+  restart: "no"
+services:
+  gateway:
+    <<: *common
+    image: legal-phase5-gateway:local
+    build:
+      context: ${PHASE5_ROOT}
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN}
+      ACCOUNTS_JSON: ${ACCOUNTS_JSON}
+      N8N_GATEWAY_KEY: ${N8N_GATEWAY_KEY}
+      QDRANT_READ_KEY: ${QDRANT_READ_KEY}
+      CHAT_MODEL: qwen2.5:7b
+    ports: ["127.0.0.1:18089:8080"]
+    group_add: ["10003"]
+    volumes: ["gateway_data:/data", "parser_socket:/run/legal-parser:ro"]
+    networks: [isolated, edge]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,noexec,nosuid,uid=10001,gid=10001"]
+    mem_limit: 1g
+    cpus: 2
+  parser:
+    image: legal-phase5-gateway:local
+    entrypoint: [python, -m, gateway.parser_server]
+    user: "10002:10003"
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    volumes: ["parser_socket:/run/legal-parser"]
+    tmpfs: ["/tmp:size=128m,noexec,nosuid,uid=10002,gid=10003"]
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 32
+  n8n:
+    <<: *common
+    image: docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "1"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+      EXECUTIONS_TIMEOUT: "100"
+      NODES_EXCLUDE: '["n8n-nodes-base.executeCommand","n8n-nodes-base.readWriteFile","n8n-nodes-base.code"]'
+    volumes: ["n8n_data:/home/node/.n8n"]
+    mem_limit: 1g
+    cpus: 1
+  ollama:
+    <<: *common
+    image: ollama/ollama@sha256:2c9595c555fd70a28363489ac03bd5bf9e7c5bdf2890373c3a830ffd7252ce6d
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_MAX_QUEUE: "1"
+      OLLAMA_NOPRUNE: "true"
+    volumes: ["models:/root/.ollama:ro"]
+    mem_limit: 6g
+    cpus: 4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  qdrant:
+    <<: *common
+    image: legal-phase4-qdrant:ee079c5
+    build:
+      context: ${PHASE5_SECURE_TREE}
+      dockerfile: Dockerfile.qdrant
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_WRITE_KEY}
+      QDRANT__SERVICE__READ_ONLY_API_KEY: ${QDRANT_READ_KEY}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: ["qdrant_data:/qdrant/storage"]
+    mem_limit: 768m
+    cpus: 1
+  runner:
+    <<: *common
+    profiles: [acceptance]
+    image: legal-phase5-gateway:local
+    entrypoint: [python]
+    environment:
+      QDRANT_WRITE_KEY: ${QDRANT_WRITE_KEY}
+      QDRANT_READ_KEY: ${QDRANT_READ_KEY}
+      N8N_GATEWAY_KEY: ${N8N_GATEWAY_KEY}
+      CHAT_MODEL: qwen2.5:7b
+      PYTHONPATH: /app:/research
+    group_add: ["10003"]
+    volumes:
+      - parser_socket:/run/legal-parser:ro
+      - ${PHASE5_ROOT}/research:/research:ro
+      - ${PHASE5_ROOT}/runtime/phase5/evidence:/evidence
+      - ${PHASE5_ROOT}/runtime/phase5/sources:/sources
+    networks: [isolated, edge]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,noexec,nosuid,uid=10001,gid=10001"]
+    mem_limit: 1g
+    cpus: 2
+networks:
+  isolated:
+    internal: true
+  edge: {}
+volumes:
+  parser_socket: {}
+  gateway_data: {}
+  n8n_data: {}
+  qdrant_data: {}
+  models:
+    external: true
+    name: lawinformation_ollama_data

@@ -1,0 +1,76 @@
+{
+  "originalRepository": "https://github.com/fajfl/law-agent-by-n8n",
+  "githubLicenseField": null,
+  "defaultBranch": "main",
+  "pushedAt": "2026-05-19T08:13:11Z",
+  "localLicenseFiles": [],
+  "baseline": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "applicationFreeze": "f9a66851a72c68f74b121e31eb62bf7c35f1f3f5",
+  "permissionAgreementFoundInReviewedProject": false,
+  "rightsStatus": "BLOCKED_PENDING_OWNER_PERMISSION",
+  "scope": "GitHub metadata and tracked project filenames reviewed; absence of a document does not establish that no private agreement exists. No contact/message sent to owners.",
+  "originalAssets": [
+    "frontweb/",
+    "n8n/",
+    "main.png",
+    "rag.png",
+    "docs/screenshots/chat.jpg"
+  ],
+  "dependencyMetadata": [
+    {
+      "package": "PyMuPDF",
+      "version": "1.28.0",
+      "licenseExpression": null,
+      "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+      "licenseFiles": []
+    },
+    {
+      "package": "Pillow",
+      "version": "13.0.0",
+      "licenseExpression": "MIT-CMU",
+      "license": null,
+      "licenseFiles": [
+        "pillow-13.0.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "fastapi",
+      "version": "0.138.0",
+      "licenseExpression": "MIT",
+      "license": null,
+      "licenseFiles": [
+        "fastapi-0.138.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "httpx",
+      "version": "0.28.1",
+      "licenseExpression": null,
+      "license": "BSD-3-Clause",
+      "licenseFiles": [
+        "httpx-0.28.1.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "uvicorn",
+      "version": "0.49.0",
+      "licenseExpression": "BSD-3-Clause",
+      "license": null,
+      "licenseFiles": [
+        "uvicorn-0.49.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "playwright",
+      "version": "1.58.0",
+      "licenseExpression": "Apache-2.0",
+      "license": null,
+      "licenseFiles": [
+        "playwright-1.58.0.dist-info/licenses/LICENSE",
+        "playwright/driver/LICENSE",
+        "playwright/driver/package/LICENSE"
+      ]
+    }
+  ],
+  "checkedDate": "2026-11-30"
+}

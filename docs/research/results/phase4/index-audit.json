@@ -1,0 +1,36 @@
+{
+  "scope": "Official snapshot retrieval, NOT approved current-law production index",
+  "collection": "phase4_official_3c511c5914de",
+  "corpusHash": "3c511c5914de4be66da2a7b0f428df463c0fbc85c7a1e5f528dc844cbfa6bd9d",
+  "expectedPoints": 3320,
+  "effectiveDatesApproved": false,
+  "embeddingDigest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "embeddingSeconds": 206.23323358900052,
+  "vectorDimensions": 1024,
+  "actualPoints": 3320,
+  "roundTripHashMismatches": [],
+  "status": "PASS",
+  "runningModels": {
+    "models": [
+      {
+        "name": "qwen3-embedding:0.6b",
+        "model": "qwen3-embedding:0.6b",
+        "size": 1794106688,
+        "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "595.78M",
+          "quantization_level": "Q8_0"
+        },
+        "expires_at": "2026-11-29T19:51:15.775316117Z",
+        "size_vram": 1794106688,
+        "context_length": 8192
+      }
+    ]
+  }
+}

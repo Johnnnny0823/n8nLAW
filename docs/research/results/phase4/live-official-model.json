@@ -1,0 +1,10 @@
+{
+  "model": "qwen2.5:7b",
+  "rawModelOutput": null,
+  "sourceLaw": "民法",
+  "sourceArticle": "184",
+  "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001",
+  "productionVerificationStatus": "upstream_error",
+  "errorType": "HTTPStatusError",
+  "scope": "Real n8n and 7B generation using official text; independent current-law citation remains blocked by temporal metadata"
+}

@@ -1,0 +1,18 @@
+{
+  "baseline": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "secure": "ee079c59f23d8d910a9bd9a41225515ae9d24d70",
+  "startingBranch": "feature/secure-legal-rag",
+  "tags": [],
+  "baselineUnmodified": true,
+  "secretsPrinted": false,
+  "acceptanceCandidateCode": "586a2e151a008c004f8c7b1e1fe6d7c2de30ac8d",
+  "datasetCommit": "2346d63f481769d15e59a00bd7e52d1f2d6a911b",
+  "remoteTags": [],
+  "pythonHost": "3.12.10",
+  "worktreeStatus": {
+    "baseline": "",
+    "secure": ""
+  },
+  "rulesDiffFromFrozen": "",
+  "recordedAt": "2026-11-29T19:35:14.455329+00:00"
+}

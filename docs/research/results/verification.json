@@ -1,0 +1,66 @@
+{
+  "recordedAt": "2026-11-29T14:54:31.723916+00:00",
+  "codeCommit": "fc9c183bf082b0a2704d1e2bf9f06366a98c2a1b",
+  "baseline": "1067506",
+  "branch": "feature/secure-legal-rag",
+  "pytest": {
+    "tests": "78",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "37.156",
+    "timestamp": "2026-11-29T22:52:30.616086+08:00"
+  },
+  "nodeSyntax": "passed",
+  "composeConfig": "passed with generated local test environment",
+  "n8n": {
+    "version": "2.49.8",
+    "mainImport": "passed",
+    "subImport": "passed",
+    "mainPublish": "passed"
+  },
+  "containerSmoke": {
+    "scope": "disposable synthetic corpus; not legal accuracy or nationwide coverage",
+    "qdrant_build_switch_rollback": true,
+    "law_update_count": 6,
+    "pdf_text_extraction": true,
+    "local_image_ocr": true,
+    "ocr_text_sample_synthetic": "Synthetic legal contract 12345"
+  },
+  "pipelineSmoke": {
+    "scope": "live local n8n/Ollama/Qdrant on synthetic fixtures; not legal accuracy",
+    "unauthorized_webhook_status": 403,
+    "read_key_write_status": 403,
+    "valid_retrieval_count": 1,
+    "legal_response_status": "verified",
+    "verified_citations": 1,
+    "model": "qwen2.5:1.5b"
+  },
+  "apiSmoke": {
+    "loginStatus": 200,
+    "greetingStatus": "not_required",
+    "injectionStatus": "blocked",
+    "userAdminStatus": 403,
+    "emptyCorpusStatus": "insufficient_evidence"
+  },
+  "modelEnvironment": {
+    "smokeModel": "qwen2.5:1.5b",
+    "mode": "CPU",
+    "Ollama": "0.13.5",
+    "Qdrant": "1.20.2 plus available Debian updates",
+    "sevenBGpu": "not accepted; cold-load timeout observed"
+  },
+  "dependencyAdvisoryRecords": 0,
+  "gitleaks": {
+    "historicalReportedRecords": 1,
+    "reviewedFalsePositives": 1,
+    "explanation": "79bed82 .env.example empty assignments were matched across lines; manually confirmed no credential value; empty values now explicitly quoted."
+  },
+  "githubActions": "not run; branch not pushed",
+  "officialCorpus": "Civil law page fetched and selectors inspected; complete six-law effective dates not reviewed or ingested",
+  "modelASR": null,
+  "retrievalRecallAtK": null,
+  "legalApplicabilityAccuracy": null,
+  "fullBaselineComparison": null,
+  "limitations": "Author/AI fixtures and local smoke only; not independent validation or production acceptance"
+}

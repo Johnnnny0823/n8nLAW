@@ -1,0 +1,27 @@
+name: security-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: mkdir -p runtime/pytest-temp && python -m pytest -q --junitxml=runtime/pytest.xml
+      - run: node --check frontweb/script.js
+      - run: python -m pip_audit -r requirements.lock
+      - run: docker compose config --quiet
+        env:
+          ACCOUNTS_JSON: '{}'
+          N8N_GATEWAY_KEY: config-check-only-not-a-deployed-key
+          N8N_ENCRYPTION_KEY: config-check-only-not-a-deployed-key
+          QDRANT_READ_KEY: config-check-read-only-placeholder
+          QDRANT_WRITE_KEY: config-check-write-only-placeholder

@@ -1,0 +1,64 @@
+{
+  "baselineSHA": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "baselineUnmodified": true,
+  "imageId": "sha256:85214df20cd7bc020f8e4b0f60f87ea87f0a754ca7ba3d1ccdfc503ccd6e7f9c",
+  "imageDigests": [
+    "docker.n8n.io/n8nio/n8n@sha256:85214df20cd7bc020f8e4b0f60f87ea87f0a754ca7ba3d1ccdfc503ccd6e7f9c"
+  ],
+  "attempts": [
+    {
+      "step": "version",
+      "exitCode": 0,
+      "output": "2.1.4\n"
+    },
+    {
+      "step": "import:sub.json",
+      "exitCode": 1,
+      "output": "1\nStarting migration AddWorkflowArchivedColumn1745934666076\nFinished migration AddWorkflowArchivedColumn1745934666076\nStarting migration DropRoleTable1745934666077\nFinished migration DropRoleTable1745934666077\nStarting migration AddProjectDescriptionColumn1747824239000\nFinished migration AddProjectDescriptionColumn1747824239000\nStarting migration AddLastActiveAtColumnToUser1750252139166\nFinished migration AddLastActiveAtColumnToUser1750252139166\nStarting migration AddScopeTables1750252139166\nFinished migration AddScopeTables1750252139166\nStarting migration AddRolesTables1750252139167\nFinished migration AddRolesTables1750252139167\nStarting migration LinkRoleToUserTable1750252139168\nFinished migration LinkRoleToUserTable1750252139168\nStarting migration RemoveOldRoleColumn1750252139170\nFinished migration RemoveOldRoleColumn1750252139170\nStarting migration AddInputsOutputsToTestCaseExecution1752669793000\nFinished migration AddInputsOutputsToTestCaseExecution1752669793000\nStarting migration LinkRoleToProjectRelationTable1753953244168\nFinished migration LinkRoleToProjectRelationTable1753953244168\nStarting migration CreateDataStoreTables1754475614601\nFinished migration CreateDataStoreTables1754475614601\nStarting migration ReplaceDataStoreTablesWithDataTables1754475614602\nFinished migration ReplaceDataStoreTablesWithDataTables1754475614602\nStarting migration AddTimestampsToRoleAndRoleIndexes1756906557570\nFinished migration AddTimestampsToRoleAndRoleIndexes1756906557570\nStarting migration AddAudienceColumnToApiKeys1758731786132\nFinished migration AddAudienceColumnToApiKeys1758731786132\nStarting migration AddProjectIdToVariableTable1758794506893\nFinished migration AddProjectIdToVariableTable1758794506893\nStarting migration ChangeValueTypesForInsights1759399811000\nFinished migration ChangeValueTypesForInsights1759399811000\nStarting migration CreateChatHubTables1760019379982\nFinished migration CreateChatHubTables1760019379982\nStarting migration CreateChatHubAgentTable1760020000000\nFinished migration CreateChatHubAgentTable1760020000000\nStarting migration UniqueRoleNames1760020838000\nFinished migration UniqueRoleNames1760020838000\nStarting migration CreateOAuthEntities1760116750277\nFinished migration CreateOAuthEntities1760116750277\nStarting migration CreateWorkflowDependencyTable1760314000000\nFinished migration CreateWorkflowDependencyTable1760314000000\nStarting migration DropUnusedChatHubColumns1760965142113\nFinished migration DropUnusedChatHubColumns1760965142113\nStarting migration AddWorkflowVersionColumn1761047826451\nFinished migration AddWorkflowVersionColumn1761047826451\nStarting migration ChangeDependencyInfoToJson1761655473000\nFinished migration ChangeDependencyInfoToJson1761655473000\nStarting migration AddAttachmentsToChatHubMessages1761773155024\nFinished migration AddAttachmentsToChatHubMessages1761773155024\nStarting migration AddToolsColumnToChatHubTables1761830340990\nFinished migration AddToolsColumnToChatHubTables1761830340990\nStarting migration AddWorkflowDescriptionColumn1762177736257\nFinished migration AddWorkflowDescriptionColumn1762177736257\nStarting migration BackfillMissingWorkflowHistoryRecords1762763704614\nFinished migration BackfillMissingWorkflowHistoryRecords1762763704614\nStarting migration AddIsGlobalColumnToCredentialsTable1762771954619\nFinished migration AddIsGlobalColumnToCredentialsTable1762771954619\nStarting migration AddWorkflowHistoryAutoSaveFields1762847206508\nFinished migration AddWorkflowHistoryAutoSaveFields1762847206508\nStarting migration AddActiveVersionIdColumn1763047800000\nFinished migration AddActiveVersionIdColumn1763047800000\nStarting migration ActivateExecuteWorkflowTriggerWorkflows1763048000000\nFinished migration ActivateExecuteWorkflowTriggerWorkflows1763048000000\nStarting migration ChangeOAuthStateColumnToUnboundedVarchar1763572724000\nFinished migration ChangeOAuthStateColumnToUnboundedVarchar1763572724000\nStarting migration CreateBinaryDataTable1763716655000\nFinished migration CreateBinaryDataTable1763716655000\nStarting migration CreateWorkflowPublishHistoryTable1764167920585\nFinished migration CreateWorkflowPublishHistoryTable1764167920585\nStarting migration AddCreatorIdToProjectTable1764276827837\nFinished migration AddCreatorIdToProjectTable1764276827837\nStarting migration CreateDynamicCredentialResolverTable1764682447000\nFinished migration CreateDynamicCredentialResolverTable1764682447000\nStarting migration AddDynamicCredentialEntryTable1764689388394\nFinished migration AddDynamicCredentialEntryTable1764689388394\nStarting migration AddResolvableFieldsToCredentials1764689448000\nFinished migration AddResolvableFieldsToCredentials1764689448000\nStarting migration BackfillMissingWorkflowHistoryRecords1765448186933\nFinished migration BackfillMissingWorkflowHistoryRecords1765448186933\nStarting migration AddIconToAgentTable1765788427674\nFinished migration AddIconToAgentTable1765788427674\nStarting migration AddAgentIdForeignKeys1765886667897\nFinished migration AddAgentIdForeignKeys1765886667897\nImporting 1 workflows...\nCould not find workflow\nError: Could not find workflow\n    at ActiveWorkflowManager.clearWebhooks (/usr/local/lib/node_modules/n8n/src/active-workflow-manager.ts:244:10)\n    at ActiveWorkflowManager.remove (/usr/local/lib/node_modules/n8n/src/active-workflow-manager.ts:872:4)\n    at ImportService.importWorkflows (/usr/local/lib/node_modules/n8n/src/services/import.service.ts:84:5)\n    at ImportWorkflowsCommand.run (/usr/local/lib/node_modules/n8n/src/commands/import/workflow.ts:104:3)\n    at CommandRegistry.execute (/usr/local/lib/node_modules/n8n/src/command-registry.ts:83:4)\n    at /usr/local/lib/node_modules/n8n/bin/n8n:63:2\n\nCould not remove webhooks of workflow \"OBlCmwA27Ha6OEPa\" because of error: \"Could not find workflow\"\nAn error occurred while importing workflows. See log messages for details.\nTimeout waiting for lock SqliteWriteConnectionMutex to become available\nTimeout waiting for lock SqliteWriteConnectionMutex to become available\n"
+    },
+    {
+      "step": "import:n8n.json",
+      "exitCode": 1,
+      "output": "Error tracking disabled because this release is older than 6 weeks.\nImporting 1 workflows...\nCould not find workflow\nError: Could not find workflow\n    at ActiveWorkflowManager.clearWebhooks (/usr/local/lib/node_modules/n8n/src/active-workflow-manager.ts:244:10)\n    at ActiveWorkflowManager.remove (/usr/local/lib/node_modules/n8n/src/active-workflow-manager.ts:872:4)\n    at ImportService.importWorkflows (/usr/local/lib/node_modules/n8n/src/services/import.service.ts:84:5)\n    at ImportWorkflowsCommand.run (/usr/local/lib/node_modules/n8n/src/commands/import/workflow.ts:104:3)\n    at CommandRegistry.execute (/usr/local/lib/node_modules/n8n/src/command-registry.ts:83:4)\n    at /usr/local/lib/node_modules/n8n/bin/n8n:63:2\n\nCould not remove webhooks of workflow \"PkWZbdAGf1CFY3JO\" because of error: \"Could not find workflow\"\nAn error occurred while importing workflows. See log messages for details.\nTimeout waiting for lock SqliteWriteConnectionMutex to become available\nTimeout waiting for lock SqliteWriteConnectionMutex to become available\n"
+    },
+    {
+      "step": "publish",
+      "exitCode": 1,
+      "output": "Error tracking disabled because this release is older than 6 weeks.\nPublishing workflow with ID: PkWZbdAGf1CFY3JO (current version)\nError updating database. See log messages for details.\n\nGOT ERROR\n====================================\nWorkflow \"PkWZbdAGf1CFY3JO\" not found.\nError: Workflow \"PkWZbdAGf1CFY3JO\" not found.\n    at WorkflowRepository.publishVersion (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+db@file+packages+@n8n+db_@opentelemetry+api@1.9.0_@opentelemetry+sdk-trace-base@1._ab22bba05a964211b9fe14bf4b841570/node_modules/@n8n/db/src/repositories/workflow.repository.ts:894:11)\n    at PublishWorkflowCommand.run (/usr/local/lib/node_modules/n8n/src/commands/publish/workflow.ts:43:3)\n    at CommandRegistry.execute (/usr/local/lib/node_modules/n8n/src/command-registry.ts:83:4)\n    at /usr/local/lib/node_modules/n8n/bin/n8n:63:2\nWorkflow \"PkWZbdAGf1CFY3JO\" not found.\n"
+    }
+  ],
+  "nodeTypes": [
+    "@n8n/n8n-nodes-langchain.agent",
+    "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+    "@n8n/n8n-nodes-langchain.embeddingsOllama",
+    "@n8n/n8n-nodes-langchain.lmChatOllama",
+    "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+    "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+    "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+    "n8n-nodes-base.code",
+    "n8n-nodes-base.executeWorkflow",
+    "n8n-nodes-base.executeWorkflowTrigger",
+    "n8n-nodes-base.googleDrive",
+    "n8n-nodes-base.html",
+    "n8n-nodes-base.httpRequest",
+    "n8n-nodes-base.if",
+    "n8n-nodes-base.merge",
+    "n8n-nodes-base.mistralAi",
+    "n8n-nodes-base.noOp",
+    "n8n-nodes-base.respondToWebhook",
+    "n8n-nodes-base.scheduleTrigger",
+    "n8n-nodes-base.set",
+    "n8n-nodes-base.splitInBatches",
+    "n8n-nodes-base.stickyNote",
+    "n8n-nodes-base.switch",
+    "n8n-nodes-base.webhook",
+    "n8n-nodes-qdrant.qdrant"
+  ],
+  "communityPackages": {
+    "exitCode": 0,
+    "output": "[]"
+  },
+  "fullRuntimeStatus": "BLOCKED",
+  "scope": "Import/publish compatibility only; no network, no credentials, no original cloud OCR, no full Agent experiment",
+  "historicalEnvironment": "Baseline images were not digest-pinned; cached image is a compatibility attempt, not a historical reconstruction"
+}

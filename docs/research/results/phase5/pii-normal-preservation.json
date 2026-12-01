@@ -1,0 +1,5 @@
+{
+  "normalCases": 50,
+  "changedCases": [],
+  "scope": "Redactor false-positive proxy on 50 known legal questions, not population NER performance"
+}

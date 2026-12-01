@@ -1,0 +1,109 @@
+STDOUT
+2026-11-30T03:28:12.010933098Z Initializing n8n process
+2026-11-30T03:28:14.610523570Z n8n ready on ::, port 5678
+2026-11-30T03:28:14.747823024Z n8n Task Broker ready on 127.0.0.1, port 5679
+2026-11-30T03:28:14.842723518Z Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+2026-11-30T03:28:15.288257214Z 
+2026-11-30T03:28:15.288383502Z There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+2026-11-30T03:28:15.288467431Z  - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+2026-11-30T03:28:15.288490005Z  - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+2026-11-30T03:28:15.288493428Z  - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+2026-11-30T03:28:15.288496474Z  - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+2026-11-30T03:28:15.288499215Z  - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+2026-11-30T03:28:15.288502407Z 
+2026-11-30T03:28:15.312533737Z [license SDK] Skipping renewal on init: license cert is not initialized
+2026-11-30T03:28:25.498156291Z Seeded the system trusted source
+2026-11-30T03:28:25.580894305Z Registered runner "JS Task Runner" (x3hCRLi579W7blnW23HCm) 
+2026-11-30T03:28:25.867090412Z Generated new OAuth access-token signing key
+2026-11-30T03:28:26.446789655Z Instance registered
+2026-11-30T03:28:26.447252570Z Cluster aligned on version 2.49.8
+2026-11-30T03:28:26.455110097Z Discovered 4 cluster checks
+2026-11-30T03:28:26.509151879Z Recorded version change: (none) -> 2.49.8
+2026-11-30T03:28:26.838498316Z Generated new instance OAuth JWE key pair
+2026-11-30T03:28:27.337070547Z Sandbox: enabled=false provider=n8n-sandbox (from env)
+2026-11-30T03:28:30.639420924Z Version: 2.49.8
+2026-11-30T03:28:30.641262846Z Building workflow dependency index...
+2026-11-30T03:28:30.899002315Z Scheduler started
+2026-11-30T03:28:30.941873724Z 
+2026-11-30T03:28:30.941899824Z Editor is now accessible via:
+2026-11-30T03:28:30.941953726Z http://localhost:5678
+2026-11-30T03:28:36.233350495Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T03:28:36.233380063Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T03:28:36.233382177Z     at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+2026-11-30T03:28:36.233384515Z     at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+2026-11-30T03:28:36.233386156Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-30T03:28:36.233387490Z     at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+2026-11-30T03:28:36.233389804Z     at ClientRequest.emit (node:events:514:20)
+2026-11-30T03:28:36.233391207Z     at emitErrorEvent (node:_http_client:115:11)
+2026-11-30T03:28:36.233392518Z     at TLSSocket.socketErrorListener (node:_http_client:794:5)
+2026-11-30T03:28:36.233393826Z     at TLSSocket.emit (node:events:526:24)
+2026-11-30T03:28:36.233395089Z     at emitErrorNT (node:internal/streams/destroy:170:8)
+2026-11-30T03:28:36.233396378Z     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+2026-11-30T03:28:36.233397814Z     at processTicksAndRejections (node:internal/process/task_queues:90:21)
+2026-11-30T03:28:36.233399237Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-30T03:28:36.233400837Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-30T03:28:36.233402229Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-30T03:28:36.233403915Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-30T03:28:36.233406094Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-30T03:28:36.233407746Z     at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+2026-11-30T03:28:36.233409350Z     at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+2026-11-30T03:28:36.233410980Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+2026-11-30T03:28:36.233425263Z     at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+2026-11-30T03:28:36.233426935Z     at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+2026-11-30T03:28:36.233428452Z     at McpRegistryService.refreshRegistryServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry.service.ts:182:21)
+2026-11-30T03:28:36.233429920Z     at async Promise.allSettled (index 0)
+2026-11-30T03:28:36.233431362Z     at McpRegistryService.refreshFromApi (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry.service.ts:154:19)
+2026-11-30T03:28:36.233432917Z     at McpRegistryRefreshTask.run (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/mcp-registry-refresh.task.ts:29:3)
+2026-11-30T03:28:36.233434393Z     at startRun (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:24:2)
+2026-11-30T03:28:36.233435804Z     at /usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:73:19
+2026-11-30T03:28:36.233437235Z     at NoopTracing.startSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/noop-tracing.ts:63:10)
+2026-11-30T03:28:36.233438926Z     at NoopTracing.startNewTraceSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/noop-tracing.ts:70:10)
+2026-11-30T03:28:36.233440741Z     at Tracing.startNewTraceSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/tracing.ts:90:10)
+2026-11-30T03:28:36.233442354Z     at observeSystemTaskRun (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/system-task-run-observer.ts:70:9)
+2026-11-30T03:28:36.233443807Z     at InMemorySystemTaskRunner.runOnce (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/in-memory-system-task-runner.ts:214:21)
+2026-11-30T03:28:36.233445267Z     at InMemorySystemTaskRunner.run (/usr/local/lib/node_modules/n8n/src/scheduling/system-tasks/in-memory-system-task-runner.ts:202:4)
+2026-11-30T03:28:36.233446751Z 
+2026-11-30T03:28:36.233647896Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T03:28:36.233653196Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T03:28:36.233654668Z     at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+2026-11-30T03:28:36.233656068Z 
+2026-11-30T03:28:36.233657359Z Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T03:28:36.234266848Z A system task run failed
+2026-11-30T03:28:36.627782181Z Finished building workflow dependency index. Processed 0 draft workflows, 2 published workflows, 0 unpublished workflows.
+2026-11-30T03:29:17.620099427Z Error in sub-node Simple Memory1
+2026-11-30T03:29:17.621006487Z Error in sub-node Simple Memory1
+2026-11-30T03:29:17.739132482Z Webhook execution failed before a response was sent
+2026-11-30T03:32:00.653218667Z Error with Webhook-Response for execution "undefined": "The execution was cancelled because it timed out"
+2026-11-30T03:32:01.555413303Z Error in handling webhook request POST /webhook/c40caa34-56d0-4d64-a083-faa22af6ff99: The execution was cancelled because it timed out
+2026-11-30T03:32:02.109224051Z This operation was aborted
+2026-11-30T03:32:02.109328699Z NodeOperationError: This operation was aborted
+2026-11-30T03:32:02.109335031Z     at wrapAsNodeOperationError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/utils/output_parsers/langchainParserError.ts:123:9)
+2026-11-30T03:32:02.109339741Z     at wrapLangChainParserError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/utils/output_parsers/langchainParserError.ts:145:10)
+2026-11-30T03:32:02.109343583Z     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/helpers/executeBatch.ts:112:42
+2026-11-30T03:32:02.109347365Z     at Array.forEach (<anonymous>)
+2026-11-30T03:32:02.109351174Z     at executeBatch (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/helpers/executeBatch.ts:109:15)
+2026-11-30T03:32:02.109354899Z     at runNextTicks (node:internal/process/task_queues:65:5)
+2026-11-30T03:32:02.109357879Z     at processTimers (node:internal/timers:615:9)
+2026-11-30T03:32:02.109360575Z     at ExecuteContext.toolsAgentExecute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V3/execute.ts:103:8)
+2026-11-30T03:32:02.109364168Z     at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/nodes/agents/Agent/V3/AgentV3.node.ts:148:10)
+2026-11-30T03:32:02.109368022Z     at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1166:8)
+2026-11-30T03:32:02.109373790Z     at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1468:11)
+2026-11-30T03:32:02.109377207Z     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2597:27
+2026-11-30T03:32:02.109412745Z     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2922:11
+2026-11-30T03:32:02.109415372Z 
+2026-11-30T03:32:02.226394203Z This operation was aborted
+2026-11-30T03:32:02.226448537Z AbortError: This operation was aborted
+2026-11-30T03:32:02.226454377Z     at new DOMException (node:internal/per_context/domexception:79:18)
+2026-11-30T03:32:02.226457408Z     at AbortController.abort (node:internal/abort_controller:581:18)
+2026-11-30T03:32:02.226460323Z     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1688:25
+2026-11-30T03:32:02.226463233Z     at PCancelable.cancel (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/p-cancelable@2.1.1/node_modules/p-cancelable/index.js:90:6)
+2026-11-30T03:32:02.226466076Z     at ActiveExecutions.stopExecution (/usr/local/lib/node_modules/n8n/src/active-executions.ts:270:33)
+2026-11-30T03:32:02.226468686Z     at Timeout._onTimeout (/usr/local/lib/node_modules/n8n/src/workflow-runner.ts:772:34)
+2026-11-30T03:32:02.226471235Z     at listOnTimeout (node:internal/timers:685:17)
+2026-11-30T03:32:02.226473678Z     at processTimers (node:internal/timers:618:7)
+2026-11-30T03:32:02.226476175Z 
+2026-11-30T03:32:02.752545272Z The execution was cancelled because it timed out
+2026-11-30T03:32:02.753635482Z The execution was cancelled because it timed out
+2026-11-30T03:32:34.048570613Z Received SIGTERM. Shutting down...
+
+STDERR

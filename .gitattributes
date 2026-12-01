@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+# Preserve evidence bytes exactly across platforms for the SHA-256 manifests.
+docs/research/results/phase4/** -text
+docs/research/results/phase5/** -text

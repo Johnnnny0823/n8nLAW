@@ -1,0 +1,86 @@
+{
+  "laws": [
+    {
+      "lawName": "刑法",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0000001",
+      "retrievedAt": "2026-11-30T04:55:15.470414+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "1935-01-01",
+      "amendmentDate": "2026-11-20",
+      "officialTemporalStatement": "",
+      "sourceHash": "8d60e436153d8096e3146e263515265cc0f468ee06a18d38fd5a18dbad02c676",
+      "historicalVersionUrls": [],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    },
+    {
+      "lawName": "民法",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0000001",
+      "retrievedAt": "2026-11-30T04:55:16.117788+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "1929-05-23",
+      "amendmentDate": "2026-08-17",
+      "officialTemporalStatement": "※本法規部分或全部條文尚未生效，最後生效日期：未定 連結舊法規內容 1.八十八年四月二十一日增訂之第 166-1  條條文施行日期，由行政院會同司法院另定之。 2.一百十五年八月十七日修正公布第 1223 條條文，自公布六個月後施行。",
+      "sourceHash": "da8638d3150c9de054299b7b78144ec7d079120ac58af4b373ab6fc798da870c",
+      "historicalVersionUrls": [
+        "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001"
+      ],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    },
+    {
+      "lawName": "民事訴訟法",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0010001",
+      "retrievedAt": "2026-11-30T04:55:16.058824+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "1930-12-26",
+      "amendmentDate": "2023-11-29",
+      "officialTemporalStatement": "",
+      "sourceHash": "f2b29228e13069aafe381c1a6ce17cc7f91f586570b12d13d31dfe74a9e8f37b",
+      "historicalVersionUrls": [],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    },
+    {
+      "lawName": "刑事訴訟法",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=C0010001",
+      "retrievedAt": "2026-11-30T04:55:16.270606+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "1928-07-28",
+      "amendmentDate": "2026-05-13",
+      "officialTemporalStatement": "",
+      "sourceHash": "e2ddb44b27403a986a69d0e198a6bc5a1c0567181b2d4d7f51e15aac696c2c45",
+      "historicalVersionUrls": [],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    },
+    {
+      "lawName": "勞動基準法",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+      "retrievedAt": "2026-11-30T04:55:16.495521+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "1984-07-30",
+      "amendmentDate": "2024-07-31",
+      "officialTemporalStatement": "",
+      "sourceHash": "73b81758d83c31306880627898eee36a1265f43fa460d2a1de820716f62db03d",
+      "historicalVersionUrls": [],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    },
+    {
+      "lawName": "租賃住宅市場發展及管理條例",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0060125",
+      "retrievedAt": "2026-11-30T04:55:16.661662+00:00",
+      "effectiveDate": null,
+      "status": "PARTIAL",
+      "promulgationDate": "2017-12-27",
+      "amendmentDate": "2023-02-08",
+      "officialTemporalStatement": "",
+      "sourceHash": "58c67c31a8dc9c9da5759369f2a4cc4b00b13c21714297ca3143da43ec8579b9",
+      "historicalVersionUrls": [],
+      "reason": "Per-article commencement and historical applicability not established by a promulgation/amendment date; no model inference"
+    }
+  ],
+  "indexedTextsModified": false,
+  "approvedCurrentLawIndex": false
+}

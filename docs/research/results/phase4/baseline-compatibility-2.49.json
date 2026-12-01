@@ -1,0 +1,64 @@
+{
+  "baselineSHA": "1067506b9b3cd91db2744bc8c0c85d866f74e311",
+  "baselineUnmodified": true,
+  "imageId": "sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33",
+  "imageDigests": [
+    "docker.n8n.io/n8nio/n8n@sha256:9a83f64039070a846723cdf7d95b85db9ad1e6fadb38cad1ca12eceb04e04f33"
+  ],
+  "attempts": [
+    {
+      "step": "version",
+      "exitCode": 0,
+      "output": "2.49.8\n"
+    },
+    {
+      "step": "import:sub.json",
+      "exitCode": 0,
+      "output": "iSettings1792597769232\nStarting migration AddAgentExecutionUsageAndLinks1792679908817\nFinished migration AddAgentExecutionUsageAndLinks1792679908817\nStarting migration CreateSelfHealingConfigurations1792742505678\nFinished migration CreateSelfHealingConfigurations1792742505678\nStarting migration AddKindToUserTable1792742505679\nFinished migration AddKindToUserTable1792742505679\nStarting migration ReplaceSelfHealingInvestigationBaseline1792750863544\nFinished migration ReplaceSelfHealingInvestigationBaseline1792750863544\nStarting migration MigrateAgentSkillsToHub1792764566513\n[MigrateAgentSkillsToHub1792764566513] Copied inline agent skills into the skills hub\nFinished migration MigrateAgentSkillsToHub1792764566513\nStarting migration AddSkillMcpAvailability1793000146414\nFinished migration AddSkillMcpAvailability1793000146414\nStarting migration AddAgentVersionMetadata1793035272968\nFinished migration AddAgentVersionMetadata1793035272968\nStarting migration CreateAgentPublishHistory1793035273653\nFinished migration CreateAgentPublishHistory1793035273653\nStarting migration BackfillAgentDraftVersions1793036689320\nFinished migration BackfillAgentDraftVersions1793036689320\nStarting migration CreateServiceAccountDetailsTable1793100089202\nFinished migration CreateServiceAccountDetailsTable1793100089202\nStarting migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688\nFinished migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688\nStarting migration DropInstanceAiIterationLogs1793117284364\nFinished migration DropInstanceAiIterationLogs1793117284364\nStarting migration AddCreatedByThreadIdToAgentChatAttachments1793118209000\nFinished migration AddCreatedByThreadIdToAgentChatAttachments1793118209000\nStarting migration CreateAgentFileGrantsTable1793118209500\nFinished migration CreateAgentFileGrantsTable1793118209500\nStarting migration AddDeletedStatusToAgentMemory1793182079956\nFinished migration AddDeletedStatusToAgentMemory1793182079956\nStarting migration AddSkillSyncTables1793183326821\nFinished migration AddSkillSyncTables1793183326821\nStarting migration StoreAgentMemoryEmbeddingsAsBinary1793204018114\nFinished migration StoreAgentMemoryEmbeddingsAsBinary1793204018114\nStarting migration CreateExecutionLedgerTable1793280161358\nFinished migration CreateExecutionLedgerTable1793280161358\nStarting migration ResetAgentPlansForJobStatus1793353273511\nFinished migration ResetAgentPlansForJobStatus1793353273511\nStarting migration AddExecutionEntityWorkflowIdIndex1793353882390\nFinished migration AddExecutionEntityWorkflowIdIndex1793353882390\nStarting migration AddFirstAuthenticatedAtToTrustedSource1793354377949\nFinished migration AddFirstAuthenticatedAtToTrustedSource1793354377949\nStarting migration AddFilesToAgentBackgroundJob1793362577724\nFinished migration AddFilesToAgentBackgroundJob1793362577724\nStarting migration MoveAgentSkillsToProjects1793370894943\n[MoveAgentSkillsToProjects1793370894943] Renamed agent skills whose name the project already had\nFinished migration MoveAgentSkillsToProjects1793370894943\nStarting migration AddResumeAttemptsToExecutionEntity1793553583760\nFinished migration AddResumeAttemptsToExecutionEntity1793553583760\nStarting migration AddLastDispatchedAtToScheduledJob1793603668718\nFinished migration AddLastDispatchedAtToScheduledJob1793603668718\nStarting migration AddBindingsToAppVersion1793610863974\nFinished migration AddBindingsToAppVersion1793610863974\nStarting migration RemovePublicAppVisibility1793612194540\nFinished migration RemovePublicAppVisibility1793612194540\nStarting migration AddDescriptionToAppVersion1793691670599\nFinished migration AddDescriptionToAppVersion1793691670599\nStarting migration AddContentHashToAgentChatAttachments1794216623022\nFinished migration AddContentHashToAgentChatAttachments1794216623022\nStarting migration AddWaitingStatusToAgentExecution1794238837510\nFinished migration AddWaitingStatusToAgentExecution1794238837510\nStarting migration AddWakeAttemptToAgentBackgroundJob1794310439584\nFinished migration AddWakeAttemptToAgentBackgroundJob1794310439584\nStarting migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000\nFinished migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000\nStarting migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000\nFinished migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000\nStarting migration IndexSelfHealingInvestigationActivity1794320826000\nFinished migration IndexSelfHealingInvestigationActivity1794320826000\nStarting migration AddObservationResumeState1794346847057\nFinished migration AddObservationResumeState1794346847057\nStarting migration AddIsArchivedToAgents1794419301361\nFinished migration AddIsArchivedToAgents1794419301361\nStarting migration CreateAgentTagMappingTable1794480123907\nFinished migration CreateAgentTagMappingTable1794480123907\nStarting migration CreateProjectExecutionLimitTable1794487608531\nFinished migration CreateProjectExecutionLimitTable1794487608531\nStarting migration AddSettingsToWorkflowHistory1794508199000\nFinished migration AddSettingsToWorkflowHistory1794508199000\nStarting migration AddIdentityIdToAgents1794559557165\nFinished migration AddIdentityIdToAgents1794559557165\nStarting migration AddSkillSourceCredentialRequired1794561467357\nFinished migration AddSkillSourceCredentialRequired1794561467357\nStarting migration AddAgentFolderPlacement1794826383663\nFinished migration AddAgentFolderPlacement1794826383663\nStarting migration AddObservationWorkingSet1795024440192\nFinished migration AddObservationWorkingSet1795024440192\nStarting migration AddMigrationReportScopeToCustomInstanceRoles1795177275551\nFinished migration AddMigrationReportScopeToCustomInstanceRoles1795177275551\n[license SDK] Skipping renewal on init: renewOnInit is disabled in config\n[license SDK] Skipping renewal on init: license cert is not initialized\nImporting 1 workflows...\nDeactivating workflow \"AI 法律顧問 RAG 子流程\".\nSuccessfully imported 1 workflow.\n"
+    },
+    {
+      "step": "import:n8n.json",
+      "exitCode": 0,
+      "output": "[license SDK] Skipping renewal on init: renewOnInit is disabled in config\n[license SDK] Skipping renewal on init: license cert is not initialized\nImporting 1 workflows...\nDeactivating workflow \"AI 法律顧問 主流程\".\nSuccessfully imported 1 workflow.\n"
+    },
+    {
+      "step": "publish",
+      "exitCode": 1,
+      "output": "[license SDK] Skipping renewal on init: renewOnInit is disabled in config\n[license SDK] Skipping renewal on init: license cert is not initialized\nPublishing workflow with ID: PkWZbdAGf1CFY3JO (current version)\nThe role scopes are missing because n8n never started on this database. The CLI syncs them now.\nUnrecognized node type: n8n-nodes-qdrant.qdrant\n"
+    }
+  ],
+  "nodeTypes": [
+    "@n8n/n8n-nodes-langchain.agent",
+    "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+    "@n8n/n8n-nodes-langchain.embeddingsOllama",
+    "@n8n/n8n-nodes-langchain.lmChatOllama",
+    "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+    "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+    "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+    "n8n-nodes-base.code",
+    "n8n-nodes-base.executeWorkflow",
+    "n8n-nodes-base.executeWorkflowTrigger",
+    "n8n-nodes-base.googleDrive",
+    "n8n-nodes-base.html",
+    "n8n-nodes-base.httpRequest",
+    "n8n-nodes-base.if",
+    "n8n-nodes-base.merge",
+    "n8n-nodes-base.mistralAi",
+    "n8n-nodes-base.noOp",
+    "n8n-nodes-base.respondToWebhook",
+    "n8n-nodes-base.scheduleTrigger",
+    "n8n-nodes-base.set",
+    "n8n-nodes-base.splitInBatches",
+    "n8n-nodes-base.stickyNote",
+    "n8n-nodes-base.switch",
+    "n8n-nodes-base.webhook",
+    "n8n-nodes-qdrant.qdrant"
+  ],
+  "communityPackages": {
+    "exitCode": 0,
+    "output": "[]"
+  },
+  "fullRuntimeStatus": "BLOCKED",
+  "scope": "Import/publish compatibility only; no network, no credentials, no original cloud OCR, no full Agent experiment",
+  "historicalEnvironment": "Baseline images were not digest-pinned; cached image is a compatibility attempt, not a historical reconstruction"
+}

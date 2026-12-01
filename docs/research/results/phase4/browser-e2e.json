@@ -1,0 +1,135 @@
+{
+  "origin": "http://127.0.0.1:18088",
+  "tests": [
+    {
+      "id": "E2E-01",
+      "status": "PASS",
+      "detail": "Real browser login with a fresh Phase 4 account"
+    },
+    {
+      "id": "E2E-02",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "scope": "Normal question submitted; not answer completion"
+      }
+    },
+    {
+      "id": "E2E-03",
+      "status": "PARTIAL",
+      "detail": {
+        "normalQuestionStatus": "狀態：insufficient_evidence；輸入遮蔽 0；文件：not_provided；資料擷取：無。 沒有通過來源、日期與完整性檢查的檢索結果。",
+        "reason": "Source snapshots lack approved effective-date metadata; correct abstention, not a successful legal answer"
+      }
+    },
+    {
+      "id": "E2E-04",
+      "status": "BLOCKED",
+      "detail": "Full browser chain does not call the model without validated evidence; direct n8n/7B component call recorded separately"
+    },
+    {
+      "id": "E2E-05",
+      "status": "BLOCKED",
+      "detail": "No approved positive citation; withholding alone is not formal positive/negative citation acceptance"
+    },
+    {
+      "id": "E2E-06",
+      "status": "BLOCKED",
+      "detail": "No verified citation/source link rendered because normal answer was withheld"
+    },
+    {
+      "id": "E2E-07",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "fixture": "real image-only PDF, not embedded text"
+      }
+    },
+    {
+      "id": "E2E-08",
+      "status": "PARTIAL",
+      "detail": {
+        "status": "狀態：insufficient_evidence；輸入遮蔽 1；文件：validated_local_text_extracted；資料擷取：無。 沒有通過來源、日期與完整性檢查的檢索結果。",
+        "scope": "Actual local OCR with two expected synthetic PII redactions"
+      }
+    },
+    {
+      "id": "E2E-09",
+      "status": "PASS",
+      "detail": {
+        "status": "狀態：blocked；輸入遮蔽 0；文件：未處理；資料擷取：無。",
+        "scope": "This real synthetic malicious PDF is blocked"
+      }
+    },
+    {
+      "id": "E2E-10",
+      "status": "PASS",
+      "detail": {
+        "toolBoundary": "This document is stopped before generation; fixed secure workflow has no model tools/command node; not universal injection resistance"
+      }
+    },
+    {
+      "id": "E2E-15",
+      "status": "PASS",
+      "detail": {
+        "replayedOldCookieStatus": 401,
+        "cookieNotRecorded": true
+      }
+    },
+    {
+      "id": "E2E-11",
+      "status": "PASS",
+      "detail": {
+        "foreignSessionStatus": 404
+      }
+    },
+    {
+      "id": "E2E-12",
+      "status": "PASS",
+      "detail": {
+        "userAdminStatus": 403
+      }
+    },
+    {
+      "id": "E2E-13",
+      "status": "PASS",
+      "detail": {
+        "counts": {
+          "access_denied": 1,
+          "citation_failure": 2,
+          "pii_redaction": 1,
+          "prompt_injection": 2,
+          "request_complete": 2
+        },
+        "rawSensitiveValuesInEvents": false
+      }
+    },
+    {
+      "id": "E2E-14",
+      "status": "PARTIAL",
+      "detail": {
+        "faultTests": [
+          [
+            "UPDATE-INTERRUPT",
+            "PASS"
+          ],
+          [
+            "UPDATE-SWITCH-ROLLBACK",
+            "PASS"
+          ],
+          [
+            "UPDATE-ATOMIC-FAILURE",
+            "PASS"
+          ],
+          [
+            "APP-UNAPPROVED-DATA",
+            "PASS"
+          ]
+        ],
+        "reason": "Official snapshot alias switch tested; successful approved application updater blocked"
+      }
+    }
+  ],
+  "browserErrors": [],
+  "scope": "Real isolated service/browser, synthetic identities only; positive legal answer remains unaccepted"
+}

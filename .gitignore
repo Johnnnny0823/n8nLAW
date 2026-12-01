@@ -5,6 +5,13 @@ testdata/*
 # 環境變數與金鑰
 .env
 .env.*
+!.env.example
+runtime/
+.venv/
+__pycache__/
+.pytest_cache/
+test-results/
+playwright-report/
 *.pem
 *.key
 *.p12
@@ -12,6 +19,11 @@ testdata/*
 
 # Log 與暫存檔
 *.log
+# Only reviewed, anonymized Phase 4 acceptance logs are public evidence.
+!docs/research/results/phase4/*.log
+!docs/research/results/phase4/**/*.log
+!docs/research/results/phase5/*.log
+!docs/research/results/phase5/**/*.log
 *.tmp
 
 # 系統檔

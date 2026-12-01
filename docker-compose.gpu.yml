@@ -1,0 +1,10 @@
+# Optional NVIDIA GPU support; CPU remains the portable default.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

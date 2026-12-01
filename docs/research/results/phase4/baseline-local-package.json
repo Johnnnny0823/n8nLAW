@@ -1,0 +1,19 @@
+{
+  "recoveredPackage": {
+    "name": "n8n-nodes-qdrant",
+    "version": "0.2.1",
+    "packageJsonSha256": "a63d670a802f2a510ee47dd6ccd5910b8bfce32504e32cb3ba8fbf1aae3a94cd",
+    "originalDatabaseOpened": false,
+    "originalVolumeReadOnly": true
+  },
+  "realInternalServices": [
+    "ollamaApi",
+    "qdrantApi"
+  ],
+  "scope": "Text-only original Agent smoke; cloud OCR/Drive remain unaccepted; no original credential/database read",
+  "nonfunctionalUnusedCredentials": [
+    "mistralCloudApi",
+    "googleDriveOAuth2Api",
+    "qdrantRestApi"
+  ]
+}

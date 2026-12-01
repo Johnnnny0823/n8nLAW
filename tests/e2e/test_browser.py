@@ -1,0 +1,103 @@
+"""Actual browser with deterministic mock pipeline, not a live-LLM quality test."""
+import json
+import os
+from pathlib import Path
+import socket
+import threading
+import time
+
+import pytest
+import uvicorn
+
+from gateway.app import Settings, create_app
+from gateway.auth import password_hash
+from tests.conftest import FakePipeline
+
+
+@pytest.fixture
+def browser_page(tmp_path, article):
+    from playwright.sync_api import sync_playwright
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    cfg = Settings(db=str(tmp_path/'browser.db'), accounts={
+        'demo':{'passwordHash':password_hash('synthetic-browser-password'),'role':'user'},
+        'admin':{'passwordHash':password_hash('synthetic-browser-password'),'role':'admin'}},
+        origin=f'http://127.0.0.1:{port}',webhook_key='x'*48,read_key='y'*48,rate=1000)
+    pipe = FakePipeline(article)
+    server = uvicorn.Server(uvicorn.Config(create_app(cfg,pipe),host='127.0.0.1',port=port,log_level='error',access_log=False))
+    thread = threading.Thread(target=server.run,daemon=True)
+    thread.start()
+    deadline = time.monotonic()+10
+    while not server.started and time.monotonic()<deadline:
+        time.sleep(.02)
+    assert server.started
+    with sync_playwright() as p:
+        chrome = os.getenv('PLAYWRIGHT_CHROME_PATH', r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+        browser = p.chromium.launch(headless=True, executable_path=chrome if Path(chrome).exists() else None)
+        context = browser.new_context(viewport={'width':1280,'height':900})
+        page = context.new_page()
+        page.goto(cfg.origin)
+        yield page, pipe, cfg.origin
+        context.close()
+        browser.close()
+    server.should_exit=True
+    thread.join(timeout=5)
+
+
+def sign_in(page, name='demo'):
+    page.locator('#username').fill(name)
+    page.locator('#password').fill('synthetic-browser-password')
+    page.locator('#loginForm button').click()
+    page.locator('#loginPanel').wait_for(state='hidden')
+    page.locator('.history-item').first.wait_for()
+
+
+def test_browser_login_citation_file_xss_and_admin(browser_page):
+    from playwright.sync_api import expect
+    page, pipe, origin = browser_page
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    sign_in(page)
+    expect(page.locator('#adminBtn')).to_be_hidden()
+    page.locator('#userInput').fill('侵權如何求償 A123456789')
+    page.locator('#sendBtn').click()
+    expect(page.locator('#securityStatus')).to_contain_text('verified',timeout=10000)
+    expect(page.locator('.message-content a')).to_have_attribute('href',pipe.article['sourceUrl'])
+    expect(page.locator('.message-content blockquote')).to_have_text(pipe.article['text'])
+    assert page.evaluate('localStorage.getItem("chatSessions")') is None
+    # The model returns attacker-controlled HTML as plain answer text. It must not create an element.
+    pipe.malicious = json.dumps({'answer':'<img src=x onerror="window.xssExecuted=true"> 民法第184條',
+        'citations':[{'lawName':'民法','articleNumber':'184','quote':pipe.article['text']}]})
+    page.locator('#userInput').fill('再請分析侵權')
+    page.locator('#sendBtn').click()
+    expect(page.locator('.message-content').last).to_contain_text('<img src=x',timeout=10000)
+    assert page.locator('.message-content img').count() == 0
+    assert page.evaluate('window.xssExecuted === true') is False
+    page.locator('#fileInput').set_input_files({'name':'<svg onload=alert(1)>.png','mimeType':'image/png','buffer':b'bad'})
+    expect(page.locator('#filePreviewArea')).to_contain_text('<svg onload=alert(1)>.png')
+    assert page.locator('#filePreviewArea svg').count() == 0
+    page.locator('#userInput').fill('分析文件')
+    page.locator('#sendBtn').click()
+    expect(page.locator('#securityStatus')).to_contain_text('文件安全檢查未通過',timeout=10000)
+    assert page.request.get(origin+'/api/admin/security').status == 403
+    page.locator('#logoutBtn').click()
+    expect(page.locator('#loginPanel')).to_be_visible()
+    sign_in(page,'admin')
+    expect(page.locator('#adminBtn')).to_be_visible()
+    page.locator('#adminBtn').click()
+    expect(page.locator('#adminPanel')).to_contain_text('完成請求')
+    Path('runtime/screenshots').mkdir(parents=True,exist_ok=True)
+    page.screenshot(path='runtime/screenshots/security-dashboard.png',full_page=True)
+    assert errors == []
+
+
+def test_mobile_login_and_sidebar(browser_page):
+    from playwright.sync_api import expect
+    page, _, _ = browser_page
+    page.set_viewport_size({'width':390,'height':844})
+    sign_in(page)
+    page.locator('#toggleSidebarBtn').click()
+    expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
+    page.locator('#newChatBtn').click()
+    expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar')

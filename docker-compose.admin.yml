@@ -1,0 +1,6 @@
+# Temporary operator-only loopback editor and model-download egress.
+services:
+  n8n:
+    ports: ["127.0.0.1:5679:5678"]
+  ollama:
+    networks: [ai_network, source_egress]

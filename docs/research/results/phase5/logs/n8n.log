@@ -1,0 +1,851 @@
+STDOUT
+2026-11-30T04:46:46.806749572Z Initializing n8n process
+2026-11-30T04:46:48.650735184Z n8n ready on ::, port 5678
+2026-11-30T04:46:48.726001142Z Migrations in progress, please do NOT stop the process.
+2026-11-30T04:46:48.726092564Z Starting migration InitialMigration1588102412422
+2026-11-30T04:46:48.734606124Z Finished migration InitialMigration1588102412422
+2026-11-30T04:46:48.744316638Z Starting migration WebhookModel1592445003908
+2026-11-30T04:46:48.745694383Z Finished migration WebhookModel1592445003908
+2026-11-30T04:46:48.753683973Z Starting migration CreateIndexStoppedAt1594825041918
+2026-11-30T04:46:48.757671585Z Finished migration CreateIndexStoppedAt1594825041918
+2026-11-30T04:46:48.765677529Z Starting migration MakeStoppedAtNullable1607431743769
+2026-11-30T04:46:48.766971210Z Finished migration MakeStoppedAtNullable1607431743769
+2026-11-30T04:46:48.772227644Z Starting migration AddWebhookId1611071044839
+2026-11-30T04:46:48.782265905Z Finished migration AddWebhookId1611071044839
+2026-11-30T04:46:48.791941937Z Starting migration CreateTagEntity1617213344594
+2026-11-30T04:46:48.801971006Z Finished migration CreateTagEntity1617213344594
+2026-11-30T04:46:48.806561113Z Starting migration UniqueWorkflowNames1620821879465
+2026-11-30T04:46:48.807592590Z Finished migration UniqueWorkflowNames1620821879465
+2026-11-30T04:46:48.811571535Z Starting migration AddWaitColumn1621707690587
+2026-11-30T04:46:48.816896106Z Finished migration AddWaitColumn1621707690587
+2026-11-30T04:46:48.824023892Z Starting migration UpdateWorkflowCredentials1630330987096
+2026-11-30T04:46:48.826857910Z Finished migration UpdateWorkflowCredentials1630330987096
+2026-11-30T04:46:48.831716904Z Starting migration AddExecutionEntityIndexes1644421939510
+2026-11-30T04:46:48.834437539Z Finished migration AddExecutionEntityIndexes1644421939510
+2026-11-30T04:46:48.839361907Z Starting migration CreateUserManagement1646992772331
+2026-11-30T04:46:48.848903703Z Finished migration CreateUserManagement1646992772331
+2026-11-30T04:46:48.853930990Z Starting migration LowerCaseUserEmail1648740597343
+2026-11-30T04:46:48.854496142Z Finished migration LowerCaseUserEmail1648740597343
+2026-11-30T04:46:48.859038767Z Starting migration CommunityNodes1652254514001
+2026-11-30T04:46:48.860567640Z Finished migration CommunityNodes1652254514001
+2026-11-30T04:46:48.864448498Z Starting migration AddUserSettings1652367743993
+2026-11-30T04:46:48.870894559Z Finished migration AddUserSettings1652367743993
+2026-11-30T04:46:48.873703843Z Starting migration AddAPIKeyColumn1652905585850
+2026-11-30T04:46:48.881992695Z Finished migration AddAPIKeyColumn1652905585850
+2026-11-30T04:46:48.885427675Z Starting migration IntroducePinData1654089251344
+2026-11-30T04:46:48.886796427Z Finished migration IntroducePinData1654089251344
+2026-11-30T04:46:48.890889200Z Starting migration AddNodeIds1658930531669
+2026-11-30T04:46:48.891612407Z Finished migration AddNodeIds1658930531669
+2026-11-30T04:46:48.896331821Z Starting migration AddJsonKeyPinData1659888469333
+2026-11-30T04:46:48.897273233Z Finished migration AddJsonKeyPinData1659888469333
+2026-11-30T04:46:48.901696353Z Starting migration CreateCredentialsUserRole1660062385367
+2026-11-30T04:46:48.902269389Z Finished migration CreateCredentialsUserRole1660062385367
+2026-11-30T04:46:48.906177121Z Starting migration CreateWorkflowsEditorRole1663755770892
+2026-11-30T04:46:48.906593146Z Finished migration CreateWorkflowsEditorRole1663755770892
+2026-11-30T04:46:48.910414666Z Starting migration WorkflowStatistics1664196174000
+2026-11-30T04:46:48.911796659Z Finished migration WorkflowStatistics1664196174000
+2026-11-30T04:46:48.915837570Z Starting migration CreateCredentialUsageTable1665484192211
+2026-11-30T04:46:48.916518532Z Finished migration CreateCredentialUsageTable1665484192211
+2026-11-30T04:46:48.920238168Z Starting migration RemoveCredentialUsageTable1665754637024
+2026-11-30T04:46:48.920868274Z Finished migration RemoveCredentialUsageTable1665754637024
+2026-11-30T04:46:48.924499874Z Starting migration AddWorkflowVersionIdColumn1669739707124
+2026-11-30T04:46:48.926002163Z Finished migration AddWorkflowVersionIdColumn1669739707124
+2026-11-30T04:46:48.932890340Z Starting migration AddTriggerCountColumn1669823906993
+2026-11-30T04:46:48.934073321Z Finished migration AddTriggerCountColumn1669823906993
+2026-11-30T04:46:48.940854343Z Starting migration MessageEventBusDestinations1671535397530
+2026-11-30T04:46:48.941891900Z Finished migration MessageEventBusDestinations1671535397530
+2026-11-30T04:46:48.948134219Z Starting migration RemoveWorkflowDataLoadedFlag1671726148419
+2026-11-30T04:46:48.951199778Z Finished migration RemoveWorkflowDataLoadedFlag1671726148419
+2026-11-30T04:46:48.955652260Z Starting migration DeleteExecutionsWithWorkflows1673268682475
+2026-11-30T04:46:48.966466024Z Finished migration DeleteExecutionsWithWorkflows1673268682475
+2026-11-30T04:46:48.970051007Z Starting migration AddStatusToExecutions1674138566000
+2026-11-30T04:46:48.971094971Z Finished migration AddStatusToExecutions1674138566000
+2026-11-30T04:46:48.978120430Z Starting migration CreateLdapEntities1674509946020
+2026-11-30T04:46:48.980727228Z Finished migration CreateLdapEntities1674509946020
+2026-11-30T04:46:48.986105408Z Starting migration PurgeInvalidWorkflowConnections1675940580449
+2026-11-30T04:46:48.991393634Z Finished migration PurgeInvalidWorkflowConnections1675940580449
+2026-11-30T04:46:48.996676230Z Starting migration MigrateExecutionStatus1676996103000
+2026-11-30T04:46:48.997760313Z Finished migration MigrateExecutionStatus1676996103000
+2026-11-30T04:46:49.001917796Z Starting migration UpdateRunningExecutionStatus1677237073720
+2026-11-30T04:46:49.002669240Z Finished migration UpdateRunningExecutionStatus1677237073720
+2026-11-30T04:46:49.006483258Z Starting migration CreateVariables1677501636752
+2026-11-30T04:46:49.007176690Z Finished migration CreateVariables1677501636752
+2026-11-30T04:46:49.011517081Z Starting migration CreateExecutionMetadataTable1679416281777
+2026-11-30T04:46:49.019696514Z Finished migration CreateExecutionMetadataTable1679416281777
+2026-11-30T04:46:49.025143641Z Starting migration AddUserActivatedProperty1681134145996
+2026-11-30T04:46:49.028955315Z Finished migration AddUserActivatedProperty1681134145996
+2026-11-30T04:46:49.033714429Z Starting migration RemoveSkipOwnerSetup1681134145997
+2026-11-30T04:46:49.034246021Z Finished migration RemoveSkipOwnerSetup1681134145997
+2026-11-30T04:46:49.038257004Z Starting migration MigrateIntegerKeysToString1690000000002
+2026-11-30T04:46:49.080372917Z Finished migration MigrateIntegerKeysToString1690000000002
+2026-11-30T04:46:49.088093403Z Starting migration SeparateExecutionData1690000000010
+2026-11-30T04:46:49.093882229Z Finished migration SeparateExecutionData1690000000010
+2026-11-30T04:46:49.098796551Z Starting migration FixMissingIndicesFromStringIdMigration1690000000020
+2026-11-30T04:46:49.100998809Z Finished migration FixMissingIndicesFromStringIdMigration1690000000020
+2026-11-30T04:46:49.104375315Z Starting migration RemoveResetPasswordColumns1690000000030
+2026-11-30T04:46:49.123219090Z Finished migration RemoveResetPasswordColumns1690000000030
+2026-11-30T04:46:49.126538134Z Starting migration AddMfaColumns1690000000030
+2026-11-30T04:46:49.151683518Z Finished migration AddMfaColumns1690000000030
+2026-11-30T04:46:49.156532486Z Starting migration CreateWorkflowNameIndex1691088862123
+2026-11-30T04:46:49.161335590Z Finished migration CreateWorkflowNameIndex1691088862123
+2026-11-30T04:46:49.166610733Z Starting migration CreateWorkflowHistoryTable1692967111175
+2026-11-30T04:46:49.170887500Z Finished migration CreateWorkflowHistoryTable1692967111175
+2026-11-30T04:46:49.174838137Z Starting migration ExecutionSoftDelete1693491613982
+2026-11-30T04:46:49.189956931Z Finished migration ExecutionSoftDelete1693491613982
+2026-11-30T04:46:49.193722440Z Starting migration DisallowOrphanExecutions1693554410387
+2026-11-30T04:46:49.223237575Z Finished migration DisallowOrphanExecutions1693554410387
+2026-11-30T04:46:49.231917798Z Starting migration AddWorkflowMetadata1695128658538
+2026-11-30T04:46:49.239484901Z Finished migration AddWorkflowMetadata1695128658538
+2026-11-30T04:46:49.247419780Z Starting migration ModifyWorkflowHistoryNodesAndConnections1695829275184
+2026-11-30T04:46:49.259932098Z Finished migration ModifyWorkflowHistoryNodesAndConnections1695829275184
+2026-11-30T04:46:49.267324128Z Starting migration AddGlobalAdminRole1700571993961
+2026-11-30T04:46:49.267960988Z Finished migration AddGlobalAdminRole1700571993961
+2026-11-30T04:46:49.271289580Z Starting migration DropRoleMapping1705429061930
+2026-11-30T04:46:49.352169647Z Finished migration DropRoleMapping1705429061930
+2026-11-30T04:46:49.356231759Z Starting migration RemoveFailedExecutionStatus1711018413374
+2026-11-30T04:46:49.357495507Z Finished migration RemoveFailedExecutionStatus1711018413374
+2026-11-30T04:46:49.363637427Z Starting migration MoveSshKeysToDatabase1711390882123
+2026-11-30T04:46:49.364622132Z [MoveSshKeysToDatabase1711390882123] No SSH keys in filesystem, skipping
+2026-11-30T04:46:49.364810167Z Finished migration MoveSshKeysToDatabase1711390882123
+2026-11-30T04:46:49.370252286Z Starting migration RemoveNodesAccess1712044305787
+2026-11-30T04:46:49.380766327Z Finished migration RemoveNodesAccess1712044305787
+2026-11-30T04:46:49.385935875Z Starting migration CreateProject1714133768519
+2026-11-30T04:46:49.462480814Z Finished migration CreateProject1714133768519
+2026-11-30T04:46:49.470310031Z Starting migration MakeExecutionStatusNonNullable1714133768521
+2026-11-30T04:46:49.490435051Z Finished migration MakeExecutionStatusNonNullable1714133768521
+2026-11-30T04:46:49.502234562Z Starting migration AddActivatedAtUserSetting1717498465931
+2026-11-30T04:46:49.506877381Z Finished migration AddActivatedAtUserSetting1717498465931
+2026-11-30T04:46:49.511307250Z Starting migration AddConstraintToExecutionMetadata1720101653148
+2026-11-30T04:46:49.519350740Z Finished migration AddConstraintToExecutionMetadata1720101653148
+2026-11-30T04:46:49.525833340Z Starting migration CreateInvalidAuthTokenTable1723627610222
+2026-11-30T04:46:49.527423493Z Finished migration CreateInvalidAuthTokenTable1723627610222
+2026-11-30T04:46:49.534658321Z Starting migration RefactorExecutionIndices1723796243146
+2026-11-30T04:46:49.550619612Z Finished migration RefactorExecutionIndices1723796243146
+2026-11-30T04:46:49.559909436Z Starting migration CreateAnnotationTables1724753530828
+2026-11-30T04:46:49.570075073Z Finished migration CreateAnnotationTables1724753530828
+2026-11-30T04:46:49.577328609Z Starting migration AddApiKeysTable1724951148974
+2026-11-30T04:46:49.589962692Z Finished migration AddApiKeysTable1724951148974
+2026-11-30T04:46:49.593497365Z Starting migration CreateProcessedDataTable1726606152711
+2026-11-30T04:46:49.594741224Z Finished migration CreateProcessedDataTable1726606152711
+2026-11-30T04:46:49.601763165Z Starting migration SeparateExecutionCreationFromStart1727427440136
+2026-11-30T04:46:49.617855075Z Finished migration SeparateExecutionCreationFromStart1727427440136
+2026-11-30T04:46:49.623440935Z Starting migration AddMissingPrimaryKeyOnAnnotationTagMapping1728659839644
+2026-11-30T04:46:49.628091727Z Finished migration AddMissingPrimaryKeyOnAnnotationTagMapping1728659839644
+2026-11-30T04:46:49.635278134Z Starting migration UpdateProcessedDataValueColumnToText1729607673464
+2026-11-30T04:46:49.655225962Z Finished migration UpdateProcessedDataValueColumnToText1729607673464
+2026-11-30T04:46:49.659106324Z Starting migration AddProjectIcons1729607673469
+2026-11-30T04:46:49.668258884Z Finished migration AddProjectIcons1729607673469
+2026-11-30T04:46:49.673120537Z Starting migration CreateTestDefinitionTable1730386903556
+2026-11-30T04:46:49.678169915Z Finished migration CreateTestDefinitionTable1730386903556
+2026-11-30T04:46:49.682689332Z Starting migration AddDescriptionToTestDefinition1731404028106
+2026-11-30T04:46:49.708895084Z Finished migration AddDescriptionToTestDefinition1731404028106
+2026-11-30T04:46:49.718415548Z Starting migration MigrateTestDefinitionKeyToString1731582748663
+2026-11-30T04:46:49.742372893Z Finished migration MigrateTestDefinitionKeyToString1731582748663
+2026-11-30T04:46:49.749887611Z Starting migration CreateTestMetricTable1732271325258
+2026-11-30T04:46:49.751719606Z Finished migration CreateTestMetricTable1732271325258
+2026-11-30T04:46:49.758057020Z Starting migration CreateTestRun1732549866705
+2026-11-30T04:46:49.759324270Z Finished migration CreateTestRun1732549866705
+2026-11-30T04:46:49.763023609Z Starting migration AddMockedNodesColumnToTestDefinition1733133775640
+2026-11-30T04:46:49.764364509Z Finished migration AddMockedNodesColumnToTestDefinition1733133775640
+2026-11-30T04:46:49.767681747Z Starting migration AddManagedColumnToCredentialsTable1734479635324
+2026-11-30T04:46:49.768989530Z Finished migration AddManagedColumnToCredentialsTable1734479635324
+2026-11-30T04:46:49.772705599Z Starting migration AddStatsColumnsToTestRun1736172058779
+2026-11-30T04:46:49.778426972Z Finished migration AddStatsColumnsToTestRun1736172058779
+2026-11-30T04:46:49.782568093Z Starting migration CreateTestCaseExecutionTable1736947513045
+2026-11-30T04:46:49.784253718Z Finished migration CreateTestCaseExecutionTable1736947513045
+2026-11-30T04:46:49.788738356Z Starting migration AddErrorColumnsToTestRuns1737715421462
+2026-11-30T04:46:49.791363234Z Finished migration AddErrorColumnsToTestRuns1737715421462
+2026-11-30T04:46:49.795065436Z Starting migration CreateFolderTable1738709609940
+2026-11-30T04:46:49.802842474Z Finished migration CreateFolderTable1738709609940
+2026-11-30T04:46:49.806973431Z Starting migration CreateAnalyticsTables1739549398681
+2026-11-30T04:46:49.811442749Z Finished migration CreateAnalyticsTables1739549398681
+2026-11-30T04:46:49.816822834Z Starting migration UpdateParentFolderIdColumn1740445074052
+2026-11-30T04:46:49.835587979Z Finished migration UpdateParentFolderIdColumn1740445074052
+2026-11-30T04:46:49.839565266Z Starting migration RenameAnalyticsToInsights1741167584277
+2026-11-30T04:46:49.850023644Z Finished migration RenameAnalyticsToInsights1741167584277
+2026-11-30T04:46:49.853564313Z Starting migration AddScopesColumnToApiKeys1742918400000
+2026-11-30T04:46:49.864146311Z Finished migration AddScopesColumnToApiKeys1742918400000
+2026-11-30T04:46:49.867582964Z Starting migration ClearEvaluation1745322634000
+2026-11-30T04:46:49.878883541Z Finished migration ClearEvaluation1745322634000
+2026-11-30T04:46:49.884008664Z Starting migration AddWorkflowStatisticsRootCount1745587087521
+2026-11-30T04:46:49.885514832Z Finished migration AddWorkflowStatisticsRootCount1745587087521
+2026-11-30T04:46:49.889615100Z Starting migration AddWorkflowArchivedColumn1745934666076
+2026-11-30T04:46:49.891186407Z Finished migration AddWorkflowArchivedColumn1745934666076
+2026-11-30T04:46:49.894883454Z Starting migration DropRoleTable1745934666077
+2026-11-30T04:46:49.898180711Z Finished migration DropRoleTable1745934666077
+2026-11-30T04:46:49.901969024Z Starting migration AddProjectDescriptionColumn1747824239000
+2026-11-30T04:46:49.903339579Z Finished migration AddProjectDescriptionColumn1747824239000
+2026-11-30T04:46:49.908227737Z Starting migration AddLastActiveAtColumnToUser1750252139166
+2026-11-30T04:46:49.909492284Z Finished migration AddLastActiveAtColumnToUser1750252139166
+2026-11-30T04:46:49.914298423Z Starting migration AddScopeTables1750252139166
+2026-11-30T04:46:49.916421922Z Finished migration AddScopeTables1750252139166
+2026-11-30T04:46:49.921327963Z Starting migration AddRolesTables1750252139167
+2026-11-30T04:46:49.924842907Z Finished migration AddRolesTables1750252139167
+2026-11-30T04:46:49.928912344Z Starting migration LinkRoleToUserTable1750252139168
+2026-11-30T04:46:49.949734295Z Finished migration LinkRoleToUserTable1750252139168
+2026-11-30T04:46:49.954348902Z Starting migration RemoveOldRoleColumn1750252139170
+2026-11-30T04:46:49.960769242Z Finished migration RemoveOldRoleColumn1750252139170
+2026-11-30T04:46:49.964468686Z Starting migration AddInputsOutputsToTestCaseExecution1752669793000
+2026-11-30T04:46:49.969443800Z Finished migration AddInputsOutputsToTestCaseExecution1752669793000
+2026-11-30T04:46:49.973430549Z Starting migration LinkRoleToProjectRelationTable1753953244168
+2026-11-30T04:46:49.984428070Z Finished migration LinkRoleToProjectRelationTable1753953244168
+2026-11-30T04:46:49.989930756Z Starting migration CreateDataStoreTables1754475614601
+2026-11-30T04:46:49.992394695Z Finished migration CreateDataStoreTables1754475614601
+2026-11-30T04:46:49.998979198Z Starting migration ReplaceDataStoreTablesWithDataTables1754475614602
+2026-11-30T04:46:50.009781357Z Finished migration ReplaceDataStoreTablesWithDataTables1754475614602
+2026-11-30T04:46:50.019690833Z Starting migration AddTimestampsToRoleAndRoleIndexes1756906557570
+2026-11-30T04:46:50.031633749Z Finished migration AddTimestampsToRoleAndRoleIndexes1756906557570
+2026-11-30T04:46:50.035574822Z Starting migration AddAudienceColumnToApiKeys1758731786132
+2026-11-30T04:46:50.041820532Z Finished migration AddAudienceColumnToApiKeys1758731786132
+2026-11-30T04:46:50.049184939Z Starting migration AddProjectIdToVariableTable1758794506893
+2026-11-30T04:46:50.057679782Z Finished migration AddProjectIdToVariableTable1758794506893
+2026-11-30T04:46:50.063712279Z Starting migration ChangeValueTypesForInsights1759399811000
+2026-11-30T04:46:50.077432202Z Finished migration ChangeValueTypesForInsights1759399811000
+2026-11-30T04:46:50.081716076Z Starting migration CreateChatHubTables1760019379982
+2026-11-30T04:46:50.084938880Z Finished migration CreateChatHubTables1760019379982
+2026-11-30T04:46:50.090382552Z Starting migration CreateChatHubAgentTable1760020000000
+2026-11-30T04:46:50.106787491Z Finished migration CreateChatHubAgentTable1760020000000
+2026-11-30T04:46:50.112795783Z Starting migration UniqueRoleNames1760020838000
+2026-11-30T04:46:50.118408636Z Finished migration UniqueRoleNames1760020838000
+2026-11-30T04:46:50.123906425Z Starting migration CreateOAuthEntities1760116750277
+2026-11-30T04:46:50.128387591Z Finished migration CreateOAuthEntities1760116750277
+2026-11-30T04:46:50.134494999Z Starting migration CreateWorkflowDependencyTable1760314000000
+2026-11-30T04:46:50.137122155Z Finished migration CreateWorkflowDependencyTable1760314000000
+2026-11-30T04:46:50.144520141Z Starting migration DropUnusedChatHubColumns1760965142113
+2026-11-30T04:46:50.156988255Z Finished migration DropUnusedChatHubColumns1760965142113
+2026-11-30T04:46:50.163971146Z Starting migration AddWorkflowVersionColumn1761047826451
+2026-11-30T04:46:50.166733215Z Finished migration AddWorkflowVersionColumn1761047826451
+2026-11-30T04:46:50.171513514Z Starting migration ChangeDependencyInfoToJson1761655473000
+2026-11-30T04:46:50.178128011Z Finished migration ChangeDependencyInfoToJson1761655473000
+2026-11-30T04:46:50.185890682Z Starting migration AddAttachmentsToChatHubMessages1761773155024
+2026-11-30T04:46:50.194141096Z Finished migration AddAttachmentsToChatHubMessages1761773155024
+2026-11-30T04:46:50.199778885Z Starting migration AddToolsColumnToChatHubTables1761830340990
+2026-11-30T04:46:50.212311923Z Finished migration AddToolsColumnToChatHubTables1761830340990
+2026-11-30T04:46:50.217336232Z Starting migration AddWorkflowDescriptionColumn1762177736257
+2026-11-30T04:46:50.228526630Z Finished migration AddWorkflowDescriptionColumn1762177736257
+2026-11-30T04:46:50.235710172Z Starting migration BackfillMissingWorkflowHistoryRecords1762763704614
+2026-11-30T04:46:50.252251872Z Finished migration BackfillMissingWorkflowHistoryRecords1762763704614
+2026-11-30T04:46:50.263411589Z Starting migration AddIsGlobalColumnToCredentialsTable1762771954619
+2026-11-30T04:46:50.265264115Z Finished migration AddIsGlobalColumnToCredentialsTable1762771954619
+2026-11-30T04:46:50.273464044Z Starting migration AddWorkflowHistoryAutoSaveFields1762847206508
+2026-11-30T04:46:50.280921669Z Finished migration AddWorkflowHistoryAutoSaveFields1762847206508
+2026-11-30T04:46:50.284459155Z Starting migration AddActiveVersionIdColumn1763047800000
+2026-11-30T04:46:50.299822006Z Finished migration AddActiveVersionIdColumn1763047800000
+2026-11-30T04:46:50.303462111Z Starting migration ActivateExecuteWorkflowTriggerWorkflows1763048000000
+2026-11-30T04:46:50.304783171Z Finished migration ActivateExecuteWorkflowTriggerWorkflows1763048000000
+2026-11-30T04:46:50.308301866Z Starting migration ChangeOAuthStateColumnToUnboundedVarchar1763572724000
+2026-11-30T04:46:50.315436422Z Finished migration ChangeOAuthStateColumnToUnboundedVarchar1763572724000
+2026-11-30T04:46:50.319304385Z Starting migration CreateBinaryDataTable1763716655000
+2026-11-30T04:46:50.321725785Z Finished migration CreateBinaryDataTable1763716655000
+2026-11-30T04:46:50.325383072Z Starting migration CreateWorkflowPublishHistoryTable1764167920585
+2026-11-30T04:46:50.327639063Z Finished migration CreateWorkflowPublishHistoryTable1764167920585
+2026-11-30T04:46:50.330723092Z Starting migration AddCreatorIdToProjectTable1764276827837
+2026-11-30T04:46:50.345635584Z Finished migration AddCreatorIdToProjectTable1764276827837
+2026-11-30T04:46:50.349114056Z Starting migration CreateDynamicCredentialResolverTable1764682447000
+2026-11-30T04:46:50.350625961Z Finished migration CreateDynamicCredentialResolverTable1764682447000
+2026-11-30T04:46:50.354084093Z Starting migration AddDynamicCredentialEntryTable1764689388394
+2026-11-30T04:46:50.356416629Z Finished migration AddDynamicCredentialEntryTable1764689388394
+2026-11-30T04:46:50.361708120Z Starting migration AddResolvableFieldsToCredentials1764689448000
+2026-11-30T04:46:50.379949157Z Finished migration AddResolvableFieldsToCredentials1764689448000
+2026-11-30T04:46:50.383965295Z Starting migration BackfillMissingWorkflowHistoryRecords1765448186933
+2026-11-30T04:46:50.384833575Z Finished migration BackfillMissingWorkflowHistoryRecords1765448186933
+2026-11-30T04:46:50.389690147Z Starting migration AddIconToAgentTable1765788427674
+2026-11-30T04:46:50.400420090Z Finished migration AddIconToAgentTable1765788427674
+2026-11-30T04:46:50.404233208Z Starting migration AddAgentIdForeignKeys1765886667897
+2026-11-30T04:46:50.425880430Z Finished migration AddAgentIdForeignKeys1765886667897
+2026-11-30T04:46:50.430424774Z Starting migration AddWorkflowVersionIdToExecutionData1765892199653
+2026-11-30T04:46:50.432221427Z Finished migration AddWorkflowVersionIdToExecutionData1765892199653
+2026-11-30T04:46:50.436237549Z Starting migration AddWorkflowPublishScopeToProjectRoles1766064542000
+2026-11-30T04:46:50.437604948Z Added workflow:publish scope to project roles with workflow:update
+2026-11-30T04:46:50.437626015Z Finished migration AddWorkflowPublishScopeToProjectRoles1766064542000
+2026-11-30T04:46:50.440761234Z Starting migration AddChatMessageIndices1766068346315
+2026-11-30T04:46:50.455666237Z Finished migration AddChatMessageIndices1766068346315
+2026-11-30T04:46:50.458972926Z Starting migration ChangeWorkflowStatisticsFKToNoAction1767018516000
+2026-11-30T04:46:50.469727878Z Finished migration ChangeWorkflowStatisticsFKToNoAction1767018516000
+2026-11-30T04:46:50.476030066Z Starting migration ExpandModelColumnLength1768402473068
+2026-11-30T04:46:50.508008561Z Finished migration ExpandModelColumnLength1768402473068
+2026-11-30T04:46:50.515472831Z Starting migration AddStoredAtToExecutionEntity1768557000000
+2026-11-30T04:46:50.517479724Z Finished migration AddStoredAtToExecutionEntity1768557000000
+2026-11-30T04:46:50.521158811Z Starting migration AddDynamicCredentialUserEntryTable1768901721000
+2026-11-30T04:46:50.523223950Z Finished migration AddDynamicCredentialUserEntryTable1768901721000
+2026-11-30T04:46:50.527692298Z Starting migration AddPublishedVersionIdToWorkflowDependency1769000000000
+2026-11-30T04:46:50.539668682Z Finished migration AddPublishedVersionIdToWorkflowDependency1769000000000
+2026-11-30T04:46:50.543384108Z Starting migration CreateSecretsProviderConnectionTables1769433700000
+2026-11-30T04:46:50.546841540Z Finished migration CreateSecretsProviderConnectionTables1769433700000
+2026-11-30T04:46:50.550146484Z Starting migration CreateWorkflowPublishedVersionTable1769698710000
+2026-11-30T04:46:50.551362404Z Finished migration CreateWorkflowPublishedVersionTable1769698710000
+2026-11-30T04:46:50.553717529Z Starting migration ExpandSubjectIDColumnLength1769784356000
+2026-11-30T04:46:50.565330141Z Finished migration ExpandSubjectIDColumnLength1769784356000
+2026-11-30T04:46:50.569499920Z Starting migration AddWorkflowUnpublishScopeToCustomRoles1769900001000
+2026-11-30T04:46:50.570709123Z Finished migration AddWorkflowUnpublishScopeToCustomRoles1769900001000
+2026-11-30T04:46:50.574426840Z Starting migration CreateChatHubToolsTable1770000000000
+2026-11-30T04:46:50.590932999Z Finished migration CreateChatHubToolsTable1770000000000
+2026-11-30T04:46:50.596571372Z Starting migration ExpandProviderIdColumnLength1770000000000
+2026-11-30T04:46:50.596898517Z Finished migration ExpandProviderIdColumnLength1770000000000
+2026-11-30T04:46:50.600871218Z Starting migration CreateWorkflowBuilderSessionTable1770220686000
+2026-11-30T04:46:50.602598140Z Finished migration CreateWorkflowBuilderSessionTable1770220686000
+2026-11-30T04:46:50.606081884Z Starting migration AddScalingFieldsToTestRun1771417407753
+2026-11-30T04:46:50.609614856Z Finished migration AddScalingFieldsToTestRun1771417407753
+2026-11-30T04:46:50.618711314Z Starting migration MigrateExternalSecretsToEntityStorage1771500000000
+2026-11-30T04:46:50.619301494Z [MigrateExternalSecretsToEntityStorage1771500000000] No external secrets settings found, skipping
+2026-11-30T04:46:50.619340457Z Finished migration MigrateExternalSecretsToEntityStorage1771500000000
+2026-11-30T04:46:50.624055847Z Starting migration AddUnshareScopeToCustomRoles1771500000001
+2026-11-30T04:46:50.625798184Z Finished migration AddUnshareScopeToCustomRoles1771500000001
+2026-11-30T04:46:50.629341857Z Starting migration AddFilesColumnToChatHubAgents1771500000002
+2026-11-30T04:46:50.635874820Z Finished migration AddFilesColumnToChatHubAgents1771500000002
+2026-11-30T04:46:50.641488910Z Starting migration AddSuggestedPromptsToAgentTable1772000000000
+2026-11-30T04:46:50.647735412Z Finished migration AddSuggestedPromptsToAgentTable1772000000000
+2026-11-30T04:46:50.651973801Z Starting migration AddRoleColumnToProjectSecretsProviderAccess1772619247761
+2026-11-30T04:46:50.665008897Z Finished migration AddRoleColumnToProjectSecretsProviderAccess1772619247761
+2026-11-30T04:46:50.668803377Z Starting migration ChangeWorkflowPublishedVersionFKsToRestrict1772619247762
+2026-11-30T04:46:50.692639548Z Finished migration ChangeWorkflowPublishedVersionFKsToRestrict1772619247762
+2026-11-30T04:46:50.696322011Z Starting migration AddTypeToChatHubSessions1772700000000
+2026-11-30T04:46:50.711821832Z Finished migration AddTypeToChatHubSessions1772700000000
+2026-11-30T04:46:50.719324430Z Starting migration CreateRoleMappingRuleTable1772800000000
+2026-11-30T04:46:50.723120096Z Finished migration CreateRoleMappingRuleTable1772800000000
+2026-11-30T04:46:50.730088635Z Starting migration CreateCredentialDependencyTable1773000000000
+2026-11-30T04:46:50.736115734Z [CreateCredentialDependencyTable1773000000000] Backfilled credential dependencies for 0 credentials. Inserted 0 dependencies.
+2026-11-30T04:46:50.736144851Z Finished migration CreateCredentialDependencyTable1773000000000
+2026-11-30T04:46:50.739844334Z Starting migration AddRestoreFieldsToWorkflowBuilderSession1774280963551
+2026-11-30T04:46:50.747763097Z Finished migration AddRestoreFieldsToWorkflowBuilderSession1774280963551
+2026-11-30T04:46:50.751298347Z Starting migration CreateInstanceVersionHistoryTable1774854660000
+2026-11-30T04:46:50.752411026Z Finished migration CreateInstanceVersionHistoryTable1774854660000
+2026-11-30T04:46:50.755935041Z Starting migration CreateInstanceAiTables1775000000000
+2026-11-30T04:46:50.765641975Z Finished migration CreateInstanceAiTables1775000000000
+2026-11-30T04:46:50.770062953Z Starting migration CreateTokenExchangeJtiTable1775116241000
+2026-11-30T04:46:50.771198298Z Finished migration CreateTokenExchangeJtiTable1775116241000
+2026-11-30T04:46:50.775446060Z Starting migration ChangeWorkflowPublishHistoryVersionIdToSetNull1775740765000
+2026-11-30T04:46:50.802615794Z Finished migration ChangeWorkflowPublishHistoryVersionIdToSetNull1775740765000
+2026-11-30T04:46:50.806439259Z Starting migration CreateTrustedKeyTables1776000000000
+2026-11-30T04:46:50.809140601Z Finished migration CreateTrustedKeyTables1776000000000
+2026-11-30T04:46:50.814125617Z Starting migration CreateFavoritesTable1776150756000
+2026-11-30T04:46:50.817807597Z Finished migration CreateFavoritesTable1776150756000
+2026-11-30T04:46:50.822621919Z Starting migration CreateDeploymentKeyTable1777000000000
+2026-11-30T04:46:50.828093542Z Finished migration CreateDeploymentKeyTable1777000000000
+2026-11-30T04:46:50.832109429Z Starting migration AddJweKeyIndexesToDeploymentKey1777023444000
+2026-11-30T04:46:50.833064050Z Finished migration AddJweKeyIndexesToDeploymentKey1777023444000
+2026-11-30T04:46:50.836841456Z Starting migration AddTracingContextToExecution1777045000000
+2026-11-30T04:46:50.847353292Z Finished migration AddTracingContextToExecution1777045000000
+2026-11-30T04:46:50.851220745Z Starting migration AddLangsmithIdsToInstanceAiRunSnapshots1777100000000
+2026-11-30T04:46:50.862322832Z Finished migration AddLangsmithIdsToInstanceAiRunSnapshots1777100000000
+2026-11-30T04:46:50.866122453Z Starting migration CreateAiBuilderTemporaryWorkflowTable1777281990043
+2026-11-30T04:46:50.867582894Z Finished migration CreateAiBuilderTemporaryWorkflowTable1777281990043
+2026-11-30T04:46:50.871955391Z Starting migration AddRunIndexToTestCaseExecution1777996709110
+2026-11-30T04:46:50.875114438Z Finished migration AddRunIndexToTestCaseExecution1777996709110
+2026-11-30T04:46:50.879155184Z Starting migration AddExecutionDeduplicationKey1778000000000
+2026-11-30T04:46:50.888782046Z Finished migration AddExecutionDeduplicationKey1778000000000
+2026-11-30T04:46:50.893182687Z Starting migration CreateEvaluationConfig1778100000000
+2026-11-30T04:46:50.895055381Z Finished migration CreateEvaluationConfig1778100000000
+2026-11-30T04:46:50.899395798Z Starting migration AddWorkflowVersionToTestRun1778100001000
+2026-11-30T04:46:50.902158504Z Finished migration AddWorkflowVersionToTestRun1778100001000
+2026-11-30T04:46:50.906207117Z Starting migration AddEvaluationConfigColumnsToTestRun1778100002000
+2026-11-30T04:46:50.925841403Z Finished migration AddEvaluationConfigColumnsToTestRun1778100002000
+2026-11-30T04:46:50.929607636Z Starting migration CreateEvaluationCollection1778496086558
+2026-11-30T04:46:50.952227271Z Finished migration CreateEvaluationCollection1778496086558
+2026-11-30T04:46:50.956145955Z Starting migration CreateAgentTables1783000000000
+2026-11-30T04:46:50.967900804Z Finished migration CreateAgentTables1783000000000
+2026-11-30T04:46:50.971992809Z Starting migration CreateAgentExecutionTables1783000000001
+2026-11-30T04:46:50.976194049Z Finished migration CreateAgentExecutionTables1783000000001
+2026-11-30T04:46:50.979677360Z Starting migration CreateAgentObservationTables1784000000000
+2026-11-30T04:46:50.984107717Z Finished migration CreateAgentObservationTables1784000000000
+2026-11-30T04:46:50.988496867Z Starting migration ReplaceAgentObservationTables1784000000001
+2026-11-30T04:46:51.001451976Z Finished migration ReplaceAgentObservationTables1784000000001
+2026-11-30T04:46:51.007512397Z Starting migration DropAgentExecutionWorkingMemory1784000000002
+2026-11-30T04:46:51.018814893Z Finished migration DropAgentExecutionWorkingMemory1784000000002
+2026-11-30T04:46:51.022558747Z Starting migration LimitWorkflowVersionTriggerToContent1784000000003
+2026-11-30T04:46:51.023755163Z Finished migration LimitWorkflowVersionTriggerToContent1784000000003
+2026-11-30T04:46:51.027239796Z Starting migration AddInsightsRawTimestampIdIndex1784000000004
+2026-11-30T04:46:51.028941071Z Finished migration AddInsightsRawTimestampIdIndex1784000000004
+2026-11-30T04:46:51.036953899Z Starting migration CreateMcpRegistryServerTable1784000000005
+2026-11-30T04:46:51.041199529Z Finished migration CreateMcpRegistryServerTable1784000000005
+2026-11-30T04:46:51.045939472Z Starting migration AddNodeGroupsColumnToWorkflowAndHistory1784000000006
+2026-11-30T04:46:51.072151668Z Finished migration AddNodeGroupsColumnToWorkflowAndHistory1784000000006
+2026-11-30T04:46:51.075942753Z Starting migration CreateInstanceAiCheckpointTable1784000000007
+2026-11-30T04:46:51.092528836Z Finished migration CreateInstanceAiCheckpointTable1784000000007
+2026-11-30T04:46:51.096758636Z Starting migration ResetInstanceAiNativePersistence1784000000008
+2026-11-30T04:46:51.098325640Z Finished migration ResetInstanceAiNativePersistence1784000000008
+2026-11-30T04:46:51.102171401Z Starting migration CreateAgentMemoryEntryTables1784000000009
+2026-11-30T04:46:51.110390620Z Finished migration CreateAgentMemoryEntryTables1784000000009
+2026-11-30T04:46:51.114441574Z Starting migration RefactorAgentObservationScope1784000000010
+2026-11-30T04:46:51.133682720Z Finished migration RefactorAgentObservationScope1784000000010
+2026-11-30T04:46:51.137148941Z Starting migration CreateAgentHistoryTable1784000000011
+2026-11-30T04:46:51.171733483Z Finished migration CreateAgentHistoryTable1784000000011
+2026-11-30T04:46:51.173740059Z Starting migration CreateInstanceAiObservationTables1784000000012
+2026-11-30T04:46:51.179658173Z Finished migration CreateInstanceAiObservationTables1784000000012
+2026-11-30T04:46:51.183159851Z Starting migration SplitRedactionScopeInCustomRoles1784000000013
+2026-11-30T04:46:51.185364676Z Finished migration SplitRedactionScopeInCustomRoles1784000000013
+2026-11-30T04:46:51.189329873Z Starting migration PersistInstanceAiPendingConfirmations1784000000014
+2026-11-30T04:46:51.230315246Z Finished migration PersistInstanceAiPendingConfirmations1784000000014
+2026-11-30T04:46:51.233912077Z Starting migration AddSourceWorkflowIdToWorkflow1784000000015
+2026-11-30T04:46:51.250290009Z Finished migration AddSourceWorkflowIdToWorkflow1784000000015
+2026-11-30T04:46:51.254281845Z Starting migration UseSlugAsPrimaryKeyInMcpRegistryServer1784000000016
+2026-11-30T04:46:51.265038112Z Finished migration UseSlugAsPrimaryKeyInMcpRegistryServer1784000000016
+2026-11-30T04:46:51.269275832Z Starting migration AddLastUsedAtToApiKey1784000000017
+2026-11-30T04:46:51.280883059Z Finished migration AddLastUsedAtToApiKey1784000000017
+2026-11-30T04:46:51.284902698Z Starting migration CreateAgentFilesTable1784000000018
+2026-11-30T04:46:51.308710445Z Finished migration CreateAgentFilesTable1784000000018
+2026-11-30T04:46:51.312647789Z Starting migration AddCustomTelemetryTagsToProject1784000000019
+2026-11-30T04:46:51.326314410Z Finished migration AddCustomTelemetryTagsToProject1784000000019
+2026-11-30T04:46:51.330022247Z Starting migration CreateAgentTaskDefinitionTable1784000000021
+2026-11-30T04:46:51.362889172Z Finished migration CreateAgentTaskDefinitionTable1784000000021
+2026-11-30T04:46:51.367066686Z Starting migration AddSubAgentLinkageToAgentExecutionThreads1784000000022
+2026-11-30T04:46:51.382032247Z Finished migration AddSubAgentLinkageToAgentExecutionThreads1784000000022
+2026-11-30T04:46:51.386097932Z Starting migration CreateInstanceAiMcpRegistryConnectionTable1784000000023
+2026-11-30T04:46:51.388198253Z Finished migration CreateInstanceAiMcpRegistryConnectionTable1784000000023
+2026-11-30T04:46:51.391837644Z Starting migration AddResourceToOAuthAuthorizationCodes1784000000024
+2026-11-30T04:46:51.402525293Z Finished migration AddResourceToOAuthAuthorizationCodes1784000000024
+2026-11-30T04:46:51.406461616Z Starting migration MigrateRedactionEnforcementToFloor1784000000025
+2026-11-30T04:46:51.406899257Z [MigrateRedactionEnforcementToFloor1784000000025] No stored redaction enforcement setting found, nothing to migrate
+2026-11-30T04:46:51.406958954Z Finished migration MigrateRedactionEnforcementToFloor1784000000025
+2026-11-30T04:46:51.410585522Z Starting migration AddScopeColumnToOAuthTables1784000000026
+2026-11-30T04:46:51.435820224Z Finished migration AddScopeColumnToOAuthTables1784000000026
+2026-11-30T04:46:51.438265928Z Starting migration CreateWorkflowPublicationOutboxTable1784000000027
+2026-11-30T04:46:51.442382322Z Finished migration CreateWorkflowPublicationOutboxTable1784000000027
+2026-11-30T04:46:51.446194835Z Starting migration AddProjectIdToInstanceAiThread1784000000028
+2026-11-30T04:46:51.481907588Z Finished migration AddProjectIdToInstanceAiThread1784000000028
+2026-11-30T04:46:51.487010886Z Starting migration AddJsonSizeBytesAndWorkflowVersionIdToExecutionEntity1784000000029
+2026-11-30T04:46:51.496727627Z Finished migration AddJsonSizeBytesAndWorkflowVersionIdToExecutionEntity1784000000029
+2026-11-30T04:46:51.500864209Z Starting migration CreateAgentChatSubscriptions1784000000030
+2026-11-30T04:46:51.503201482Z Finished migration CreateAgentChatSubscriptions1784000000030
+2026-11-30T04:46:51.508351480Z Starting migration AddBinaryDataSizeBytesToExecutionEntity1784000000033
+2026-11-30T04:46:51.513473104Z Finished migration AddBinaryDataSizeBytesToExecutionEntity1784000000033
+2026-11-30T04:46:51.518535678Z Starting migration AllowAzureStoredAt1784000000034
+2026-11-30T04:46:51.541265920Z Finished migration AllowAzureStoredAt1784000000034
+2026-11-30T04:46:51.545554507Z Starting migration AddUniqueAgentFileNames1784000000035
+2026-11-30T04:46:51.549904196Z Finished migration AddUniqueAgentFileNames1784000000035
+2026-11-30T04:46:51.554747630Z Starting migration CreateInstanceAiThreadGrantTable1784000000036
+2026-11-30T04:46:51.557097281Z Finished migration CreateInstanceAiThreadGrantTable1784000000036
+2026-11-30T04:46:51.561077117Z Starting migration DropAgentDescriptionFromAgents1784000000037
+2026-11-30T04:46:51.582023268Z Finished migration DropAgentDescriptionFromAgents1784000000037
+2026-11-30T04:46:51.586347726Z Starting migration SetChatHubEnabledFromUsage1784000000038
+2026-11-30T04:46:51.588608140Z [SetChatHubEnabledFromUsage1784000000038] Persisted Chat Hub enabled=false based on existing usage
+2026-11-30T04:46:51.588652370Z Finished migration SetChatHubEnabledFromUsage1784000000038
+2026-11-30T04:46:51.592906201Z Starting migration DropAgentExecutionFallbackColumns1784000000039
+2026-11-30T04:46:51.624903162Z Finished migration DropAgentExecutionFallbackColumns1784000000039
+2026-11-30T04:46:51.629993634Z Starting migration CreateWorkflowPublicationTriggerStatusTable1784000000040
+2026-11-30T04:46:51.632635496Z Finished migration CreateWorkflowPublicationTriggerStatusTable1784000000040
+2026-11-30T04:46:51.647013836Z Starting migration AddUsedPrivateCredentialsToExecutionEntity1784000000041
+2026-11-30T04:46:51.651250936Z Finished migration AddUsedPrivateCredentialsToExecutionEntity1784000000041
+2026-11-30T04:46:51.657487962Z Starting migration CreateSchedulerTables1784000000042
+2026-11-30T04:46:51.670432781Z Finished migration CreateSchedulerTables1784000000042
+2026-11-30T04:46:51.675911577Z Starting migration AddPartialIndexForGlobalCredentials1784000000044
+2026-11-30T04:46:51.678890334Z Finished migration AddPartialIndexForGlobalCredentials1784000000044
+2026-11-30T04:46:51.683067241Z Starting migration AddRecurringCronScheduleKind1784000000045
+2026-11-30T04:46:51.741043731Z Finished migration AddRecurringCronScheduleKind1784000000045
+2026-11-30T04:46:51.747291743Z Starting migration CreateInstanceAiEventsTable1784000000046
+2026-11-30T04:46:51.750728381Z Finished migration CreateInstanceAiEventsTable1784000000046
+2026-11-30T04:46:51.757172411Z Starting migration BackfillPreScopingOAuthGrantScopes1784000000047
+2026-11-30T04:46:51.790015431Z [BackfillPreScopingOAuthGrantScopes1784000000047] Rewrote 0 pre-scoping grants in oauth_refresh_tokens
+2026-11-30T04:46:51.790319643Z [BackfillPreScopingOAuthGrantScopes1784000000047] Rewrote 0 pre-scoping grants in oauth_authorization_codes
+2026-11-30T04:46:51.790607826Z Finished migration BackfillPreScopingOAuthGrantScopes1784000000047
+2026-11-30T04:46:51.794604937Z Starting migration AddTriggerKindToWorkflowPublicationTriggerStatus1784000000048
+2026-11-30T04:46:51.818252614Z Finished migration AddTriggerKindToWorkflowPublicationTriggerStatus1784000000048
+2026-11-30T04:46:51.822883926Z Starting migration AddScheduledTaskDispatchedAt1784000000049
+2026-11-30T04:46:51.827025520Z Finished migration AddScheduledTaskDispatchedAt1784000000049
+2026-11-30T04:46:51.831561229Z Starting migration AddHostRunIdToInstanceAiCheckpoints1784000000050
+2026-11-30T04:46:51.835023724Z Finished migration AddHostRunIdToInstanceAiCheckpoints1784000000050
+2026-11-30T04:46:51.838808917Z Starting migration BackfillInstanceAiEventLog1784000000051
+2026-11-30T04:46:51.840714889Z Finished migration BackfillInstanceAiEventLog1784000000051
+2026-11-30T04:46:51.844588247Z Starting migration CreateWorkflowReviewRequestTables1784000000052
+2026-11-30T04:46:51.851132445Z Finished migration CreateWorkflowReviewRequestTables1784000000052
+2026-11-30T04:46:51.854447233Z Starting migration AddStoredAtToAgentExecution1784815940110
+2026-11-30T04:46:51.858256289Z Finished migration AddStoredAtToAgentExecution1784815940110
+2026-11-30T04:46:51.861782178Z Starting migration AddInstanceCredentials1784815940111
+2026-11-30T04:46:51.866464213Z Finished migration AddInstanceCredentials1784815940111
+2026-11-30T04:46:51.870290546Z Starting migration CreateAgentEvalTables1784815940112
+2026-11-30T04:46:51.875975080Z Finished migration CreateAgentEvalTables1784815940112
+2026-11-30T04:46:51.878987729Z Starting migration AddAvailableInMcpToAgents1784897791636
+2026-11-30T04:46:51.894901090Z Finished migration AddAvailableInMcpToAgents1784897791636
+2026-11-30T04:46:51.898426218Z Starting migration ChangeInstalledNodeVersionType1785162364000
+2026-11-30T04:46:51.908915640Z Finished migration ChangeInstalledNodeVersionType1785162364000
+2026-11-30T04:46:51.911706439Z Starting migration AddIsFirstPartyToOAuthClients1785162364001
+2026-11-30T04:46:51.929520318Z Finished migration AddIsFirstPartyToOAuthClients1785162364001
+2026-11-30T04:46:51.933264012Z Starting migration AddAgentFileStorageColumns1785186578138
+2026-11-30T04:46:51.995508485Z Finished migration AddAgentFileStorageColumns1785186578138
+2026-11-30T04:46:51.998953629Z Starting migration CrashStaleEnqueuedExecutions1785247194306
+2026-11-30T04:46:52.000028528Z Finished migration CrashStaleEnqueuedExecutions1785247194306
+2026-11-30T04:46:52.003451377Z Starting migration AddMisfirePolicyToScheduler1785247194307
+2026-11-30T04:46:52.019745341Z Finished migration AddMisfirePolicyToScheduler1785247194307
+2026-11-30T04:46:52.022068965Z Starting migration CreateAgentChatAttachmentsTable1785255306000
+2026-11-30T04:46:52.063194643Z Finished migration CreateAgentChatAttachmentsTable1785255306000
+2026-11-30T04:46:52.067130972Z Starting migration AddSetupCompletedAtToAgents1785500832626
+2026-11-30T04:46:52.088710746Z Finished migration AddSetupCompletedAtToAgents1785500832626
+2026-11-30T04:46:52.092101706Z Starting migration AddAgentExecutionRuntimeState1785828155091
+2026-11-30T04:46:52.116171733Z Finished migration AddAgentExecutionRuntimeState1785828155091
+2026-11-30T04:46:52.119625730Z Starting migration CreateAgentCredentialDependencyTable1785828155092
+2026-11-30T04:46:52.121453962Z Finished migration CreateAgentCredentialDependencyTable1785828155092
+2026-11-30T04:46:52.124766106Z Starting migration AllowDiscordAgentChatSubscriptions1785840970000
+2026-11-30T04:46:52.146846117Z Finished migration AllowDiscordAgentChatSubscriptions1785840970000
+2026-11-30T04:46:52.150510509Z Starting migration CreateWorkflowReviewActivityTablesAndBaseline1785843640527
+2026-11-30T04:46:52.186655722Z Finished migration CreateWorkflowReviewActivityTablesAndBaseline1785843640527
+2026-11-30T04:46:52.189861959Z Starting migration CreatePollerStateTable1785926660580
+2026-11-30T04:46:52.191162620Z Finished migration CreatePollerStateTable1785926660580
+2026-11-30T04:46:52.194440466Z Starting migration AddReasonToWorkflowPublicationOutbox1786519946974
+2026-11-30T04:46:52.222746329Z Finished migration AddReasonToWorkflowPublicationOutbox1786519946974
+2026-11-30T04:46:52.226182087Z Starting migration AddCoalesceOwnerMisfirePolicy1786666615643
+2026-11-30T04:46:52.259682708Z Finished migration AddCoalesceOwnerMisfirePolicy1786666615643
+2026-11-30T04:46:52.262141607Z Starting migration AddAgentRevisionColumn1786666615644
+2026-11-30T04:46:52.265971723Z Finished migration AddAgentRevisionColumn1786666615644
+2026-11-30T04:46:52.269939420Z Starting migration AddAgentExecutionFailureSummary1787040021605
+2026-11-30T04:46:52.287516007Z Finished migration AddAgentExecutionFailureSummary1787040021605
+2026-11-30T04:46:52.291528053Z Starting migration CreateGitConnectionTable1787056876306
+2026-11-30T04:46:52.293781708Z Finished migration CreateGitConnectionTable1787056876306
+2026-11-30T04:46:52.298094097Z Starting migration AddTimezoneToAgentTasks1787057050000
+2026-11-30T04:46:52.338636940Z Finished migration AddTimezoneToAgentTasks1787057050000
+2026-11-30T04:46:52.342748532Z Starting migration CreateGitConnectionProjectTable1787089039726
+2026-11-30T04:46:52.344551207Z Finished migration CreateGitConnectionProjectTable1787089039726
+2026-11-30T04:46:52.347827586Z Starting migration DropWorkflowReviewActivityTypeCheckAndWorkflowIdColumn1787089039727
+2026-11-30T04:46:52.380869882Z Finished migration DropWorkflowReviewActivityTypeCheckAndWorkflowIdColumn1787089039727
+2026-11-30T04:46:52.384172660Z Starting migration AddProjectManageMembersScopeToCustomRoles1787140858009
+2026-11-30T04:46:52.387751677Z Finished migration AddProjectManageMembersScopeToCustomRoles1787140858009
+2026-11-30T04:46:52.391648774Z Starting migration CreateAgentChannelStatusTable1787213245846
+2026-11-30T04:46:52.393972620Z Finished migration CreateAgentChannelStatusTable1787213245846
+2026-11-30T04:46:52.397604767Z Starting migration AddResourceToOAuthRefreshTokens1787739515257
+2026-11-30T04:46:52.412664642Z Finished migration AddResourceToOAuthRefreshTokens1787739515257
+2026-11-30T04:46:52.416118261Z Starting migration CreateTypeAvailabilityPolicyTables1787841960965
+2026-11-30T04:46:52.424167793Z Finished migration CreateTypeAvailabilityPolicyTables1787841960965
+2026-11-30T04:46:52.428162295Z Starting migration CreateAgentBackgroundJobTable1788191436461
+2026-11-30T04:46:52.435772115Z Finished migration CreateAgentBackgroundJobTable1788191436461
+2026-11-30T04:46:52.443033710Z Starting migration DropInstanceAiRunSnapshotsTable1788336311704
+2026-11-30T04:46:52.447884985Z Finished migration DropInstanceAiRunSnapshotsTable1788336311704
+2026-11-30T04:46:52.451318870Z Starting migration GeneralizeScheduledJobOwner1788359043381
+2026-11-30T04:46:52.560928801Z Finished migration GeneralizeScheduledJobOwner1788359043381
+2026-11-30T04:46:52.597450844Z Starting migration CreateActivityEventTable1788425788714
+2026-11-30T04:46:52.601829771Z Finished migration CreateActivityEventTable1788425788714
+2026-11-30T04:46:52.605635492Z Starting migration CreateProjectPoolSettings1788445119183
+2026-11-30T04:46:52.606984712Z Finished migration CreateProjectPoolSettings1788445119183
+2026-11-30T04:46:52.614701033Z Starting migration CreateInstanceMonitoringReportTable1788445119184
+2026-11-30T04:46:52.617143512Z Finished migration CreateInstanceMonitoringReportTable1788445119184
+2026-11-30T04:46:52.625552741Z Starting migration CreateAgentWorkflowDependencyTable1788522448804
+2026-11-30T04:46:52.627601020Z Finished migration CreateAgentWorkflowDependencyTable1788522448804
+2026-11-30T04:46:52.634442605Z Starting migration AddWakeColumnsToAgentBackgroundJob1788527465971
+2026-11-30T04:46:52.657622283Z Finished migration AddWakeColumnsToAgentBackgroundJob1788527465971
+2026-11-30T04:46:52.664862027Z Starting migration CreatePromotionsTables1788759351166
+2026-11-30T04:46:52.674476404Z Finished migration CreatePromotionsTables1788759351166
+2026-11-30T04:46:52.680773337Z Starting migration DropGitConnectionTables1788780616817
+2026-11-30T04:46:52.689603649Z Finished migration DropGitConnectionTables1788780616817
+2026-11-30T04:46:52.699094106Z Starting migration CreateAiPreferenceTable1788882375989
+2026-11-30T04:46:52.701400958Z Finished migration CreateAiPreferenceTable1788882375989
+2026-11-30T04:46:52.704919519Z Starting migration CreateAgentMemoryEntryCandidates1789029973536
+2026-11-30T04:46:52.789840754Z Finished migration CreateAgentMemoryEntryCandidates1789029973536
+2026-11-30T04:46:52.793577460Z Starting migration AddAgentExecutionAuthorAndMessagesResourceThreadIndex1789121244489
+2026-11-30T04:46:52.798956797Z Finished migration AddAgentExecutionAuthorAndMessagesResourceThreadIndex1789121244489
+2026-11-30T04:46:52.802848037Z Starting migration AddInstanceAiThreadHistoryIndex1789131391410
+2026-11-30T04:46:52.805007238Z Finished migration AddInstanceAiThreadHistoryIndex1789131391410
+2026-11-30T04:46:52.810009009Z Starting migration AddKindCreatedAtIndexToTypeAvailabilityPolicy1789137988234
+2026-11-30T04:46:52.811849601Z Finished migration AddKindCreatedAtIndexToTypeAvailabilityPolicy1789137988234
+2026-11-30T04:46:52.815959920Z Starting migration AddSourceToAiPreference1789479099132
+2026-11-30T04:46:52.864399870Z Finished migration AddSourceToAiPreference1789479099132
+2026-11-30T04:46:52.868017879Z Starting migration AddDescriptionToCredentials1789558029357
+2026-11-30T04:46:52.871944734Z Finished migration AddDescriptionToCredentials1789558029357
+2026-11-30T04:46:52.875422045Z Starting migration AddThreadIdToAgentCheckpoints1789717191125
+2026-11-30T04:46:52.880260003Z [AddThreadIdToAgentCheckpoints1789717191125] Backfilled 0 checkpoint thread IDs; skipped 0 checkpoints.
+2026-11-30T04:46:52.883217107Z Finished migration AddThreadIdToAgentCheckpoints1789717191125
+2026-11-30T04:46:52.886966765Z Starting migration AddExecutionScopesToCustomRoles1789995003141
+2026-11-30T04:46:52.889465579Z Finished migration AddExecutionScopesToCustomRoles1789995003141
+2026-11-30T04:46:52.892543968Z Starting migration AddAgentThreadOwnership1790014447117
+2026-11-30T04:46:52.941473315Z Finished migration AddAgentThreadOwnership1790014447117
+2026-11-30T04:46:52.943951394Z Starting migration PreventDeploymentKeyDeletion1790054384570
+2026-11-30T04:46:52.944606368Z Finished migration PreventDeploymentKeyDeletion1790054384570
+2026-11-30T04:46:52.950334407Z Starting migration AddConcurrencyLimitToScheduledJob1790073725529
+2026-11-30T04:46:52.961299568Z Finished migration AddConcurrencyLimitToScheduledJob1790073725529
+2026-11-30T04:46:52.964017046Z Starting migration CreateWorkflowPublicationRetryStateTable1790162967151
+2026-11-30T04:46:52.965643145Z Finished migration CreateWorkflowPublicationRetryStateTable1790162967151
+2026-11-30T04:46:52.969372853Z Starting migration AllowTeamsAgentChatSubscriptions1790231058977
+2026-11-30T04:46:52.996406293Z Finished migration AllowTeamsAgentChatSubscriptions1790231058977
+2026-11-30T04:46:53.000044728Z Starting migration CreateAgentMessageQueue1790241069212
+2026-11-30T04:46:53.004479204Z Finished migration CreateAgentMessageQueue1790241069212
+2026-11-30T04:46:53.007945545Z Starting migration AddPendingAuthorizationToCredentials1790319787160
+2026-11-30T04:46:53.011935021Z Finished migration AddPendingAuthorizationToCredentials1790319787160
+2026-11-30T04:46:53.016014446Z Starting migration CreateInstanceAiThreadTabsTable1790342771626
+2026-11-30T04:46:53.017809197Z Finished migration CreateInstanceAiThreadTabsTable1790342771626
+2026-11-30T04:46:53.021736750Z Starting migration AddReportDateToInstanceMonitoringReport1790583238183
+2026-11-30T04:46:53.039340909Z Finished migration AddReportDateToInstanceMonitoringReport1790583238183
+2026-11-30T04:46:53.043203080Z Starting migration AddAgentExecutionMessages1790590278292
+2026-11-30T04:46:53.061146861Z Finished migration AddAgentExecutionMessages1790590278292
+2026-11-30T04:46:53.066075920Z Starting migration CreateMigrationFindingTables1790598807675
+2026-11-30T04:46:53.069652716Z Finished migration CreateMigrationFindingTables1790598807675
+2026-11-30T04:46:53.073759451Z Starting migration AddAgentQueueMessageReferences1790605116208
+2026-11-30T04:46:53.129906697Z Finished migration AddAgentQueueMessageReferences1790605116208
+2026-11-30T04:46:53.132847308Z Starting migration CreateTrustedSourceTables1790672501346
+2026-11-30T04:46:53.136572721Z Finished migration CreateTrustedSourceTables1790672501346
+2026-11-30T04:46:53.140533080Z Starting migration AddAgentMessageSteering1790683443934
+2026-11-30T04:46:53.184300407Z Finished migration AddAgentMessageSteering1790683443934
+2026-11-30T04:46:53.188258851Z Starting migration AddSuspendedAgentBackgroundJobStatus1790689944845
+2026-11-30T04:46:53.232252974Z Finished migration AddSuspendedAgentBackgroundJobStatus1790689944845
+2026-11-30T04:46:53.236579290Z Starting migration MigrateMcpToolPermissions1790758111050
+2026-11-30T04:46:53.293436787Z Finished migration MigrateMcpToolPermissions1790758111050
+2026-11-30T04:46:53.297335581Z Starting migration AllowSendingInstanceReportStatus1790774580617
+2026-11-30T04:46:53.336195783Z Finished migration AllowSendingInstanceReportStatus1790774580617
+2026-11-30T04:46:53.339629128Z Starting migration CreateAgentThreadGrantTable1790837340960
+2026-11-30T04:46:53.342182096Z Finished migration CreateAgentThreadGrantTable1790837340960
+2026-11-30T04:46:53.345801342Z Starting migration AddAgentMessageQueuePosition1790853539575
+2026-11-30T04:46:53.358450865Z Finished migration AddAgentMessageQueuePosition1790853539575
+2026-11-30T04:46:53.364280744Z Starting migration CreateWorkflowSuggestionTables1790928780672
+2026-11-30T04:46:53.371927915Z Finished migration CreateWorkflowSuggestionTables1790928780672
+2026-11-30T04:46:53.375996268Z Starting migration AddAgentMessageQueueSteeringPairCheck1790936314732
+2026-11-30T04:46:53.408760480Z Finished migration AddAgentMessageQueueSteeringPairCheck1790936314732
+2026-11-30T04:46:53.416327038Z Starting migration AddAgentBackgroundJobPause1790937677019
+2026-11-30T04:46:53.519748008Z Finished migration AddAgentBackgroundJobPause1790937677019
+2026-11-30T04:46:53.524910275Z Starting migration CreateAgentPlanTables1791187410548
+2026-11-30T04:46:53.534906214Z Finished migration CreateAgentPlanTables1791187410548
+2026-11-30T04:46:53.548911639Z Starting migration AddOAuthSigningKeyIndexToDeploymentKey1791199417265
+2026-11-30T04:46:53.554277666Z Finished migration AddOAuthSigningKeyIndexToDeploymentKey1791199417265
+2026-11-30T04:46:53.560950037Z Starting migration CreateAgentBudgetSpendTables1791209478293
+2026-11-30T04:46:53.565722239Z Finished migration CreateAgentBudgetSpendTables1791209478293
+2026-11-30T04:46:53.570912460Z Starting migration AddMetadataToTrustedSource1791276719782
+2026-11-30T04:46:53.614107542Z Finished migration AddMetadataToTrustedSource1791276719782
+2026-11-30T04:46:53.618394706Z Starting migration AllowWhatsAppAgentChatSubscriptions1791276719783
+2026-11-30T04:46:53.677107810Z Finished migration AllowWhatsAppAgentChatSubscriptions1791276719783
+2026-11-30T04:46:53.691981248Z Starting migration CreateMigrationWorkflowOwnerTable1791366497000
+2026-11-30T04:46:53.694844851Z Finished migration CreateMigrationWorkflowOwnerTable1791366497000
+2026-11-30T04:46:53.699608851Z Starting migration AddWorkflowSuggestionReviewState1791374893870
+2026-11-30T04:46:53.801789562Z Finished migration AddWorkflowSuggestionReviewState1791374893870
+2026-11-30T04:46:53.805832369Z Starting migration AllowGitLabPromotionProvider1791377741439
+2026-11-30T04:46:53.838898254Z Finished migration AllowGitLabPromotionProvider1791377741439
+2026-11-30T04:46:53.842488838Z Starting migration CreateSelfHealingResultTable1791378361769
+2026-11-30T04:46:53.848685170Z Finished migration CreateSelfHealingResultTable1791378361769
+2026-11-30T04:46:53.852244772Z Starting migration AddVerdictToAgentEvalResult1791448888000
+2026-11-30T04:46:53.856556734Z Finished migration AddVerdictToAgentEvalResult1791448888000
+2026-11-30T04:46:53.860842297Z Starting migration AddActivityEventResourceIndex1791463714234
+2026-11-30T04:46:53.864402978Z Finished migration AddActivityEventResourceIndex1791463714234
+2026-11-30T04:46:53.867626322Z Starting migration CreateIdempotencyKeyTable1791540050944
+2026-11-30T04:46:53.870088373Z Finished migration CreateIdempotencyKeyTable1791540050944
+2026-11-30T04:46:53.873106808Z Starting migration AddTimeoutSecondsToScheduler1791542683581
+2026-11-30T04:46:53.885723985Z Finished migration AddTimeoutSecondsToScheduler1791542683581
+2026-11-30T04:46:53.889557355Z Starting migration MigrateAgentMcpToolPermissions1791809300081
+2026-11-30T04:46:53.890140053Z [MigrateAgentMcpToolPermissions1791809300081] Processed 0 agents rows; migrated 0; skipped 0 malformed rows.
+2026-11-30T04:46:53.890458663Z [MigrateAgentMcpToolPermissions1791809300081] Processed 0 agent_history rows; migrated 0; skipped 0 malformed rows.
+2026-11-30T04:46:53.890469585Z Finished migration MigrateAgentMcpToolPermissions1791809300081
+2026-11-30T04:46:53.892655023Z Starting migration CreateSkillsHubTables1791818723687
+2026-11-30T04:46:53.900952540Z Finished migration CreateSkillsHubTables1791818723687
+2026-11-30T04:46:53.904399882Z Starting migration AddInstanceScopeToAgents1792051765225
+2026-11-30T04:46:53.984402263Z Finished migration AddInstanceScopeToAgents1792051765225
+2026-11-30T04:46:53.988170266Z Starting migration DeleteInstanceAgentsOnRevert1792139680416
+2026-11-30T04:46:53.988192115Z Finished migration DeleteInstanceAgentsOnRevert1792139680416
+2026-11-30T04:46:53.991748683Z Starting migration CreatePromotionRunAndReviewTables1792139680417
+2026-11-30T04:46:54.000204699Z Finished migration CreatePromotionRunAndReviewTables1792139680417
+2026-11-30T04:46:54.005434569Z Starting migration ReplacePromotionConnectionsWithEnvironments1792417570699
+2026-11-30T04:46:54.036716042Z Finished migration ReplacePromotionConnectionsWithEnvironments1792417570699
+2026-11-30T04:46:54.048838059Z Starting migration AddSkillAssistantAvailability1792418677997
+2026-11-30T04:46:54.054066920Z Finished migration AddSkillAssistantAvailability1792418677997
+2026-11-30T04:46:54.061275008Z Starting migration CreateApps1792496430067
+2026-11-30T04:46:54.165732456Z Finished migration CreateApps1792496430067
+2026-11-30T04:46:54.171814027Z Starting migration CreateSelfHealingInvestigationTable1792578704944
+2026-11-30T04:46:54.181068432Z Finished migration CreateSelfHealingInvestigationTable1792578704944
+2026-11-30T04:46:54.185162940Z Starting migration AddSourceExecutionToAgentBackgroundJob1792584485669
+2026-11-30T04:46:54.228627135Z Finished migration AddSourceExecutionToAgentBackgroundJob1792584485669
+2026-11-30T04:46:54.232813352Z Starting migration AddTaskStopToAgentExecutionThreads1792584485670
+2026-11-30T04:46:54.237690999Z Finished migration AddTaskStopToAgentExecutionThreads1792584485670
+2026-11-30T04:46:54.241945106Z Starting migration AddPlanTaskToAgentBackgroundJob1792584485671
+2026-11-30T04:46:54.291548327Z Finished migration AddPlanTaskToAgentBackgroundJob1792584485671
+2026-11-30T04:46:54.295541495Z Starting migration AddGuardrailStopToAgentExecution1792597769231
+2026-11-30T04:46:54.307957039Z Finished migration AddGuardrailStopToAgentExecution1792597769231
+2026-11-30T04:46:54.313740474Z Starting migration RemoveUnusedInstanceAiSettings1792597769232
+2026-11-30T04:46:54.315150713Z Finished migration RemoveUnusedInstanceAiSettings1792597769232
+2026-11-30T04:46:54.318569725Z Starting migration AddAgentExecutionUsageAndLinks1792679908817
+2026-11-30T04:46:54.341991723Z Finished migration AddAgentExecutionUsageAndLinks1792679908817
+2026-11-30T04:46:54.344736108Z Starting migration CreateSelfHealingConfigurations1792742505678
+2026-11-30T04:46:54.447273004Z Finished migration CreateSelfHealingConfigurations1792742505678
+2026-11-30T04:46:54.451779544Z Starting migration AddKindToUserTable1792742505679
+2026-11-30T04:46:54.457275504Z Finished migration AddKindToUserTable1792742505679
+2026-11-30T04:46:54.461484079Z Starting migration ReplaceSelfHealingInvestigationBaseline1792750863544
+2026-11-30T04:46:54.510340322Z Finished migration ReplaceSelfHealingInvestigationBaseline1792750863544
+2026-11-30T04:46:54.514723596Z Starting migration MigrateAgentSkillsToHub1792764566513
+2026-11-30T04:46:54.516372393Z [MigrateAgentSkillsToHub1792764566513] Copied inline agent skills into the skills hub
+2026-11-30T04:46:54.516411005Z Finished migration MigrateAgentSkillsToHub1792764566513
+2026-11-30T04:46:54.520005861Z Starting migration AddSkillMcpAvailability1793000146414
+2026-11-30T04:46:54.526910468Z Finished migration AddSkillMcpAvailability1793000146414
+2026-11-30T04:46:54.531489736Z Starting migration AddAgentVersionMetadata1793035272968
+2026-11-30T04:46:54.542595070Z Finished migration AddAgentVersionMetadata1793035272968
+2026-11-30T04:46:54.550009347Z Starting migration CreateAgentPublishHistory1793035273653
+2026-11-30T04:46:54.567170346Z Finished migration CreateAgentPublishHistory1793035273653
+2026-11-30T04:46:54.571657060Z Starting migration BackfillAgentDraftVersions1793036689320
+2026-11-30T04:46:54.572241260Z Finished migration BackfillAgentDraftVersions1793036689320
+2026-11-30T04:46:54.575491225Z Starting migration CreateServiceAccountDetailsTable1793100089202
+2026-11-30T04:46:54.576927808Z Finished migration CreateServiceAccountDetailsTable1793100089202
+2026-11-30T04:46:54.581791482Z Starting migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688
+2026-11-30T04:46:54.587032249Z Finished migration AddIncludeAllProjectMembersToSelfHealingConfiguration1793106080688
+2026-11-30T04:46:54.591182181Z Starting migration DropInstanceAiIterationLogs1793117284364
+2026-11-30T04:46:54.594402572Z Finished migration DropInstanceAiIterationLogs1793117284364
+2026-11-30T04:46:54.597697129Z Starting migration AddCreatedByThreadIdToAgentChatAttachments1793118209000
+2026-11-30T04:46:54.637371847Z Finished migration AddCreatedByThreadIdToAgentChatAttachments1793118209000
+2026-11-30T04:46:54.641843534Z Starting migration CreateAgentFileGrantsTable1793118209500
+2026-11-30T04:46:54.643094450Z Finished migration CreateAgentFileGrantsTable1793118209500
+2026-11-30T04:46:54.645893741Z Starting migration AddDeletedStatusToAgentMemory1793182079956
+2026-11-30T04:46:54.737526685Z Finished migration AddDeletedStatusToAgentMemory1793182079956
+2026-11-30T04:46:54.740546904Z Starting migration AddSkillSyncTables1793183326821
+2026-11-30T04:46:54.752579856Z Finished migration AddSkillSyncTables1793183326821
+2026-11-30T04:46:54.758560388Z Starting migration StoreAgentMemoryEmbeddingsAsBinary1793204018114
+2026-11-30T04:46:54.784793493Z Finished migration StoreAgentMemoryEmbeddingsAsBinary1793204018114
+2026-11-30T04:46:54.789308898Z Starting migration CreateExecutionLedgerTable1793280161358
+2026-11-30T04:46:54.791163895Z Finished migration CreateExecutionLedgerTable1793280161358
+2026-11-30T04:46:54.795509932Z Starting migration ResetAgentPlansForJobStatus1793353273511
+2026-11-30T04:46:54.798519559Z Finished migration ResetAgentPlansForJobStatus1793353273511
+2026-11-30T04:46:54.801937110Z Starting migration AddExecutionEntityWorkflowIdIndex1793353882390
+2026-11-30T04:46:54.805984554Z Finished migration AddExecutionEntityWorkflowIdIndex1793353882390
+2026-11-30T04:46:54.809895719Z Starting migration AddFirstAuthenticatedAtToTrustedSource1793354377949
+2026-11-30T04:46:54.843978732Z Finished migration AddFirstAuthenticatedAtToTrustedSource1793354377949
+2026-11-30T04:46:54.850387638Z Starting migration AddFilesToAgentBackgroundJob1793362577724
+2026-11-30T04:46:54.880884117Z Finished migration AddFilesToAgentBackgroundJob1793362577724
+2026-11-30T04:46:54.884757299Z Starting migration MoveAgentSkillsToProjects1793370894943
+2026-11-30T04:46:54.886779238Z [MoveAgentSkillsToProjects1793370894943] Renamed agent skills whose name the project already had
+2026-11-30T04:46:54.937226177Z Finished migration MoveAgentSkillsToProjects1793370894943
+2026-11-30T04:46:54.940820070Z Starting migration AddResumeAttemptsToExecutionEntity1793553583760
+2026-11-30T04:46:54.945579747Z Finished migration AddResumeAttemptsToExecutionEntity1793553583760
+2026-11-30T04:46:54.949306880Z Starting migration AddLastDispatchedAtToScheduledJob1793603668718
+2026-11-30T04:46:54.956310416Z Finished migration AddLastDispatchedAtToScheduledJob1793603668718
+2026-11-30T04:46:54.961340233Z Starting migration AddBindingsToAppVersion1793610863974
+2026-11-30T04:46:54.967193920Z Finished migration AddBindingsToAppVersion1793610863974
+2026-11-30T04:46:54.970361406Z Starting migration RemovePublicAppVisibility1793612194540
+2026-11-30T04:46:55.045990296Z Finished migration RemovePublicAppVisibility1793612194540
+2026-11-30T04:46:55.049578939Z Starting migration AddDescriptionToAppVersion1793691670599
+2026-11-30T04:46:55.054759097Z Finished migration AddDescriptionToAppVersion1793691670599
+2026-11-30T04:46:55.058685720Z Starting migration AddContentHashToAgentChatAttachments1794216623022
+2026-11-30T04:46:55.066681702Z Finished migration AddContentHashToAgentChatAttachments1794216623022
+2026-11-30T04:46:55.069976179Z Starting migration AddWaitingStatusToAgentExecution1794238837510
+2026-11-30T04:46:55.129448327Z Finished migration AddWaitingStatusToAgentExecution1794238837510
+2026-11-30T04:46:55.133400067Z Starting migration AddWakeAttemptToAgentBackgroundJob1794310439584
+2026-11-30T04:46:55.165939392Z Finished migration AddWakeAttemptToAgentBackgroundJob1794310439584
+2026-11-30T04:46:55.169894700Z Starting migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000
+2026-11-30T04:46:55.174749414Z Finished migration AddIncludeSubWorkflowsToSelfHealingConfiguration1794320824000
+2026-11-30T04:46:55.178224313Z Starting migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000
+2026-11-30T04:46:55.326412582Z Finished migration LinkWorkflowSuggestionsToSelfHealingResult1794320825000
+2026-11-30T04:46:55.330582768Z Starting migration IndexSelfHealingInvestigationActivity1794320826000
+2026-11-30T04:46:55.334195226Z Finished migration IndexSelfHealingInvestigationActivity1794320826000
+2026-11-30T04:46:55.337876730Z Starting migration AddObservationResumeState1794346847057
+2026-11-30T04:46:55.381107764Z Finished migration AddObservationResumeState1794346847057
+2026-11-30T04:46:55.385264282Z Starting migration AddIsArchivedToAgents1794419301361
+2026-11-30T04:46:55.415656154Z Finished migration AddIsArchivedToAgents1794419301361
+2026-11-30T04:46:55.419461173Z Starting migration CreateAgentTagMappingTable1794480123907
+2026-11-30T04:46:55.422100146Z Finished migration CreateAgentTagMappingTable1794480123907
+2026-11-30T04:46:55.426205017Z Starting migration CreateProjectExecutionLimitTable1794487608531
+2026-11-30T04:46:55.427903705Z Finished migration CreateProjectExecutionLimitTable1794487608531
+2026-11-30T04:46:55.431283656Z Starting migration AddSettingsToWorkflowHistory1794508199000
+2026-11-30T04:46:55.436566858Z Finished migration AddSettingsToWorkflowHistory1794508199000
+2026-11-30T04:46:55.439630324Z Starting migration AddIdentityIdToAgents1794559557165
+2026-11-30T04:46:55.484155108Z Finished migration AddIdentityIdToAgents1794559557165
+2026-11-30T04:46:55.486576410Z Starting migration AddSkillSourceCredentialRequired1794561467357
+2026-11-30T04:46:55.492265589Z Finished migration AddSkillSourceCredentialRequired1794561467357
+2026-11-30T04:46:55.495792449Z Starting migration AddAgentFolderPlacement1794826383663
+2026-11-30T04:46:55.396802938Z Finished migration AddAgentFolderPlacement1794826383663
+2026-11-30T04:46:55.400324863Z Starting migration AddObservationWorkingSet1795024440192
+2026-11-30T04:46:55.440805784Z Finished migration AddObservationWorkingSet1795024440192
+2026-11-30T04:46:55.447519277Z Starting migration AddMigrationReportScopeToCustomInstanceRoles1795177275551
+2026-11-30T04:46:55.449581792Z Finished migration AddMigrationReportScopeToCustomInstanceRoles1795177275551
+2026-11-30T04:46:55.293682395Z n8n Task Broker ready on 127.0.0.1, port 5679
+2026-11-30T04:46:55.386821437Z Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+2026-11-30T04:46:55.661733887Z 
+2026-11-30T04:46:55.661784539Z There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+2026-11-30T04:46:55.661787113Z  - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+2026-11-30T04:46:55.661789573Z  - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+2026-11-30T04:46:55.661791692Z  - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+2026-11-30T04:46:55.661806976Z  - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+2026-11-30T04:46:55.661808865Z  - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+2026-11-30T04:46:55.661810601Z 
+2026-11-30T04:46:55.776199586Z [license SDK] Skipping renewal on init: license cert is not initialized
+2026-11-30T04:47:09.948506267Z Registered runner "JS Task Runner" (rbg7-4lXdcr1739Pp59P7) 
+2026-11-30T04:47:10.295303898Z Seeded the system trusted source
+2026-11-30T04:47:10.558882019Z Generated new OAuth access-token signing key
+2026-11-30T04:47:11.084287621Z Instance registered
+2026-11-30T04:47:11.084496574Z Cluster aligned on version 2.49.8
+2026-11-30T04:47:11.092946644Z Discovered 4 cluster checks
+2026-11-30T04:47:11.137154859Z Recorded version change: (none) -> 2.49.8
+2026-11-30T04:47:11.321677428Z Generated new instance OAuth JWE key pair
+2026-11-30T04:47:11.810170472Z Sandbox: enabled=false provider=n8n-sandbox (from env)
+2026-11-30T04:47:15.550107527Z Version: 2.49.8
+2026-11-30T04:47:15.551142178Z Building workflow dependency index...
+2026-11-30T04:47:15.734759827Z Scheduler started
+2026-11-30T04:47:15.772475450Z 
+2026-11-30T04:47:15.772510439Z Editor is now accessible via:
+2026-11-30T04:47:15.772514239Z http://localhost:5678
+2026-11-30T04:47:15.774642996Z Finished building workflow dependency index. Processed 0 draft workflows, 0 published workflows, 0 unpublished workflows.
+2026-11-30T04:47:20.848905007Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:47:20.848959710Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:47:20.848966882Z     at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+2026-11-30T04:47:20.848973756Z     at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+2026-11-30T04:47:20.848979130Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-30T04:47:20.848983944Z     at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+2026-11-30T04:47:20.848989941Z     at ClientRequest.emit (node:events:514:20)
+2026-11-30T04:47:20.848994645Z     at emitErrorEvent (node:_http_client:115:11)
+2026-11-30T04:47:20.849000729Z     at TLSSocket.socketErrorListener (node:_http_client:794:5)
+2026-11-30T04:47:20.849028441Z     at TLSSocket.emit (node:events:526:24)
+2026-11-30T04:47:20.849031809Z     at emitErrorNT (node:internal/streams/destroy:170:8)
+2026-11-30T04:47:20.849034906Z     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+2026-11-30T04:47:20.849038168Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-30T04:47:20.849042000Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-30T04:47:20.849045754Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-30T04:47:20.849049535Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-30T04:47:20.849053678Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-30T04:47:20.849058532Z     at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+2026-11-30T04:47:20.849062552Z     at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+2026-11-30T04:47:20.849066358Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+2026-11-30T04:47:20.849070195Z     at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+2026-11-30T04:47:20.849073482Z     at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+2026-11-30T04:47:20.849076958Z 
+2026-11-30T04:47:20.849079951Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:47:20.849083234Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:47:20.849086304Z     at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+2026-11-30T04:47:20.849089470Z 
+2026-11-30T04:47:20.849092430Z Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:47:20.850239710Z A system task run failed
+2026-11-30T04:47:40.661541285Z Received SIGTERM. Shutting down...
+2026-11-30T04:47:40.936648623Z Scheduler stopped
+2026-11-30T04:47:40.977908332Z 
+2026-11-30T04:47:40.977939481Z Stopping n8n...
+2026-11-30T04:48:22.172507344Z Initializing n8n process
+2026-11-30T04:48:23.612399012Z n8n ready on ::, port 5678
+2026-11-30T04:48:23.713982010Z n8n Task Broker ready on 127.0.0.1, port 5679
+2026-11-30T04:48:23.796327936Z Failed to start Python task runner in internal mode. because Python 3 is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+2026-11-30T04:48:23.548826693Z 
+2026-11-30T04:48:23.548898634Z There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+2026-11-30T04:48:23.548908692Z  - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+2026-11-30T04:48:23.548918616Z  - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+2026-11-30T04:48:23.548926656Z  - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+2026-11-30T04:48:23.548932453Z  - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+2026-11-30T04:48:23.548938236Z  - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+2026-11-30T04:48:23.548943793Z 
+2026-11-30T04:48:23.639801318Z [license SDK] Skipping renewal on init: license cert is not initialized
+2026-11-30T04:48:33.157822024Z Registered runner "JS Task Runner" (IEStuh39VNQvqicbxs3H4) 
+2026-11-30T04:48:34.161530365Z Instance registered
+2026-11-30T04:48:34.161783763Z Cluster aligned on version 2.49.8
+2026-11-30T04:48:34.167301018Z Discovered 4 cluster checks
+2026-11-30T04:48:35.783441682Z Sandbox: enabled=false provider=n8n-sandbox (from env)
+2026-11-30T04:48:37.970757329Z Version: 2.49.8
+2026-11-30T04:48:37.971932854Z Building workflow dependency index...
+2026-11-30T04:48:38.145961178Z Scheduler started
+2026-11-30T04:48:38.203761938Z 
+2026-11-30T04:48:38.203800478Z Editor is now accessible via:
+2026-11-30T04:48:38.203804948Z http://localhost:5678
+2026-11-30T04:48:38.282068732Z Finished building workflow dependency index. Processed 0 draft workflows, 1 published workflows, 0 unpublished workflows.
+2026-11-30T04:48:43.205726905Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:48:43.205769987Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:48:43.205812102Z     at AxiosError.from (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:1577:24)
+2026-11-30T04:48:43.205823475Z     at RedirectableRequest.handleRequestError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:4792:25)
+2026-11-30T04:48:43.205826041Z     at RedirectableRequest.emit (node:events:526:24)
+2026-11-30T04:48:43.205828046Z     at ClientRequest.eventHandlers.<computed> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/follow-redirects@1.16.2_debug@4.4.3_supports-color@8.1.1_/node_modules/follow-redirects/index.js:56:24)
+2026-11-30T04:48:43.205830828Z     at ClientRequest.emit (node:events:514:20)
+2026-11-30T04:48:43.205832785Z     at emitErrorEvent (node:_http_client:115:11)
+2026-11-30T04:48:43.205834626Z     at TLSSocket.socketErrorListener (node:_http_client:794:5)
+2026-11-30T04:48:43.205836525Z     at TLSSocket.emit (node:events:526:24)
+2026-11-30T04:48:43.205838378Z     at emitErrorNT (node:internal/streams/destroy:170:8)
+2026-11-30T04:48:43.205840340Z     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+2026-11-30T04:48:43.205842398Z     at Axios.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@8.1.1__supports-color@8.1.1/node_modules/axios/dist/node/axios.cjs:6308:43)
+2026-11-30T04:48:43.205844699Z     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-11-30T04:48:43.205846763Z     at requestWithResponseLimit (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:52:10)
+2026-11-30T04:48:43.205849092Z     at invokeWithChallengeAuth (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:30:10)
+2026-11-30T04:48:43.205851432Z     at invokeAxios (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/invoke.ts:10:10)
+2026-11-30T04:48:43.205854819Z     at sendHttpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:239:5)
+2026-11-30T04:48:43.205857194Z     at httpRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/axios/request.ts:202:10)
+2026-11-30T04:48:43.205859604Z     at Object.request (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+backend-network@file++++home+runner+_work+n8n+n8n+packages+@n8n+backend-network/node_modules/@n8n/backend-network/src/http/outbound-http.ts:216:12)
+2026-11-30T04:48:43.205861936Z     at paginatedRequest (/usr/local/lib/node_modules/n8n/src/utils/strapi-utils.ts:90:15)
+2026-11-30T04:48:43.205864219Z     at McpRegistryApiClient.fetchAllServers (/usr/local/lib/node_modules/n8n/src/modules/mcp-registry/registry/mcp-registry-api.client.ts:38:19)
+2026-11-30T04:48:43.205869623Z 
+2026-11-30T04:48:43.205871563Z getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:48:43.205873503Z Error: getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:48:43.205875508Z     at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:dns:111:26)
+2026-11-30T04:48:43.205877515Z 
+2026-11-30T04:48:43.205879451Z Error fetching from Strapi API (https://api.n8n.io/api/mcp-servers): getaddrinfo EAI_AGAIN api.n8n.io
+2026-11-30T04:48:43.206572153Z A system task run failed
+
+STDERR

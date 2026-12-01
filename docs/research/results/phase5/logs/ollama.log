@@ -1,0 +1,874 @@
+STDOUT
+2026-11-30T04:58:22.105002880Z [GIN] 2026/11/30 - 04:58:22 | 200 |   13.109288ms |   192.168.176.6 | GET      "/api/tags"
+2026-11-30T05:01:16.547562320Z [GIN] 2026/11/30 - 05:01:16 | 200 |         2m57s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:01:42.532234785Z [GIN] 2026/11/30 - 05:01:42 | 200 | 26.563395143s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:01:42.536555482Z [GIN] 2026/11/30 - 05:01:42 | 200 |    1.513303ms |   192.168.176.6 | GET      "/api/ps"
+2026-11-30T05:02:33.610681212Z [GIN] 2026/11/30 - 05:02:33 | 200 | 51.782262146s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:03:00.560913183Z [GIN] 2026/11/30 - 05:03:00 | 200 | 27.616927973s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:03:31.599870566Z [GIN] 2026/11/30 - 05:03:31 | 200 | 31.730911045s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:03:56.179883776Z [GIN] 2026/11/30 - 05:03:56 | 200 |  25.29349715s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:04:44.698491884Z [GIN] 2026/11/30 - 05:04:44 | 200 | 49.485338713s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:05:13.256820793Z [GIN] 2026/11/30 - 05:05:13 | 200 | 29.296900551s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:05:42.915461453Z [GIN] 2026/11/30 - 05:05:42 | 200 | 30.348764367s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:06:08.931725795Z [GIN] 2026/11/30 - 05:06:08 | 200 | 26.719024754s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:06:31.600716273Z [GIN] 2026/11/30 - 05:06:31 | 200 | 22.952003835s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:06:52.236409895Z [GIN] 2026/11/30 - 05:06:52 | 200 | 21.042212596s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:07:19.795158717Z [GIN] 2026/11/30 - 05:07:19 | 200 | 27.843666958s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:07:24.385978198Z [GIN] 2026/11/30 - 05:07:24 | 200 |  4.583103598s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:07:28.868321509Z [GIN] 2026/11/30 - 05:07:28 | 200 |  4.479109607s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:07:29.744247690Z [GIN] 2026/11/30 - 05:07:29 | 200 |  873.665227ms |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:07:59.375584633Z [GIN] 2026/11/30 - 05:07:59 | 200 | 29.953787451s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:08:27.593119440Z [GIN] 2026/11/30 - 05:08:27 | 200 | 28.935523033s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:08:53.058568553Z [GIN] 2026/11/30 - 05:08:53 | 200 | 26.153297753s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:09:23.055646133Z [GIN] 2026/11/30 - 05:09:23 | 200 | 30.692902579s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:09:49.238128208Z [GIN] 2026/11/30 - 05:09:49 | 200 | 26.881155485s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:10:18.820133534Z [GIN] 2026/11/30 - 05:10:18 | 200 | 29.868990545s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:10:48.205828055Z [GIN] 2026/11/30 - 05:10:48 | 200 | 30.118376811s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:11:12.599415445Z [GIN] 2026/11/30 - 05:11:12 | 200 | 24.676893392s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:11:40.453068395Z [GIN] 2026/11/30 - 05:11:40 | 200 | 28.173685312s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:12:08.431283392Z [GIN] 2026/11/30 - 05:12:08 | 200 | 28.289840388s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:12:38.713832414Z [GIN] 2026/11/30 - 05:12:38 | 200 | 30.969664439s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:13:04.572065020Z [GIN] 2026/11/30 - 05:13:04 | 200 | 26.126217221s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:13:38.302021862Z [GIN] 2026/11/30 - 05:13:38 | 200 | 34.046825569s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:14:09.488276924Z [GIN] 2026/11/30 - 05:14:09 | 200 | 31.869301648s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:14:43.854870592Z [GIN] 2026/11/30 - 05:14:43 | 200 |  35.03041875s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:15:13.096166778Z [GIN] 2026/11/30 - 05:15:13 | 200 | 29.910239166s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:15:42.290918381Z [GIN] 2026/11/30 - 05:15:42 | 200 | 29.469675912s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:16:09.649506585Z [GIN] 2026/11/30 - 05:16:09 | 200 | 28.064122287s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:16:36.405180301Z [GIN] 2026/11/30 - 05:16:36 | 200 | 27.392254567s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:17:03.164192562Z [GIN] 2026/11/30 - 05:17:03 | 200 | 27.442671878s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:17:33.874847119Z [GIN] 2026/11/30 - 05:17:33 | 200 | 31.386538478s |   192.168.176.6 | POST     "/api/chat"
+2026-11-30T05:18:08.123990091Z [GIN] 2026/11/30 - 05:18:08 | 200 | 23.298885304s |   192.168.176.6 | POST     "/api/embed"
+2026-11-30T05:20:17.507240317Z [GIN] 2026/11/30 - 05:20:17 | 200 |         2m11s |   192.168.176.6 | POST     "/api/generate"
+2026-11-30T05:20:29.427504907Z [GIN] 2026/11/30 - 05:20:29 | 200 |  5.784144472s |   192.168.176.3 | POST     "/api/chat"
+2026-11-30T05:20:29.763348889Z [GIN] 2026/11/30 - 05:20:29 | 200 |    3.553242ms |   192.168.176.6 | GET      "/api/ps"
+2026-11-30T05:20:39.293261917Z [GIN] 2026/11/30 - 05:20:39 | 200 |  9.472356942s |   192.168.176.6 | POST     "/api/embed"
+2026-11-30T05:20:58.423734759Z [GIN] 2026/11/30 - 05:20:58 | 200 | 19.413822976s |   192.168.176.6 | POST     "/api/generate"
+2026-11-30T05:21:00.585506843Z [GIN] 2026/11/30 - 05:21:00 | 200 |  1.759546172s |   192.168.176.3 | POST     "/api/chat"
+2026-11-30T05:21:00.603786515Z [GIN] 2026/11/30 - 05:21:00 | 200 |      47.217µs |   192.168.176.6 | GET      "/api/ps"
+2026-11-30T05:21:31.625746299Z [GIN] 2026/11/30 - 05:21:31 | 200 |  9.685590125s |   192.168.176.4 | POST     "/api/embed"
+2026-11-30T05:21:35.697342430Z [GIN] 2026/11/30 - 05:21:35 | 200 |  344.569576ms |   192.168.176.4 | POST     "/api/embed"
+2026-11-30T05:22:25.947955408Z [GIN] 2026/11/30 - 05:22:25 | 200 |  277.135943ms |   192.168.176.4 | POST     "/api/embed"
+2026-11-30T05:22:27.584811859Z [GIN] 2026/11/30 - 05:22:27 | 200 |  336.517628ms |   192.168.176.4 | POST     "/api/embed"
+
+STDERR
+2026-11-30T04:46:30.299026458Z time=2026-11-30T04:46:30.295Z level=INFO source=routes.go:1554 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: NO_PROXY: OLLAMA_CONTEXT_LENGTH:4096 OLLAMA_DEBUG:INFO OLLAMA_FLASH_ATTENTION:false OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://0.0.0.0:11434 OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:1 OLLAMA_MAX_QUEUE:1 OLLAMA_MODELS:/root/.ollama/models OLLAMA_MULTIUSER_CACHE:false OLLAMA_NEW_ENGINE:false OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:true OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:false ROCR_VISIBLE_DEVICES: http_proxy: https_proxy: no_proxy:]"
+2026-11-30T04:46:30.305375473Z time=2026-11-30T04:46:30.305Z level=INFO source=routes.go:1607 msg="Listening on [::]:11434 (version 0.13.5)"
+2026-11-30T04:46:30.310117081Z time=2026-11-30T04:46:30.309Z level=INFO source=runner.go:67 msg="discovering available GPUs..."
+2026-11-30T04:46:30.320228983Z time=2026-11-30T04:46:30.319Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 45707"
+2026-11-30T04:46:33.476220116Z time=2026-11-30T04:46:33.475Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 38235"
+2026-11-30T04:46:35.466521272Z time=2026-11-30T04:46:35.466Z level=INFO source=runner.go:106 msg="experimental Vulkan support disabled.  To enable, set OLLAMA_VULKAN=1"
+2026-11-30T04:46:35.469275088Z time=2026-11-30T04:46:35.468Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 38691"
+2026-11-30T04:46:35.469303886Z time=2026-11-30T04:46:35.468Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 37743"
+2026-11-30T04:46:37.478318380Z time=2026-11-30T04:46:37.477Z level=INFO source=types.go:42 msg="inference compute" id=GPU-48911633-2696-7f55-50d4-b11c68191221 filter_id="" library=CUDA compute=8.6 name=CUDA0 description="NVIDIA GeForce RTX 3050 Laptop GPU" libdirs=ollama,cuda_v13 driver=13.3 pci_id=0000:01:00.0 type=discrete total="4.0 GiB" available="3.7 GiB"
+2026-11-30T04:46:37.478364956Z time=2026-11-30T04:46:37.477Z level=INFO source=routes.go:1648 msg="entering low vram mode" "total vram"="4.0 GiB" threshold="20.0 GiB"
+2026-11-30T04:58:22.268640222Z time=2026-11-30T04:58:22.268Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 41389"
+2026-11-30T04:58:22.730102389Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T04:58:22.730142157Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T04:58:22.730372787Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T04:58:22.730415667Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T04:58:22.730418740Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T04:58:22.730422418Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T04:58:22.730426741Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T04:58:22.730428392Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T04:58:22.730429966Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T04:58:22.730431622Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T04:58:22.730433296Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T04:58:22.730434861Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T04:58:22.730436446Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T04:58:22.730438054Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T04:58:22.731160361Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T04:58:22.731411864Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T04:58:22.731574479Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T04:58:22.731585783Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T04:58:22.731588075Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T04:58:22.731590095Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T04:58:22.731591858Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T04:58:22.731593519Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T04:58:22.732795027Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T04:58:22.732805744Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T04:58:22.732808084Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T04:58:22.732809919Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T04:58:22.732811940Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T04:58:22.764349145Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T04:58:22.771002292Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T04:58:22.795190697Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T04:58:22.795222355Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T04:58:22.795224787Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T04:58:22.795379004Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T04:58:22.795402705Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T04:58:22.795404776Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T04:58:22.795406987Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T04:58:22.795408358Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T04:58:22.795409704Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T04:58:22.795411210Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T04:58:22.796633394Z print_info: file format = GGUF V3 (latest)
+2026-11-30T04:58:22.796653356Z print_info: file type   = Q4_K - Medium
+2026-11-30T04:58:22.796655263Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T04:58:22.962822140Z load: printing all EOG tokens:
+2026-11-30T04:58:22.962855132Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T04:58:22.962857623Z load:   - 151645 ('<|im_end|>')
+2026-11-30T04:58:22.962859069Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T04:58:22.962860564Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T04:58:22.962861931Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T04:58:22.963211332Z load: special tokens cache size = 22
+2026-11-30T04:58:23.007429544Z load: token to piece cache size = 0.9310 MB
+2026-11-30T04:58:23.008159831Z print_info: arch             = qwen2
+2026-11-30T04:58:23.008171952Z print_info: vocab_only       = 1
+2026-11-30T04:58:23.008173852Z print_info: no_alloc         = 0
+2026-11-30T04:58:23.008594953Z print_info: model type       = ?B
+2026-11-30T04:58:23.008610309Z print_info: model params     = 7.62 B
+2026-11-30T04:58:23.008612139Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T04:58:23.008613718Z print_info: vocab type       = BPE
+2026-11-30T04:58:23.008632655Z print_info: n_vocab          = 152064
+2026-11-30T04:58:23.008634017Z print_info: n_merges         = 151387
+2026-11-30T04:58:23.008635241Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.008636959Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.008638725Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.008640058Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.008641366Z print_info: LF token         = 198 'Ċ'
+2026-11-30T04:58:23.008643373Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T04:58:23.008644705Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T04:58:23.008646006Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T04:58:23.008647297Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T04:58:23.008648572Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T04:58:23.008649864Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T04:58:23.008651139Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.008652412Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.008653733Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T04:58:23.008655000Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T04:58:23.008656399Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T04:58:23.008657712Z print_info: max token length = 256
+2026-11-30T04:58:23.008658936Z llama_model_load: vocab only - skipping tensors
+2026-11-30T04:58:23.012927331Z time=2026-11-30T04:58:23.012Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --model /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 42907"
+2026-11-30T04:58:23.013570116Z time=2026-11-30T04:58:23.013Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="5.8 GiB" free_swap="773.7 MiB"
+2026-11-30T04:58:23.013587821Z time=2026-11-30T04:58:23.013Z level=INFO source=sched.go:450 msg="gpu memory" id=GPU-48911633-2696-7f55-50d4-b11c68191221 library=CUDA available="3.3 GiB" free="3.8 GiB" minimum="457.0 MiB" overhead="0 B"
+2026-11-30T04:58:23.013592074Z time=2026-11-30T04:58:23.013Z level=INFO source=server.go:496 msg="loading model" "model layers"=29 requested=-1
+2026-11-30T04:58:23.017463670Z time=2026-11-30T04:58:23.016Z level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="2.1 GiB"
+2026-11-30T04:58:23.017608594Z time=2026-11-30T04:58:23.017Z level=INFO source=device.go:245 msg="model weights" device=CPU size="2.0 GiB"
+2026-11-30T04:58:23.017626530Z time=2026-11-30T04:58:23.017Z level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="512.0 MiB"
+2026-11-30T04:58:23.017821489Z time=2026-11-30T04:58:23.017Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="384.0 MiB"
+2026-11-30T04:58:23.017842738Z time=2026-11-30T04:58:23.017Z level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="464.4 MiB"
+2026-11-30T04:58:23.017850196Z time=2026-11-30T04:58:23.017Z level=INFO source=device.go:272 msg="total memory" size="5.4 GiB"
+2026-11-30T04:58:23.043044326Z time=2026-11-30T04:58:23.041Z level=INFO source=runner.go:965 msg="starting go runner"
+2026-11-30T04:58:23.056630428Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T04:58:23.191934588Z ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+2026-11-30T04:58:23.191966979Z ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+2026-11-30T04:58:23.191969827Z ggml_cuda_init: found 1 CUDA devices:
+2026-11-30T04:58:23.191971661Z   Device 0: NVIDIA GeForce RTX 3050 Laptop GPU, compute capability 8.6, VMM: yes, ID: GPU-48911633-2696-7f55-50d4-b11c68191221
+2026-11-30T04:58:23.191973626Z load_backend: loaded CUDA backend from /usr/lib/ollama/cuda_v13/libggml-cuda.so
+2026-11-30T04:58:23.192391485Z time=2026-11-30T04:58:23.191Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+2026-11-30T04:58:23.196845278Z time=2026-11-30T04:58:23.196Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:42907"
+2026-11-30T04:58:23.216519963Z time=2026-11-30T04:58:23.214Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:64 FlashAttention:Auto KvSize:16384 KvCacheType: NumThreads:4 GPULayers:16[ID:GPU-48911633-2696-7f55-50d4-b11c68191221 Layers:16(12..27)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:true}"
+2026-11-30T04:58:23.219941796Z time=2026-11-30T04:58:23.218Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T04:58:23.223464064Z time=2026-11-30T04:58:23.220Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T04:58:23.279991013Z ggml_backend_cuda_device_get_memory device GPU-48911633-2696-7f55-50d4-b11c68191221 utilizing NVML memory reporting free: 4037758976 total: 4294967296
+2026-11-30T04:58:23.282486017Z llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 3050 Laptop GPU) (0000:01:00.0) - 3850 MiB free
+2026-11-30T04:58:23.356178364Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T04:58:23.356224646Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T04:58:23.356234400Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T04:58:23.356238132Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T04:58:23.356259380Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T04:58:23.356263622Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T04:58:23.356266520Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T04:58:23.356269350Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T04:58:23.356280691Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T04:58:23.356283716Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T04:58:23.356286423Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T04:58:23.356288994Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T04:58:23.356291561Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T04:58:23.356294211Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T04:58:23.356296853Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T04:58:23.356300682Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T04:58:23.356303558Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T04:58:23.356306161Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T04:58:23.356312398Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T04:58:23.356315287Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T04:58:23.356317885Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T04:58:23.356320459Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T04:58:23.356322991Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T04:58:23.356325577Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T04:58:23.356328088Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T04:58:23.356330619Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T04:58:23.356333173Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T04:58:23.420379015Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T04:58:23.425070468Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T04:58:23.447852622Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T04:58:23.447893402Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T04:58:23.447898525Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T04:58:23.447901623Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T04:58:23.447904549Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T04:58:23.447907396Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T04:58:23.447910807Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T04:58:23.447913456Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T04:58:23.447915955Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T04:58:23.447918374Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T04:58:23.447920746Z print_info: file format = GGUF V3 (latest)
+2026-11-30T04:58:23.447923197Z print_info: file type   = Q4_K - Medium
+2026-11-30T04:58:23.447925615Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T04:58:23.792907936Z load: printing all EOG tokens:
+2026-11-30T04:58:23.792974258Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T04:58:23.792981209Z load:   - 151645 ('<|im_end|>')
+2026-11-30T04:58:23.792985210Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T04:58:23.792989208Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T04:58:23.792992879Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T04:58:23.793639439Z load: special tokens cache size = 22
+2026-11-30T04:58:23.853167740Z load: token to piece cache size = 0.9310 MB
+2026-11-30T04:58:23.853195422Z print_info: arch             = qwen2
+2026-11-30T04:58:23.853197374Z print_info: vocab_only       = 0
+2026-11-30T04:58:23.853198741Z print_info: no_alloc         = 0
+2026-11-30T04:58:23.853199982Z print_info: n_ctx_train      = 32768
+2026-11-30T04:58:23.853201287Z print_info: n_embd           = 3584
+2026-11-30T04:58:23.853202697Z print_info: n_embd_inp       = 3584
+2026-11-30T04:58:23.853203953Z print_info: n_layer          = 28
+2026-11-30T04:58:23.853657890Z print_info: n_head           = 28
+2026-11-30T04:58:23.853666847Z print_info: n_head_kv        = 4
+2026-11-30T04:58:23.853683557Z print_info: n_rot            = 128
+2026-11-30T04:58:23.853684917Z print_info: n_swa            = 0
+2026-11-30T04:58:23.853686114Z print_info: is_swa_any       = 0
+2026-11-30T04:58:23.853687601Z print_info: n_embd_head_k    = 128
+2026-11-30T04:58:23.853688866Z print_info: n_embd_head_v    = 128
+2026-11-30T04:58:23.853690076Z print_info: n_gqa            = 7
+2026-11-30T04:58:23.853691266Z print_info: n_embd_k_gqa     = 512
+2026-11-30T04:58:23.853692452Z print_info: n_embd_v_gqa     = 512
+2026-11-30T04:58:23.853693630Z print_info: f_norm_eps       = 0.0e+00
+2026-11-30T04:58:23.853694905Z print_info: f_norm_rms_eps   = 1.0e-06
+2026-11-30T04:58:23.853696104Z print_info: f_clamp_kqv      = 0.0e+00
+2026-11-30T04:58:23.853697330Z print_info: f_max_alibi_bias = 0.0e+00
+2026-11-30T04:58:23.853698552Z print_info: f_logit_scale    = 0.0e+00
+2026-11-30T04:58:23.853699760Z print_info: f_attn_scale     = 0.0e+00
+2026-11-30T04:58:23.853700950Z print_info: n_ff             = 18944
+2026-11-30T04:58:23.853702179Z print_info: n_expert         = 0
+2026-11-30T04:58:23.853703376Z print_info: n_expert_used    = 0
+2026-11-30T04:58:23.853704554Z print_info: n_expert_groups  = 0
+2026-11-30T04:58:23.853705849Z print_info: n_group_used     = 0
+2026-11-30T04:58:23.853707137Z print_info: causal attn      = 1
+2026-11-30T04:58:23.853708351Z print_info: pooling type     = -1
+2026-11-30T04:58:23.853709543Z print_info: rope type        = 2
+2026-11-30T04:58:23.853710724Z print_info: rope scaling     = linear
+2026-11-30T04:58:23.853711928Z print_info: freq_base_train  = 1000000.0
+2026-11-30T04:58:23.853713144Z print_info: freq_scale_train = 1
+2026-11-30T04:58:23.853714400Z print_info: n_ctx_orig_yarn  = 32768
+2026-11-30T04:58:23.853715619Z print_info: rope_yarn_log_mul= 0.0000
+2026-11-30T04:58:23.853716876Z print_info: rope_finetuned   = unknown
+2026-11-30T04:58:23.853718076Z print_info: model type       = 7B
+2026-11-30T04:58:23.853719261Z print_info: model params     = 7.62 B
+2026-11-30T04:58:23.853720476Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T04:58:23.853721699Z print_info: vocab type       = BPE
+2026-11-30T04:58:23.853722889Z print_info: n_vocab          = 152064
+2026-11-30T04:58:23.853724077Z print_info: n_merges         = 151387
+2026-11-30T04:58:23.853725260Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.853726997Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.853728316Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.853729577Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.853732985Z print_info: LF token         = 198 'Ċ'
+2026-11-30T04:58:23.853734860Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T04:58:23.853736345Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T04:58:23.853737651Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T04:58:23.853738994Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T04:58:23.853743673Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T04:58:23.853745072Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T04:58:23.853746358Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T04:58:23.853748021Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T04:58:23.853749299Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T04:58:23.853751110Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T04:58:23.853752494Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T04:58:23.853753806Z print_info: max token length = 256
+2026-11-30T04:58:23.853755126Z load_tensors: loading model tensors, this can take a while... (mmap = true)
+2026-11-30T04:59:06.539931954Z load_tensors: offloading 16 repeating layers to GPU
+2026-11-30T04:59:06.539979798Z load_tensors: offloaded 16/29 layers to GPU
+2026-11-30T04:59:06.539984949Z load_tensors:   CPU_Mapped model buffer size =  4460.45 MiB
+2026-11-30T04:59:06.539987970Z load_tensors:        CUDA0 model buffer size =  2154.82 MiB
+2026-11-30T04:59:13.454141048Z llama_context: constructing llama_context
+2026-11-30T04:59:13.454185269Z llama_context: n_seq_max     = 1
+2026-11-30T04:59:13.454190629Z llama_context: n_ctx         = 16384
+2026-11-30T04:59:13.454194515Z llama_context: n_ctx_seq     = 16384
+2026-11-30T04:59:13.454198239Z llama_context: n_batch       = 64
+2026-11-30T04:59:13.454201701Z llama_context: n_ubatch      = 64
+2026-11-30T04:59:13.454205218Z llama_context: causal_attn   = 1
+2026-11-30T04:59:13.454208799Z llama_context: flash_attn    = auto
+2026-11-30T04:59:13.454212232Z llama_context: kv_unified    = false
+2026-11-30T04:59:13.454215718Z llama_context: freq_base     = 1000000.0
+2026-11-30T04:59:13.454219606Z llama_context: freq_scale    = 1
+2026-11-30T04:59:13.454223328Z llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+2026-11-30T04:59:13.456316091Z llama_context:        CPU  output buffer size =     0.59 MiB
+2026-11-30T04:59:13.457581574Z llama_kv_cache:        CPU KV buffer size =   384.00 MiB
+2026-11-30T04:59:17.120587116Z llama_kv_cache:      CUDA0 KV buffer size =   512.00 MiB
+2026-11-30T04:59:17.259041853Z llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+2026-11-30T04:59:17.283158911Z llama_context: Flash Attention was auto, set to enabled
+2026-11-30T05:00:25.479763459Z llama_context:      CUDA0 compute buffer size =   464.36 MiB
+2026-11-30T05:00:25.479799941Z llama_context:  CUDA_Host compute buffer size =     4.88 MiB
+2026-11-30T05:00:25.479802958Z llama_context: graph nodes  = 959
+2026-11-30T05:00:25.479804949Z llama_context: graph splits = 172 (with bs=64), 3 (with bs=1)
+2026-11-30T05:00:25.583580892Z time=2026-11-30T05:00:25.578Z level=INFO source=server.go:1376 msg="llama runner started in 124.58 seconds"
+2026-11-30T05:00:25.585332466Z time=2026-11-30T05:00:25.584Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:00:25.587600431Z time=2026-11-30T05:00:25.585Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:00:25.588139132Z time=2026-11-30T05:00:25.587Z level=INFO source=server.go:1376 msg="llama runner started in 124.59 seconds"
+2026-11-30T05:17:45.264590599Z time=2026-11-30T05:17:45.255Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 39089"
+2026-11-30T05:17:48.248361599Z time=2026-11-30T05:17:48.246Z level=INFO source=runner.go:464 msg="failure during GPU discovery" OLLAMA_LIBRARY_PATH="[/usr/lib/ollama /usr/lib/ollama/cuda_v13]" extra_envs=map[] error="failed to finish discovery before timeout"
+2026-11-30T05:17:48.249493345Z time=2026-11-30T05:17:48.248Z level=WARN source=runner.go:356 msg="unable to refresh free memory, using old values"
+2026-11-30T05:17:48.502344064Z time=2026-11-30T05:17:48.501Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 39255"
+2026-11-30T05:17:50.379195867Z time=2026-11-30T05:17:50.378Z level=WARN source=server.go:207 msg="flash attention enabled but not supported by model"
+2026-11-30T05:17:50.379830690Z time=2026-11-30T05:17:50.379Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --model /root/.ollama/models/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 34701"
+2026-11-30T05:17:50.380816478Z time=2026-11-30T05:17:50.380Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="3.2 GiB" free_swap="649.8 MiB"
+2026-11-30T05:17:50.381038181Z time=2026-11-30T05:17:50.380Z level=INFO source=server.go:746 msg="loading model" "model layers"=29 requested=0
+2026-11-30T05:17:50.399222646Z time=2026-11-30T05:17:50.396Z level=INFO source=runner.go:1405 msg="starting ollama engine"
+2026-11-30T05:17:50.400731396Z time=2026-11-30T05:17:50.400Z level=INFO source=runner.go:1440 msg="Server listening on 127.0.0.1:34701"
+2026-11-30T05:17:50.410234841Z time=2026-11-30T05:17:50.409Z level=INFO source=runner.go:1278 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:17:50.436435232Z time=2026-11-30T05:17:50.436Z level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+2026-11-30T05:17:50.441823274Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T05:17:50.441861065Z time=2026-11-30T05:17:50.441Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+2026-11-30T05:17:50.460856433Z time=2026-11-30T05:17:50.460Z level=INFO source=runner.go:1278 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:17:55.658966619Z time=2026-11-30T05:17:55.658Z level=INFO source=runner.go:1278 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:17:55.659633003Z time=2026-11-30T05:17:55.659Z level=INFO source=device.go:245 msg="model weights" device=CPU size="761.2 MiB"
+2026-11-30T05:17:55.659910910Z time=2026-11-30T05:17:55.659Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="448.0 MiB"
+2026-11-30T05:17:55.659927543Z time=2026-11-30T05:17:55.659Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="140.0 MiB"
+2026-11-30T05:17:55.659935916Z time=2026-11-30T05:17:55.659Z level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+2026-11-30T05:17:55.660084571Z time=2026-11-30T05:17:55.659Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:17:55.660679286Z time=2026-11-30T05:17:55.659Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:17:55.662030803Z time=2026-11-30T05:17:55.659Z level=INFO source=ggml.go:482 msg="offloading 0 repeating layers to GPU"
+2026-11-30T05:17:55.662090518Z time=2026-11-30T05:17:55.661Z level=INFO source=ggml.go:486 msg="offloading output layer to CPU"
+2026-11-30T05:17:55.662099923Z time=2026-11-30T05:17:55.661Z level=INFO source=ggml.go:494 msg="offloaded 0/29 layers to GPU"
+2026-11-30T05:17:55.662106548Z time=2026-11-30T05:17:55.661Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T05:18:07.803915517Z time=2026-11-30T05:18:07.803Z level=INFO source=server.go:1376 msg="llama runner started in 17.42 seconds"
+2026-11-30T05:18:08.991660421Z time=2026-11-30T05:18:08.991Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 40815"
+2026-11-30T05:18:09.438382981Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T05:18:09.438628523Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T05:18:09.439080646Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T05:18:09.439093589Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T05:18:09.439096511Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T05:18:09.439099225Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T05:18:09.439101601Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T05:18:09.439104008Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T05:18:09.439106416Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T05:18:09.439108907Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T05:18:09.439111508Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T05:18:09.439113936Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T05:18:09.439116462Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T05:18:09.439136243Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T05:18:09.441724678Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T05:18:09.441757415Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T05:18:09.441762666Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T05:18:09.441765990Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T05:18:09.441769236Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T05:18:09.441772007Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T05:18:09.441774870Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T05:18:09.441777657Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T05:18:09.442743619Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T05:18:09.442760963Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T05:18:09.442764610Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T05:18:09.442767729Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T05:18:09.442770278Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T05:18:09.463625632Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T05:18:09.468786733Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T05:18:09.492802739Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T05:18:09.492854689Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T05:18:09.492857517Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T05:18:09.492859198Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T05:18:09.492860681Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T05:18:09.492862162Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T05:18:09.492864164Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T05:18:09.492893240Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T05:18:09.492895161Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T05:18:09.492896678Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T05:18:09.492898070Z print_info: file format = GGUF V3 (latest)
+2026-11-30T05:18:09.492899448Z print_info: file type   = Q4_K - Medium
+2026-11-30T05:18:09.492900777Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T05:18:09.638903620Z load: printing all EOG tokens:
+2026-11-30T05:18:09.638952547Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T05:18:09.638957195Z load:   - 151645 ('<|im_end|>')
+2026-11-30T05:18:09.638960731Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T05:18:09.638963501Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T05:18:09.638966023Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T05:18:09.640096641Z load: special tokens cache size = 22
+2026-11-30T05:18:09.720961784Z load: token to piece cache size = 0.9310 MB
+2026-11-30T05:18:09.721527388Z print_info: arch             = qwen2
+2026-11-30T05:18:09.722139582Z print_info: vocab_only       = 1
+2026-11-30T05:18:09.722147514Z print_info: no_alloc         = 0
+2026-11-30T05:18:09.722406895Z print_info: model type       = ?B
+2026-11-30T05:18:09.722423317Z print_info: model params     = 7.62 B
+2026-11-30T05:18:09.722425598Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T05:18:09.722427677Z print_info: vocab type       = BPE
+2026-11-30T05:18:09.722429368Z print_info: n_vocab          = 152064
+2026-11-30T05:18:09.722431019Z print_info: n_merges         = 151387
+2026-11-30T05:18:09.722432667Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:09.722434892Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T05:18:09.722436804Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T05:18:09.722438499Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:09.722440219Z print_info: LF token         = 198 'Ċ'
+2026-11-30T05:18:09.722442644Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T05:18:09.722444379Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T05:18:09.722446104Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T05:18:09.722447806Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T05:18:09.722449517Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T05:18:09.722451229Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T05:18:09.722452955Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:09.722470759Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T05:18:09.722472605Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T05:18:09.722474307Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T05:18:09.722476066Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T05:18:09.722477768Z print_info: max token length = 256
+2026-11-30T05:18:09.722479475Z llama_model_load: vocab only - skipping tensors
+2026-11-30T05:18:09.726240522Z time=2026-11-30T05:18:09.726Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --model /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 36069"
+2026-11-30T05:18:09.726817850Z time=2026-11-30T05:18:09.726Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="2.9 GiB" free_swap="640.1 MiB"
+2026-11-30T05:18:09.727006280Z time=2026-11-30T05:18:09.726Z level=INFO source=sched.go:450 msg="gpu memory" id=GPU-48911633-2696-7f55-50d4-b11c68191221 library=CUDA available="3.2 GiB" free="3.7 GiB" minimum="457.0 MiB" overhead="0 B"
+2026-11-30T05:18:09.727389902Z time=2026-11-30T05:18:09.727Z level=INFO source=server.go:496 msg="loading model" "model layers"=29 requested=-1
+2026-11-30T05:18:09.729543776Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="2.1 GiB"
+2026-11-30T05:18:09.729800460Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:245 msg="model weights" device=CPU size="2.0 GiB"
+2026-11-30T05:18:09.729808339Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="512.0 MiB"
+2026-11-30T05:18:09.729810624Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="384.0 MiB"
+2026-11-30T05:18:09.729812206Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="464.4 MiB"
+2026-11-30T05:18:09.729813758Z time=2026-11-30T05:18:09.729Z level=INFO source=device.go:272 msg="total memory" size="5.4 GiB"
+2026-11-30T05:18:09.746290607Z time=2026-11-30T05:18:09.745Z level=INFO source=runner.go:965 msg="starting go runner"
+2026-11-30T05:18:09.752762019Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T05:18:09.928859765Z ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+2026-11-30T05:18:09.928909499Z ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+2026-11-30T05:18:09.928914305Z ggml_cuda_init: found 1 CUDA devices:
+2026-11-30T05:18:09.928917544Z   Device 0: NVIDIA GeForce RTX 3050 Laptop GPU, compute capability 8.6, VMM: yes, ID: GPU-48911633-2696-7f55-50d4-b11c68191221
+2026-11-30T05:18:09.928921258Z load_backend: loaded CUDA backend from /usr/lib/ollama/cuda_v13/libggml-cuda.so
+2026-11-30T05:18:09.929715149Z time=2026-11-30T05:18:09.928Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+2026-11-30T05:18:09.935908562Z time=2026-11-30T05:18:09.935Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:36069"
+2026-11-30T05:18:09.947310505Z time=2026-11-30T05:18:09.946Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:64 FlashAttention:Auto KvSize:16384 KvCacheType: NumThreads:4 GPULayers:16[ID:GPU-48911633-2696-7f55-50d4-b11c68191221 Layers:16(12..27)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:18:09.947684836Z time=2026-11-30T05:18:09.947Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:18:09.948526238Z time=2026-11-30T05:18:09.948Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T05:18:09.990866266Z ggml_backend_cuda_device_get_memory device GPU-48911633-2696-7f55-50d4-b11c68191221 utilizing NVML memory reporting free: 3959603200 total: 4294967296
+2026-11-30T05:18:09.995111014Z llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 3050 Laptop GPU) (0000:01:00.0) - 3776 MiB free
+2026-11-30T05:18:10.037019512Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T05:18:10.037044952Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T05:18:10.037046977Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T05:18:10.037048719Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T05:18:10.037050085Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T05:18:10.037051525Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T05:18:10.037053006Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T05:18:10.037054365Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T05:18:10.037055748Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T05:18:10.037057170Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T05:18:10.037058644Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T05:18:10.037060096Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T05:18:10.037061474Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T05:18:10.037062850Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T05:18:10.037077169Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T05:18:10.037078940Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T05:18:10.037080436Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T05:18:10.037081839Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T05:18:10.037083843Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T05:18:10.037085277Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T05:18:10.037086643Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T05:18:10.037088003Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T05:18:10.037089347Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T05:18:10.037090705Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T05:18:10.037092088Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T05:18:10.037093462Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T05:18:10.037094831Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T05:18:10.058216959Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T05:18:10.062540513Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T05:18:10.080409363Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T05:18:10.080433959Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T05:18:10.080436017Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T05:18:10.080437776Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T05:18:10.080439120Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T05:18:10.080440466Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T05:18:10.080442241Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T05:18:10.080443578Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T05:18:10.080444844Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T05:18:10.080459329Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T05:18:10.080460639Z print_info: file format = GGUF V3 (latest)
+2026-11-30T05:18:10.080461867Z print_info: file type   = Q4_K - Medium
+2026-11-30T05:18:10.080463076Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T05:18:10.258918125Z load: printing all EOG tokens:
+2026-11-30T05:18:10.258988110Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T05:18:10.258995808Z load:   - 151645 ('<|im_end|>')
+2026-11-30T05:18:10.258999540Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T05:18:10.259003111Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T05:18:10.259006021Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T05:18:10.259651607Z load: special tokens cache size = 22
+2026-11-30T05:18:10.306082376Z load: token to piece cache size = 0.9310 MB
+2026-11-30T05:18:10.306112534Z print_info: arch             = qwen2
+2026-11-30T05:18:10.306114691Z print_info: vocab_only       = 0
+2026-11-30T05:18:10.306116132Z print_info: no_alloc         = 0
+2026-11-30T05:18:10.306117742Z print_info: n_ctx_train      = 32768
+2026-11-30T05:18:10.306119049Z print_info: n_embd           = 3584
+2026-11-30T05:18:10.306120295Z print_info: n_embd_inp       = 3584
+2026-11-30T05:18:10.306121562Z print_info: n_layer          = 28
+2026-11-30T05:18:10.308984126Z print_info: n_head           = 28
+2026-11-30T05:18:10.309440145Z print_info: n_head_kv        = 4
+2026-11-30T05:18:10.309468752Z print_info: n_rot            = 128
+2026-11-30T05:18:10.309489953Z print_info: n_swa            = 0
+2026-11-30T05:18:10.309492688Z print_info: is_swa_any       = 0
+2026-11-30T05:18:10.309495300Z print_info: n_embd_head_k    = 128
+2026-11-30T05:18:10.309497857Z print_info: n_embd_head_v    = 128
+2026-11-30T05:18:10.309500295Z print_info: n_gqa            = 7
+2026-11-30T05:18:10.309502651Z print_info: n_embd_k_gqa     = 512
+2026-11-30T05:18:10.309505063Z print_info: n_embd_v_gqa     = 512
+2026-11-30T05:18:10.309507557Z print_info: f_norm_eps       = 0.0e+00
+2026-11-30T05:18:10.309509959Z print_info: f_norm_rms_eps   = 1.0e-06
+2026-11-30T05:18:10.309512247Z print_info: f_clamp_kqv      = 0.0e+00
+2026-11-30T05:18:10.309514577Z print_info: f_max_alibi_bias = 0.0e+00
+2026-11-30T05:18:10.309516937Z print_info: f_logit_scale    = 0.0e+00
+2026-11-30T05:18:10.309519421Z print_info: f_attn_scale     = 0.0e+00
+2026-11-30T05:18:10.309521723Z print_info: n_ff             = 18944
+2026-11-30T05:18:10.309524051Z print_info: n_expert         = 0
+2026-11-30T05:18:10.309526356Z print_info: n_expert_used    = 0
+2026-11-30T05:18:10.309542983Z print_info: n_expert_groups  = 0
+2026-11-30T05:18:10.309550276Z print_info: n_group_used     = 0
+2026-11-30T05:18:10.309552935Z print_info: causal attn      = 1
+2026-11-30T05:18:10.309555408Z print_info: pooling type     = -1
+2026-11-30T05:18:10.309557770Z print_info: rope type        = 2
+2026-11-30T05:18:10.309560146Z print_info: rope scaling     = linear
+2026-11-30T05:18:10.309562674Z print_info: freq_base_train  = 1000000.0
+2026-11-30T05:18:10.309565139Z print_info: freq_scale_train = 1
+2026-11-30T05:18:10.309567461Z print_info: n_ctx_orig_yarn  = 32768
+2026-11-30T05:18:10.309569919Z print_info: rope_yarn_log_mul= 0.0000
+2026-11-30T05:18:10.309572551Z print_info: rope_finetuned   = unknown
+2026-11-30T05:18:10.309575033Z print_info: model type       = 7B
+2026-11-30T05:18:10.309577562Z print_info: model params     = 7.62 B
+2026-11-30T05:18:10.309579973Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T05:18:10.309582556Z print_info: vocab type       = BPE
+2026-11-30T05:18:10.309584969Z print_info: n_vocab          = 152064
+2026-11-30T05:18:10.309587377Z print_info: n_merges         = 151387
+2026-11-30T05:18:10.309589787Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:10.309592915Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T05:18:10.309595569Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T05:18:10.309598010Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:10.309600584Z print_info: LF token         = 198 'Ċ'
+2026-11-30T05:18:10.309603963Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T05:18:10.309606493Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T05:18:10.309608968Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T05:18:10.309611413Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T05:18:10.309613892Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T05:18:10.309616307Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T05:18:10.309618771Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T05:18:10.309621303Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T05:18:10.309623775Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T05:18:10.309627271Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T05:18:10.309629907Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T05:18:10.309632378Z print_info: max token length = 256
+2026-11-30T05:18:10.310676963Z load_tensors: loading model tensors, this can take a while... (mmap = false)
+2026-11-30T05:18:32.492812555Z load_tensors: offloading 16 repeating layers to GPU
+2026-11-30T05:18:32.492865044Z load_tensors: offloaded 16/29 layers to GPU
+2026-11-30T05:18:32.492868661Z load_tensors:          CPU model buffer size =   292.36 MiB
+2026-11-30T05:18:32.492870765Z load_tensors:        CUDA0 model buffer size =  2154.82 MiB
+2026-11-30T05:18:32.492872719Z load_tensors:    CUDA_Host model buffer size =  2013.27 MiB
+2026-11-30T05:20:12.768755868Z llama_context: constructing llama_context
+2026-11-30T05:20:12.769125143Z llama_context: n_seq_max     = 1
+2026-11-30T05:20:12.769137810Z llama_context: n_ctx         = 16384
+2026-11-30T05:20:12.769141512Z llama_context: n_ctx_seq     = 16384
+2026-11-30T05:20:12.769145503Z llama_context: n_batch       = 64
+2026-11-30T05:20:12.769148117Z llama_context: n_ubatch      = 64
+2026-11-30T05:20:12.769151110Z llama_context: causal_attn   = 1
+2026-11-30T05:20:12.769153747Z llama_context: flash_attn    = auto
+2026-11-30T05:20:12.769156751Z llama_context: kv_unified    = false
+2026-11-30T05:20:12.769159583Z llama_context: freq_base     = 1000000.0
+2026-11-30T05:20:12.769162567Z llama_context: freq_scale    = 1
+2026-11-30T05:20:12.769165441Z llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+2026-11-30T05:20:12.773001777Z llama_context:        CPU  output buffer size =     0.59 MiB
+2026-11-30T05:20:12.785693699Z llama_kv_cache:        CPU KV buffer size =   384.00 MiB
+2026-11-30T05:20:14.989091778Z llama_kv_cache:      CUDA0 KV buffer size =   512.00 MiB
+2026-11-30T05:20:15.125000259Z llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+2026-11-30T05:20:15.151040722Z llama_context: Flash Attention was auto, set to enabled
+2026-11-30T05:20:17.239577206Z llama_context:      CUDA0 compute buffer size =   464.36 MiB
+2026-11-30T05:20:17.239737005Z llama_context:  CUDA_Host compute buffer size =     4.88 MiB
+2026-11-30T05:20:17.239749889Z llama_context: graph nodes  = 959
+2026-11-30T05:20:17.239752613Z llama_context: graph splits = 172 (with bs=64), 3 (with bs=1)
+2026-11-30T05:20:17.378628187Z time=2026-11-30T05:20:17.337Z level=INFO source=server.go:1376 msg="llama runner started in 130.19 seconds"
+2026-11-30T05:20:17.403086336Z time=2026-11-30T05:20:17.392Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:20:17.407089194Z time=2026-11-30T05:20:17.404Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:20:17.407965669Z time=2026-11-30T05:20:17.407Z level=INFO source=server.go:1376 msg="llama runner started in 130.28 seconds"
+2026-11-30T05:20:29.967035106Z time=2026-11-30T05:20:29.966Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 46333"
+2026-11-30T05:20:32.233744205Z time=2026-11-30T05:20:32.233Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 35811"
+2026-11-30T05:20:32.481559386Z time=2026-11-30T05:20:32.481Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 45591"
+2026-11-30T05:20:32.731614051Z time=2026-11-30T05:20:32.731Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 37857"
+2026-11-30T05:20:32.982568535Z time=2026-11-30T05:20:32.981Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 33337"
+2026-11-30T05:20:33.232338494Z time=2026-11-30T05:20:33.232Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 35203"
+2026-11-30T05:20:33.925211162Z time=2026-11-30T05:20:33.924Z level=WARN source=server.go:207 msg="flash attention enabled but not supported by model"
+2026-11-30T05:20:33.926159838Z time=2026-11-30T05:20:33.925Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --model /root/.ollama/models/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 39989"
+2026-11-30T05:20:33.926719906Z time=2026-11-30T05:20:33.926Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="3.9 GiB" free_swap="437.0 MiB"
+2026-11-30T05:20:33.927346910Z time=2026-11-30T05:20:33.927Z level=INFO source=server.go:746 msg="loading model" "model layers"=29 requested=0
+2026-11-30T05:20:33.944194756Z time=2026-11-30T05:20:33.943Z level=INFO source=runner.go:1405 msg="starting ollama engine"
+2026-11-30T05:20:33.947483380Z time=2026-11-30T05:20:33.947Z level=INFO source=runner.go:1440 msg="Server listening on 127.0.0.1:39989"
+2026-11-30T05:20:33.952494952Z time=2026-11-30T05:20:33.951Z level=INFO source=runner.go:1278 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:20:33.978509151Z time=2026-11-30T05:20:33.978Z level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+2026-11-30T05:20:33.984343212Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T05:20:33.984444151Z time=2026-11-30T05:20:33.984Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+2026-11-30T05:20:33.999399701Z time=2026-11-30T05:20:33.999Z level=INFO source=runner.go:1278 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:20:35.752332441Z time=2026-11-30T05:20:35.751Z level=INFO source=runner.go:1278 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:20:35.753272319Z time=2026-11-30T05:20:35.752Z level=INFO source=ggml.go:482 msg="offloading 0 repeating layers to GPU"
+2026-11-30T05:20:35.753402947Z time=2026-11-30T05:20:35.752Z level=INFO source=ggml.go:486 msg="offloading output layer to CPU"
+2026-11-30T05:20:35.753418206Z time=2026-11-30T05:20:35.752Z level=INFO source=ggml.go:494 msg="offloaded 0/29 layers to GPU"
+2026-11-30T05:20:35.753421700Z time=2026-11-30T05:20:35.752Z level=INFO source=device.go:245 msg="model weights" device=CPU size="761.2 MiB"
+2026-11-30T05:20:35.753424310Z time=2026-11-30T05:20:35.753Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="448.0 MiB"
+2026-11-30T05:20:35.753426161Z time=2026-11-30T05:20:35.753Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="140.0 MiB"
+2026-11-30T05:20:35.753427752Z time=2026-11-30T05:20:35.753Z level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+2026-11-30T05:20:35.753429344Z time=2026-11-30T05:20:35.753Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:20:35.753431007Z time=2026-11-30T05:20:35.753Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:20:35.754127514Z time=2026-11-30T05:20:35.753Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T05:20:39.125687672Z time=2026-11-30T05:20:39.125Z level=INFO source=server.go:1376 msg="llama runner started in 5.20 seconds"
+2026-11-30T05:20:39.399243295Z time=2026-11-30T05:20:39.398Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 38769"
+2026-11-30T05:20:39.865556669Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T05:20:39.865893976Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T05:20:39.865903796Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T05:20:39.865906173Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T05:20:39.865908101Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T05:20:39.865909796Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T05:20:39.865911445Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T05:20:39.865935795Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T05:20:39.865937639Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T05:20:39.865939328Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T05:20:39.865941095Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T05:20:39.865942765Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T05:20:39.865944431Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T05:20:39.865946085Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T05:20:39.867017221Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T05:20:39.867029402Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T05:20:39.867033288Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T05:20:39.867036671Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T05:20:39.867040064Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T05:20:39.867043317Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T05:20:39.867046642Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T05:20:39.867049983Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T05:20:39.867053688Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T05:20:39.867064755Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T05:20:39.867068191Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T05:20:39.867071443Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T05:20:39.867075057Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T05:20:39.905376507Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T05:20:39.915580415Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T05:20:39.934732202Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T05:20:39.934782467Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T05:20:39.934784978Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T05:20:39.934786508Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T05:20:39.934787893Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T05:20:39.934789279Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T05:20:39.934791364Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T05:20:39.934792760Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T05:20:39.934794362Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T05:20:39.934795660Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T05:20:39.934797015Z print_info: file format = GGUF V3 (latest)
+2026-11-30T05:20:39.934798291Z print_info: file type   = Q4_K - Medium
+2026-11-30T05:20:39.934799606Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T05:20:40.090594961Z load: printing all EOG tokens:
+2026-11-30T05:20:40.090620856Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T05:20:40.090623692Z load:   - 151645 ('<|im_end|>')
+2026-11-30T05:20:40.090625253Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T05:20:40.090627076Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T05:20:40.090628500Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T05:20:40.091098016Z load: special tokens cache size = 22
+2026-11-30T05:20:40.131294673Z load: token to piece cache size = 0.9310 MB
+2026-11-30T05:20:40.131324078Z print_info: arch             = qwen2
+2026-11-30T05:20:40.131326044Z print_info: vocab_only       = 1
+2026-11-30T05:20:40.131327546Z print_info: no_alloc         = 0
+2026-11-30T05:20:40.131328884Z print_info: model type       = ?B
+2026-11-30T05:20:40.131330130Z print_info: model params     = 7.62 B
+2026-11-30T05:20:40.131331404Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T05:20:40.131332642Z print_info: vocab type       = BPE
+2026-11-30T05:20:40.131333838Z print_info: n_vocab          = 152064
+2026-11-30T05:20:40.131335041Z print_info: n_merges         = 151387
+2026-11-30T05:20:40.131336256Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.131337936Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.131339282Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.131384201Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.131386076Z print_info: LF token         = 198 'Ċ'
+2026-11-30T05:20:40.131387962Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T05:20:40.131389304Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T05:20:40.131390682Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T05:20:40.131391961Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T05:20:40.131393386Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T05:20:40.131394686Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T05:20:40.131395992Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.131397319Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.131398629Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T05:20:40.131399908Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T05:20:40.131401217Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T05:20:40.131402570Z print_info: max token length = 256
+2026-11-30T05:20:40.131403985Z llama_model_load: vocab only - skipping tensors
+2026-11-30T05:20:40.133762869Z time=2026-11-30T05:20:40.133Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --model /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 --port 33683"
+2026-11-30T05:20:40.134597698Z time=2026-11-30T05:20:40.134Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="3.2 GiB" free_swap="437.0 MiB"
+2026-11-30T05:20:40.134613986Z time=2026-11-30T05:20:40.134Z level=INFO source=sched.go:450 msg="gpu memory" id=GPU-48911633-2696-7f55-50d4-b11c68191221 library=CUDA available="3.2 GiB" free="3.7 GiB" minimum="457.0 MiB" overhead="0 B"
+2026-11-30T05:20:40.134618451Z time=2026-11-30T05:20:40.134Z level=INFO source=server.go:496 msg="loading model" "model layers"=29 requested=-1
+2026-11-30T05:20:40.135361656Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:240 msg="model weights" device=CUDA0 size="2.1 GiB"
+2026-11-30T05:20:40.135379189Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:245 msg="model weights" device=CPU size="2.0 GiB"
+2026-11-30T05:20:40.135383656Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:251 msg="kv cache" device=CUDA0 size="512.0 MiB"
+2026-11-30T05:20:40.135387193Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="384.0 MiB"
+2026-11-30T05:20:40.135390571Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:262 msg="compute graph" device=CUDA0 size="464.4 MiB"
+2026-11-30T05:20:40.135393785Z time=2026-11-30T05:20:40.135Z level=INFO source=device.go:272 msg="total memory" size="5.4 GiB"
+2026-11-30T05:20:40.148215905Z time=2026-11-30T05:20:40.147Z level=INFO source=runner.go:965 msg="starting go runner"
+2026-11-30T05:20:40.155464492Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T05:20:40.308690403Z ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
+2026-11-30T05:20:40.308727793Z ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+2026-11-30T05:20:40.308731319Z ggml_cuda_init: found 1 CUDA devices:
+2026-11-30T05:20:40.308733946Z   Device 0: NVIDIA GeForce RTX 3050 Laptop GPU, compute capability 8.6, VMM: yes, ID: GPU-48911633-2696-7f55-50d4-b11c68191221
+2026-11-30T05:20:40.308736622Z load_backend: loaded CUDA backend from /usr/lib/ollama/cuda_v13/libggml-cuda.so
+2026-11-30T05:20:40.309502240Z time=2026-11-30T05:20:40.308Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 CUDA.0.ARCHS=750,800,860,870,890,900,1000,1030,1100,1200,1210 CUDA.0.USE_GRAPHS=1 CUDA.0.PEER_MAX_BATCH_SIZE=128 compiler=cgo(gcc)
+2026-11-30T05:20:40.314402490Z time=2026-11-30T05:20:40.314Z level=INFO source=runner.go:1001 msg="Server listening on 127.0.0.1:33683"
+2026-11-30T05:20:40.324563522Z time=2026-11-30T05:20:40.323Z level=INFO source=runner.go:895 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:64 FlashAttention:Auto KvSize:16384 KvCacheType: NumThreads:4 GPULayers:16[ID:GPU-48911633-2696-7f55-50d4-b11c68191221 Layers:16(12..27)] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:20:40.325150539Z time=2026-11-30T05:20:40.324Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:20:40.326058354Z time=2026-11-30T05:20:40.325Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T05:20:40.370368408Z ggml_backend_cuda_device_get_memory device GPU-48911633-2696-7f55-50d4-b11c68191221 utilizing NVML memory reporting free: 3965501440 total: 4294967296
+2026-11-30T05:20:40.374130772Z llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 3050 Laptop GPU) (0000:01:00.0) - 3781 MiB free
+2026-11-30T05:20:40.430075553Z llama_model_loader: loaded meta data with 34 key-value pairs and 339 tensors from /root/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730 (version GGUF V3 (latest))
+2026-11-30T05:20:40.430104414Z llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-11-30T05:20:40.430662520Z llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+2026-11-30T05:20:40.430679196Z llama_model_loader: - kv   1:                               general.type str              = model
+2026-11-30T05:20:40.430681057Z llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 7B Instruct
+2026-11-30T05:20:40.430682451Z llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+2026-11-30T05:20:40.430683781Z llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+2026-11-30T05:20:40.430685126Z llama_model_loader: - kv   5:                         general.size_label str              = 7B
+2026-11-30T05:20:40.430701629Z llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+2026-11-30T05:20:40.430703288Z llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-7...
+2026-11-30T05:20:40.430704796Z llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+2026-11-30T05:20:40.430706128Z llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 7B
+2026-11-30T05:20:40.430707424Z llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+2026-11-30T05:20:40.430708750Z llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-7B
+2026-11-30T05:20:40.430710157Z llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+2026-11-30T05:20:40.430711750Z llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+2026-11-30T05:20:40.430713215Z llama_model_loader: - kv  14:                          qwen2.block_count u32              = 28
+2026-11-30T05:20:40.430714539Z llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+2026-11-30T05:20:40.430715818Z llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 3584
+2026-11-30T05:20:40.430717116Z llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 18944
+2026-11-30T05:20:40.430718420Z llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 28
+2026-11-30T05:20:40.430721092Z llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 4
+2026-11-30T05:20:40.430722450Z llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+2026-11-30T05:20:40.430723797Z llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-11-30T05:20:40.430725740Z llama_model_loader: - kv  22:                          general.file_type u32              = 15
+2026-11-30T05:20:40.430727195Z llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+2026-11-30T05:20:40.430728561Z llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+2026-11-30T05:20:40.452035544Z llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-11-30T05:20:40.456932210Z llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-11-30T05:20:40.474911500Z llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-11-30T05:20:40.474942666Z llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+2026-11-30T05:20:40.474959909Z llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+2026-11-30T05:20:40.474961562Z llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+2026-11-30T05:20:40.474963045Z llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+2026-11-30T05:20:40.474964401Z llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+2026-11-30T05:20:40.474966413Z llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+2026-11-30T05:20:40.474967808Z llama_model_loader: - type  f32:  141 tensors
+2026-11-30T05:20:40.474969199Z llama_model_loader: - type q4_K:  169 tensors
+2026-11-30T05:20:40.474970467Z llama_model_loader: - type q6_K:   29 tensors
+2026-11-30T05:20:40.474971765Z print_info: file format = GGUF V3 (latest)
+2026-11-30T05:20:40.474972996Z print_info: file type   = Q4_K - Medium
+2026-11-30T05:20:40.474974237Z print_info: file size   = 4.36 GiB (4.91 BPW) 
+2026-11-30T05:20:40.641914053Z load: printing all EOG tokens:
+2026-11-30T05:20:40.641945843Z load:   - 151643 ('<|endoftext|>')
+2026-11-30T05:20:40.641948870Z load:   - 151645 ('<|im_end|>')
+2026-11-30T05:20:40.641950516Z load:   - 151662 ('<|fim_pad|>')
+2026-11-30T05:20:40.641951891Z load:   - 151663 ('<|repo_name|>')
+2026-11-30T05:20:40.641953330Z load:   - 151664 ('<|file_sep|>')
+2026-11-30T05:20:40.642472414Z load: special tokens cache size = 22
+2026-11-30T05:20:40.693056889Z load: token to piece cache size = 0.9310 MB
+2026-11-30T05:20:40.693090752Z print_info: arch             = qwen2
+2026-11-30T05:20:40.693093602Z print_info: vocab_only       = 0
+2026-11-30T05:20:40.693095682Z print_info: no_alloc         = 0
+2026-11-30T05:20:40.693098416Z print_info: n_ctx_train      = 32768
+2026-11-30T05:20:40.693099648Z print_info: n_embd           = 3584
+2026-11-30T05:20:40.693100839Z print_info: n_embd_inp       = 3584
+2026-11-30T05:20:40.693102018Z print_info: n_layer          = 28
+2026-11-30T05:20:40.693103254Z print_info: n_head           = 28
+2026-11-30T05:20:40.693104474Z print_info: n_head_kv        = 4
+2026-11-30T05:20:40.693105676Z print_info: n_rot            = 128
+2026-11-30T05:20:40.693106876Z print_info: n_swa            = 0
+2026-11-30T05:20:40.693108053Z print_info: is_swa_any       = 0
+2026-11-30T05:20:40.693109257Z print_info: n_embd_head_k    = 128
+2026-11-30T05:20:40.693110438Z print_info: n_embd_head_v    = 128
+2026-11-30T05:20:40.693111683Z print_info: n_gqa            = 7
+2026-11-30T05:20:40.693123946Z print_info: n_embd_k_gqa     = 512
+2026-11-30T05:20:40.693125335Z print_info: n_embd_v_gqa     = 512
+2026-11-30T05:20:40.693126531Z print_info: f_norm_eps       = 0.0e+00
+2026-11-30T05:20:40.693127785Z print_info: f_norm_rms_eps   = 1.0e-06
+2026-11-30T05:20:40.693129014Z print_info: f_clamp_kqv      = 0.0e+00
+2026-11-30T05:20:40.693130211Z print_info: f_max_alibi_bias = 0.0e+00
+2026-11-30T05:20:40.693131441Z print_info: f_logit_scale    = 0.0e+00
+2026-11-30T05:20:40.693132646Z print_info: f_attn_scale     = 0.0e+00
+2026-11-30T05:20:40.693133878Z print_info: n_ff             = 18944
+2026-11-30T05:20:40.693135132Z print_info: n_expert         = 0
+2026-11-30T05:20:40.693136312Z print_info: n_expert_used    = 0
+2026-11-30T05:20:40.693137494Z print_info: n_expert_groups  = 0
+2026-11-30T05:20:40.693139275Z print_info: n_group_used     = 0
+2026-11-30T05:20:40.693140495Z print_info: causal attn      = 1
+2026-11-30T05:20:40.693141670Z print_info: pooling type     = -1
+2026-11-30T05:20:40.693142951Z print_info: rope type        = 2
+2026-11-30T05:20:40.693144145Z print_info: rope scaling     = linear
+2026-11-30T05:20:40.693145391Z print_info: freq_base_train  = 1000000.0
+2026-11-30T05:20:40.693146582Z print_info: freq_scale_train = 1
+2026-11-30T05:20:40.693147753Z print_info: n_ctx_orig_yarn  = 32768
+2026-11-30T05:20:40.693148966Z print_info: rope_yarn_log_mul= 0.0000
+2026-11-30T05:20:40.693150158Z print_info: rope_finetuned   = unknown
+2026-11-30T05:20:40.693151369Z print_info: model type       = 7B
+2026-11-30T05:20:40.693152556Z print_info: model params     = 7.62 B
+2026-11-30T05:20:40.693153737Z print_info: general.name     = Qwen2.5 7B Instruct
+2026-11-30T05:20:40.693155018Z print_info: vocab type       = BPE
+2026-11-30T05:20:40.693156211Z print_info: n_vocab          = 152064
+2026-11-30T05:20:40.693157381Z print_info: n_merges         = 151387
+2026-11-30T05:20:40.693158578Z print_info: BOS token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.693160174Z print_info: EOS token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.693161596Z print_info: EOT token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.693162888Z print_info: PAD token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.693164176Z print_info: LF token         = 198 'Ċ'
+2026-11-30T05:20:40.693166076Z print_info: FIM PRE token    = 151659 '<|fim_prefix|>'
+2026-11-30T05:20:40.693167411Z print_info: FIM SUF token    = 151661 '<|fim_suffix|>'
+2026-11-30T05:20:40.693168690Z print_info: FIM MID token    = 151660 '<|fim_middle|>'
+2026-11-30T05:20:40.693170666Z print_info: FIM PAD token    = 151662 '<|fim_pad|>'
+2026-11-30T05:20:40.693173847Z print_info: FIM REP token    = 151663 '<|repo_name|>'
+2026-11-30T05:20:40.693175170Z print_info: FIM SEP token    = 151664 '<|file_sep|>'
+2026-11-30T05:20:40.693176476Z print_info: EOG token        = 151643 '<|endoftext|>'
+2026-11-30T05:20:40.693177783Z print_info: EOG token        = 151645 '<|im_end|>'
+2026-11-30T05:20:40.693179106Z print_info: EOG token        = 151662 '<|fim_pad|>'
+2026-11-30T05:20:40.693180427Z print_info: EOG token        = 151663 '<|repo_name|>'
+2026-11-30T05:20:40.693181688Z print_info: EOG token        = 151664 '<|file_sep|>'
+2026-11-30T05:20:40.693182977Z print_info: max token length = 256
+2026-11-30T05:20:40.694097238Z load_tensors: loading model tensors, this can take a while... (mmap = false)
+2026-11-30T05:20:44.884403236Z load_tensors: offloading 16 repeating layers to GPU
+2026-11-30T05:20:44.884454000Z load_tensors: offloaded 16/29 layers to GPU
+2026-11-30T05:20:44.884458421Z load_tensors:          CPU model buffer size =   292.36 MiB
+2026-11-30T05:20:44.884461201Z load_tensors:        CUDA0 model buffer size =  2154.82 MiB
+2026-11-30T05:20:44.884463671Z load_tensors:    CUDA_Host model buffer size =  2013.27 MiB
+2026-11-30T05:20:57.197126705Z llama_context: constructing llama_context
+2026-11-30T05:20:57.197426976Z llama_context: n_seq_max     = 1
+2026-11-30T05:20:57.197439528Z llama_context: n_ctx         = 16384
+2026-11-30T05:20:57.197442287Z llama_context: n_ctx_seq     = 16384
+2026-11-30T05:20:57.197444355Z llama_context: n_batch       = 64
+2026-11-30T05:20:57.197446285Z llama_context: n_ubatch      = 64
+2026-11-30T05:20:57.197448170Z llama_context: causal_attn   = 1
+2026-11-30T05:20:57.197450101Z llama_context: flash_attn    = auto
+2026-11-30T05:20:57.197452058Z llama_context: kv_unified    = false
+2026-11-30T05:20:57.197453962Z llama_context: freq_base     = 1000000.0
+2026-11-30T05:20:57.197455923Z llama_context: freq_scale    = 1
+2026-11-30T05:20:57.197457900Z llama_context: n_ctx_seq (16384) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+2026-11-30T05:20:57.198109356Z llama_context:        CPU  output buffer size =     0.59 MiB
+2026-11-30T05:20:57.199141974Z llama_kv_cache:        CPU KV buffer size =   384.00 MiB
+2026-11-30T05:20:57.657868693Z llama_kv_cache:      CUDA0 KV buffer size =   512.00 MiB
+2026-11-30T05:20:57.797368859Z llama_kv_cache: size =  896.00 MiB ( 16384 cells,  28 layers,  1/1 seqs), K (f16):  448.00 MiB, V (f16):  448.00 MiB
+2026-11-30T05:20:57.805308636Z llama_context: Flash Attention was auto, set to enabled
+2026-11-30T05:20:58.338706193Z llama_context:      CUDA0 compute buffer size =   464.36 MiB
+2026-11-30T05:20:58.338753629Z llama_context:  CUDA_Host compute buffer size =     4.88 MiB
+2026-11-30T05:20:58.338756675Z llama_context: graph nodes  = 959
+2026-11-30T05:20:58.338758375Z llama_context: graph splits = 172 (with bs=64), 3 (with bs=1)
+2026-11-30T05:20:58.410037001Z time=2026-11-30T05:20:58.407Z level=INFO source=server.go:1376 msg="llama runner started in 18.56 seconds"
+2026-11-30T05:20:58.414057001Z time=2026-11-30T05:20:58.412Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:20:58.418104562Z time=2026-11-30T05:20:58.417Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:20:58.419030145Z time=2026-11-30T05:20:58.418Z level=INFO source=server.go:1376 msg="llama runner started in 18.57 seconds"
+2026-11-30T05:21:22.228676987Z time=2026-11-30T05:21:22.227Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 33599"
+2026-11-30T05:21:25.109042998Z time=2026-11-30T05:21:25.108Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 35239"
+2026-11-30T05:21:25.372388958Z time=2026-11-30T05:21:25.371Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --port 36699"
+2026-11-30T05:21:26.234793411Z time=2026-11-30T05:21:26.234Z level=WARN source=server.go:207 msg="flash attention enabled but not supported by model"
+2026-11-30T05:21:26.235772594Z time=2026-11-30T05:21:26.235Z level=INFO source=server.go:429 msg="starting runner" cmd="/usr/bin/ollama runner --ollama-engine --model /root/.ollama/models/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 --port 37683"
+2026-11-30T05:21:26.236613501Z time=2026-11-30T05:21:26.236Z level=INFO source=sched.go:443 msg="system memory" total="6.0 GiB" free="3.8 GiB" free_swap="343.1 MiB"
+2026-11-30T05:21:26.236646223Z time=2026-11-30T05:21:26.236Z level=INFO source=server.go:746 msg="loading model" "model layers"=29 requested=0
+2026-11-30T05:21:26.255526033Z time=2026-11-30T05:21:26.254Z level=INFO source=runner.go:1405 msg="starting ollama engine"
+2026-11-30T05:21:26.261052357Z time=2026-11-30T05:21:26.260Z level=INFO source=runner.go:1440 msg="Server listening on 127.0.0.1:37683"
+2026-11-30T05:21:26.263190693Z time=2026-11-30T05:21:26.262Z level=INFO source=runner.go:1278 msg=load request="{Operation:fit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:21:26.292645912Z time=2026-11-30T05:21:26.292Z level=INFO source=ggml.go:136 msg="" architecture=qwen3 file_type=Q8_0 name="Qwen3 Embedding 0.6b" description="" num_tensors=310 num_key_values=37
+2026-11-30T05:21:26.298548613Z load_backend: loaded CPU backend from /usr/lib/ollama/libggml-cpu-alderlake.so
+2026-11-30T05:21:26.298775230Z time=2026-11-30T05:21:26.298Z level=INFO source=ggml.go:104 msg=system CPU.0.SSE3=1 CPU.0.SSSE3=1 CPU.0.AVX=1 CPU.0.AVX_VNNI=1 CPU.0.AVX2=1 CPU.0.F16C=1 CPU.0.FMA=1 CPU.0.BMI2=1 CPU.0.LLAMAFILE=1 CPU.1.LLAMAFILE=1 compiler=cgo(gcc)
+2026-11-30T05:21:26.322153347Z time=2026-11-30T05:21:26.321Z level=INFO source=runner.go:1278 msg=load request="{Operation:alloc LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:21:27.393835015Z time=2026-11-30T05:21:27.393Z level=INFO source=runner.go:1278 msg=load request="{Operation:commit LoraPath:[] Parallel:1 BatchSize:512 FlashAttention:Disabled KvSize:4096 KvCacheType: NumThreads:4 GPULayers:[] MultiUserCache:false ProjectorPath: MainGPU:0 UseMmap:false}"
+2026-11-30T05:21:27.394106509Z time=2026-11-30T05:21:27.393Z level=INFO source=device.go:245 msg="model weights" device=CPU size="761.2 MiB"
+2026-11-30T05:21:27.394120685Z time=2026-11-30T05:21:27.393Z level=INFO source=device.go:256 msg="kv cache" device=CPU size="448.0 MiB"
+2026-11-30T05:21:27.394122803Z time=2026-11-30T05:21:27.393Z level=INFO source=device.go:267 msg="compute graph" device=CPU size="140.0 MiB"
+2026-11-30T05:21:27.394124567Z time=2026-11-30T05:21:27.393Z level=INFO source=device.go:272 msg="total memory" size="1.3 GiB"
+2026-11-30T05:21:27.394126175Z time=2026-11-30T05:21:27.393Z level=INFO source=sched.go:517 msg="loaded runners" count=1
+2026-11-30T05:21:27.394127695Z time=2026-11-30T05:21:27.393Z level=INFO source=server.go:1338 msg="waiting for llama runner to start responding"
+2026-11-30T05:21:27.394129161Z time=2026-11-30T05:21:27.393Z level=INFO source=ggml.go:482 msg="offloading 0 repeating layers to GPU"
+2026-11-30T05:21:27.394130570Z time=2026-11-30T05:21:27.393Z level=INFO source=ggml.go:486 msg="offloading output layer to CPU"
+2026-11-30T05:21:27.394132033Z time=2026-11-30T05:21:27.393Z level=INFO source=ggml.go:494 msg="offloaded 0/29 layers to GPU"
+2026-11-30T05:21:27.394661354Z time=2026-11-30T05:21:27.394Z level=INFO source=server.go:1372 msg="waiting for server to become available" status="llm server loading model"
+2026-11-30T05:21:31.397901101Z time=2026-11-30T05:21:31.397Z level=INFO source=server.go:1376 msg="llama runner started in 5.16 seconds"
