@@ -69,6 +69,8 @@ flowchart LR
     B --> Q
 ```
 
+![Secure Legal RAG Archify 流程圖](docs/diagrams/secure-legal-rag-archify-workflow.svg)
+
 完整 [架構與資料流](docs/architecture/SYSTEM_ARCHITECTURE.md)、[威脅模型](docs/security/THREAT_MODEL.md)、[基線稽核](docs/security/SECURITY_AUDIT.md)、[控制與維運](docs/security/SECURITY_ARCHITECTURE.md)。
 
 ## 安全機制與技術取捨
