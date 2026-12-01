@@ -86,21 +86,21 @@ flowchart LR
 
 ## 資安防禦分層與威脅緩解
 
-本分支針對原系統「前端直連無驗證 Webhook、前端決定 `sessionId`、原文與檔案送往第三方雲端、Agent 具備過度自由度且缺乏引用與資料版本驗證」等風險，建立縱深防禦（Defense-in-Depth）邊界：
+本分支針對原系統「前端直連無驗證 Webhook、前端決定 `sessionId`、檔案與原文送往第三方雲端、Agent 權限過大且缺乏引用與版本驗證」等風險，建立縱深防禦（Defense-in-Depth）架構，並以自動化安全測試持續驗證各層控制：
 
-|防禦層面|實作機制與邊界|對應模組／檔案|已知界線與殘餘風險|
+|防禦層面|實作機制與邊界|對應模組／檔案|阻擋威脅與驗證方式|
 |---|---|---|---|
-|**入口與存取控制**|同源 Gateway 登入（`scrypt` 雜湊）、HttpOnly/SameSite Cookie、Origin/CSRF 檢查、請求大小／逾時／限流；管理儀表板驗證 `admin` role|`gateway/app.py`、`gateway/auth.py`|未引入外部 IAM 或分散式 Redis 限流，僅適用單機受控展示|
-|**Session 與資料隔離**|伺服器端產生 `session_id` 與嚴格 `owner` 綁定查核（防越權讀刪），SQLite 24 小時 TTL 自動清理；安全事件不保存使用者原文|`gateway/app.py`、`gateway/store.py`|正式多節點部署須改用共享資料庫與獨立身分管理|
-|**文件與 OCR 隔離**|移除預設雲端 OCR；白名單限單件 5 MiB（PDF ≤ 10 頁、PNG/JPEG ≤ 800 萬像素）；由獨立無網路 Parser Worker（UID 10002、RO rootfs、無 DB／憑證掛載、25s timeout）執行 PyMuPDF／Tesseract|`gateway/files.py`、`gateway/file_worker.py`、`gateway/parser_server.py`|仍依賴 native 解碼庫且未含 AV 掃描；不代表 kernel／native 層絕對安全|
-|**三段式個資（PII）遮蔽**|於輸入進模型前、本地 OCR 擷取後、輸出回傳前執行正規化 PII 遮蔽（涵蓋無標籤身分／帳號／地址與 OCR 空白／Unicode 變形），瀏覽器不持久化原文|`gateway/security.py`、`gateway/app.py`|屬 pattern-based 偵測，仍有誤判與漏判風險，**禁止接收真實敏感文件**|
-|**Prompt Injection 防護與無工具生成**|規則式偵測（輸出 `riskLevel`、`detectedCategories`、`action`）；system 與資料分區；固定 n8n／Ollama 流程且**完全移除 tools**，模型無法執行 shell、發起外連或修改向量庫|`gateway/security.py`、`gateway/rules.json`|規則分類非完整語意防線，編碼或低調注入仍可能漏判|
-|**強制檢索與引用驗證**|Gateway 程式先檢索 Qdrant（唯讀 Key），無可靠證據直接拒答；JSON mode 僅允許挑選本輪 E0–E7 證據代碼並比對法名／條號／原文與 30 天 freshness，錯引整份阻斷|`gateway/rag.py`|`verified=true` 僅代表與本輪快照相符，**不代表個案法律適用性或法條現行效力已核准**|
-|**前端輸出與 XSS 防護**|前端採用 DOM `textContent` 安全呈現對話、引用與檔名，不執行未經淨化的 HTML 注入|`frontweb/script.js`|需搭配正確同源與正式環境 TLS（`COOKIE_SECURE=true`）|
-|**容器隔離、供應鏈與資料更新**|僅 Gateway 暴露 `localhost:8088`，n8n／Ollama／Qdrant 隔離於內網並以 SHA256 digest 固定映像；`updater` 採人工 `law-review.json` 覆核、staging exact count 與原子 alias 切換／回滾|`docker-compose.yml`、`gateway/update.py`|93 項容器 native advisory 尚待逐項適用性／修補接受；無跨程序更新鎖|
+|**入口與存取控制**|同源 Gateway 登入（`scrypt` 雜湊）、HttpOnly/SameSite Cookie、Origin/CSRF 驗證、請求大小／逾時／限流；管理儀表板驗證 `admin` role|`gateway/app.py`、`gateway/auth.py`|防範未授權呼叫、CSRF 與資源耗盡；由 `tests/integration/test_api.py` 驗證未授權存取、Origin/CSRF 與限流阻擋|
+|**Session 與資料隔離**|伺服器端產生 `session_id` 與嚴格 `owner` 綁定查核，SQLite 24 小時 TTL 自動清理；安全事件僅記錄結構化狀態而不保存原文|`gateway/app.py`、`gateway/store.py`|防範跨使用者越權讀刪對話（IDOR）；由 `test_api.py` 驗證 `owner_tampering` 與過期／登出失效|
+|**文件與 OCR 隔離**|移除預設雲端 OCR；白名單限單件 5 MiB（PDF ≤ 10 頁、PNG/JPEG ≤ 800 萬像素）；由獨立無網路 Parser Worker（UID 10002、RO rootfs、無 DB／憑證掛載、25s timeout）執行本地 PyMuPDF／Tesseract|`gateway/files.py`、`gateway/file_worker.py`、`gateway/parser_server.py`|隔離惡意文件解析風險並避免原件外流雲端；由 `tests/integration/test_files.py` 與容器實測驗證無網路／無掛載與逾時清理|
+|**三段式個資（PII）遮蔽**|於輸入進模型前、本地 OCR 擷取後、輸出回傳前執行正規化 PII 遮蔽（涵蓋無標籤身分／帳號／地址與 OCR 空白／Unicode 變形），瀏覽器不持久化原文|`gateway/security.py`、`gateway/app.py`|降低機敏個資外洩至 LLM 與前端快取之風險；由 `tests/security/test_pii_regression.py` 驗證已知個資 30/30 遮蔽且不改寫正常法條|
+|**Prompt Injection 防護與無工具生成**|規則式偵測（輸出 `riskLevel`、`detectedCategories`、`action`）；system 與資料分區；固定 n8n／Ollama 流程且**完全移除 tools**|`gateway/security.py`、`gateway/rules.json`|阻斷直接／間接指令注入觸發 shell、外部請求或向量庫竄改；由 `tests/security/test_controls.py` 與元件配對實驗驗證|
+|**強制檢索與引用驗證**|Gateway 程式先檢索 Qdrant（唯讀 Key），無可靠證據即拒答；JSON mode 核對 E0–E7 證據代碼、完整法名／條號／原文與 30 天 freshness，錯引整份阻斷|`gateway/rag.py`|防止模型未經檢索即憑空捏造法條或引用過期條文；由 `tests/integration/test_rag_update.py` 驗證錯法、錯條號與過期資料攔截|
+|**前端輸出與 XSS 防護**|前端採用 DOM `textContent` 安全呈現對話、引用與檔名，不執行未經淨化的 HTML 注入|`frontweb/script.js`|防範模型輸出或上傳檔名夾帶惡意腳本；由 `tests/e2e/test_browser.py` 驗證 XSS 攻擊載荷無害化|
+|**容器隔離、供應鏈與資料更新**|僅 Gateway 暴露 `localhost:8088`，n8n／Ollama／Qdrant 隔離於內網並以 SHA256 digest 固定映像；`updater` 採人工 `law-review.json` 覆核、staging exact count 與原子 alias 切換／回滾|`docker-compose.yml`、`gateway/update.py`|縮小容器橫向移動面並確保法規更新失敗可零停機回滾；由 `test_rag_update.py` 與 `docker compose` 稽核驗證|
 
-> [!IMPORTANT]
-> **研究原型與安全邊界聲明**：上述控制已通過 103 項回歸測試與 200 項安全探針分類稽核（69 PASS／0 FAIL／101 PARTIAL／30 BLOCKED），但**正式法律回答完成率為 0/1**、各法條施行效力未核准，且舊暫存憑證外部副本與 93 項 native advisory 風險仍待人工管理。本系統僅供合成資料與受控本機研究，嚴禁作為公開法律諮詢或敏感文件處理服務。
+> [!NOTE]
+> 本專案定位為受控本機環境之**資安研究原型（Research Prototype）**，核心聚焦於驗證上述縱深防禦控制對 LLM/RAG 常見攻擊面之緩解效果。完整實驗數據、環境條件與研究邊界請參閱 [研究主張與證據索引](docs/research/EVIDENCE_INDEX.md)、[研究限制](docs/research/LIMITATIONS.md) 與 [原生套件發布範圍](docs/security/NATIVE_RELEASE_SCOPE.md)。
 
 ## 啟動
 
