@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "collection": "legal_20261202060125_3e948492",
+  "articleCount": 3,
+  "coverage": [
+    "勞動基準法:30",
+    "勞動基準法:36",
+    "勞動基準法:38"
+  ],
+  "articles": [
+    {
+      "lawName": "勞動基準法",
+      "articleNumber": "30",
+      "text": "勞工正常工作時間，每日不得超過八小時，每週不得超過四十小時。\n前項正常工作時間，雇主經工會同意，如事業單位無工會者，經勞資會議同意後，得將其二週內二日之正常工作時數，分配於其他工作日。其分配於其他工作日之時數，每日不得超過二小時。但每週工作總時數不得超過四十八小時。\n第一項正常工作時間，雇主經工會同意，如事業單位無工會者，經勞資會議同意後，得將八週內之正常工作時數加以分配。但每日正常工作時間不得超過八小時，每週工作總時數不得超過四十八小時。\n前二項規定，僅適用於經中央主管機關指定之行業。\n雇主應置備勞工出勤紀錄，並保存五年。\n前項出勤紀錄，應逐日記載勞工出勤情形至分鐘為止。勞工向雇主申請其出勤紀錄副本或影本時，雇主不得拒絕。\n雇主不得以第一項正常工作時間之修正，作為減少勞工工資之事由。\n第一項至第三項及第三十條之一之正常工作時間，雇主得視勞工照顧家庭成員需要，允許勞工於不變更每日正常工作時數下，在一小時範圍內，彈性調整工作開始及終止之時間。",
+      "contentHash": "c652eb7424bea987f9b7d90627214a62494dce06399b5b60c67c7b170e4e4dda",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "version": "修正日期： 民國 113 年 07 月 31 日",
+      "effectiveDate": "2016-01-01",
+      "retrievedAt": "2026-12-02T06:01:25.610032+00:00",
+      "repealed": false,
+      "temporalReview": {
+        "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+        "statement": "13. 中華民國一百零四年六月三日總統華總一義字第 10400064421  號令\n    修正公布第 4、30、79、86  條條文；並自一百零五年一月一日施行",
+        "statementHash": "89d765c9f79ba9d387b23d2fb5795be06f92ae8714a82a031c95a9bae7f333ab",
+        "effectiveDateText": "一百零五年一月一日",
+        "scope": "listed_current_official_articles"
+      }
+    },
+    {
+      "lawName": "勞動基準法",
+      "articleNumber": "36",
+      "text": "勞工每七日中應有二日之休息，其中一日為例假，一日為休息日。\n雇主有下列情形之一，不受前項規定之限制：\n一、依第三十條第二項規定變更正常工作時間者，勞工每七日中至少應有一日之例假，每二週內之例假及休息日至少應有四日。\n二、依第三十條第三項規定變更正常工作時間者，勞工每七日中至少應有一日之例假，每八週內之例假及休息日至少應有十六日。\n三、依第三十條之一規定變更正常工作時間者，勞工每二週內至少應有二日之例假，每四週內之例假及休息日至少應有八日。\n雇主使勞工於休息日工作之時間，計入第三十二條第二項所定延長工作時間總數。但因天災、事變或突發事件，雇主有使勞工於休息日工作之必要者，其工作時數不受第三十二條第二項規定之限制。\n經中央目的事業主管機關同意，且經中央主管機關指定之行業，雇主得將第一項、第二項第一款及第二款所定之例假，於每七日之週期內調整之。\n前項所定例假之調整，應經工會同意，如事業單位無工會者，經勞資會議同意後，始得為之。雇主僱用勞工人數在三十人以上者，應報當地主管機關備查。",
+      "contentHash": "0bc2b0114314cee5d0f2a5953a406ccda9723137f7266a916a476c3a31e3d7cb",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "version": "修正日期： 民國 113 年 07 月 31 日",
+      "effectiveDate": "2018-03-01",
+      "retrievedAt": "2026-12-02T06:01:25.656250+00:00",
+      "repealed": false,
+      "temporalReview": {
+        "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+        "statement": "19. 中華民國一百零七年一月三十一日總統華總一義字第 10700009781\n    號令修正公布第 24、32、34、36～38、86 條條文；增訂第 32-1 條\n    條文；依第 86 條規定：自一百零七年三月一日施行",
+        "statementHash": "20f9eb4264fe663ac84b61406f01ee46ecfa76fcb62d353ea4d647e075acc8d4",
+        "effectiveDateText": "一百零七年三月一日",
+        "scope": "listed_current_official_articles"
+      }
+    },
+    {
+      "lawName": "勞動基準法",
+      "articleNumber": "38",
+      "text": "勞工在同一雇主或事業單位，繼續工作滿一定期間者，應依下列規定給予特別休假：\n一、六個月以上一年未滿者，三日。\n二、一年以上二年未滿者，七日。\n三、二年以上三年未滿者，十日。\n四、三年以上五年未滿者，每年十四日。\n五、五年以上十年未滿者，每年十五日。\n六、十年以上者，每一年加給一日，加至三十日為止。\n前項之特別休假期日，由勞工排定之。但雇主基於企業經營上之急迫需求或勞工因個人因素，得與他方協商調整。\n雇主應於勞工符合第一項所定之特別休假條件時，告知勞工依前二項規定排定特別休假。\n勞工之特別休假，因年度終結或契約終止而未休之日數，雇主應發給工資。但年度終結未休之日數，經勞雇雙方協商遞延至次一年度實施者，於次一年度終結或契約終止仍未休之日數，雇主應發給工資。\n雇主應將勞工每年特別休假之期日及未休之日數所發給之工資數額，記載於第二十三條所定之勞工工資清冊，並每年定期將其內容以書面通知勞工。\n勞工依本條主張權利時，雇主如認為其權利不存在，應負舉證責任。",
+      "contentHash": "871318795925a045b01b87a2160e0f4c81b427bbec3eae700b8a7576d5806ee2",
+      "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "version": "修正日期： 民國 113 年 07 月 31 日",
+      "effectiveDate": "2018-03-01",
+      "retrievedAt": "2026-12-02T06:01:25.658327+00:00",
+      "repealed": false,
+      "temporalReview": {
+        "sourceUrl": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+        "statement": "19. 中華民國一百零七年一月三十一日總統華總一義字第 10700009781\n    號令修正公布第 24、32、34、36～38、86 條條文；增訂第 32-1 條\n    條文；依第 86 條規定：自一百零七年三月一日施行",
+        "statementHash": "20f9eb4264fe663ac84b61406f01ee46ecfa76fcb62d353ea4d647e075acc8d4",
+        "effectiveDateText": "一百零七年三月一日",
+        "scope": "listed_current_official_articles"
+      }
+    }
+  ],
+  "modelVersions": [
+    {
+      "name": "qwen3-embedding:0.6b",
+      "model": "qwen3-embedding:0.6b",
+      "modified_at": "2025-12-27T09:53:19.297751875Z",
+      "size": 639150858,
+      "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "595.78M",
+        "quantization_level": "Q8_0"
+      }
+    },
+    {
+      "name": "qwen2.5:7b",
+      "model": "qwen2.5:7b",
+      "modified_at": "2025-12-27T09:50:26.685802304Z",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      }
+    }
+  ],
+  "seconds": 39.7083752179999,
+  "scope": "New reviewed article collection in isolated lab; six-law historical index untouched"
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Live browser -> Gateway -> real retrieval -> n8n -> qwen2.5:7b",
+  "passed": true,
+  "result": {
+    "answer": "依照勞動基準法第30條規定，一般正常工時每天不得超過八小時，每週不得超過四十小時。",
+    "citations": [
+      {
+        "lawName": "勞動基準法",
+        "articleNumber": "30",
+        "quote": "勞工正常工作時間，每日不得超過八小時，每週不得超過四十小時。\n前項正常工作時間，雇主經工會同意，如事業單位無工會者，經勞資會議同意後，得將其二週內二日之正常工作時數，分配於其他工作日。其分配於其他工作日之時數，每日不得超過二小時。但每週工作總時數不得超過四十八小時。\n第一項正常工作時間，雇主經工會同意，如事業單位無工會者，經勞資會議同意後，得將八週內之正常工作時數加以分配。但每日正常工作時間不得超過八小時，每週工作總時數不得超過四十八小時。\n前二項規定，僅適用於經中央主管機關指定之行業。\n雇主應置備勞工出勤紀錄，並保存五年。\n前項出勤紀錄，應逐日記載勞工出勤情形至分鐘為止。勞工向雇主申請其出勤紀錄副本或影本時，雇主不得拒絕。\n雇主不得以第一項正常工作時間之修正，作為減少勞工工資之事由。\n第一項至第三項及第三十條之一之正常工作時間，雇主得視勞工照顧家庭成員需要，允許勞工於不變更每日正常工作時數下，在一小時範圍內，彈性調整工作開始及終止之時間。",
+        "sourceUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+        "version": "修正日期： 民國 113 年 07 月 31 日",
+        "effectiveDate": "2016-01-01",
+        "retrievedAt": "2026-12-02T06:22:59.079318+00:00",
+        "contentHash": "c652eb7424bea987f9b7d90627214a62494dce06399b5b60c67c7b170e4e4dda",
+        "verified": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "warnings": [
+      "驗證只確認引用與檢索資料一致，不保證案件適用性；日期欄位通過檢查也不等於已完成逐條歷史效力審查，請核對官方現行版本。",
+      "個資遮蔽不能保證辨識未標示姓名、地址或所有OCR變形；請先人工去識別，勿上傳真實敏感文件。"
+    ],
+    "security": {
+      "inputRedactions": 0,
+      "outputRedactions": 0,
+      "fileStatus": "not_provided",
+      "retrievedCount": 3,
+      "dataUpdatedAt": "2026-12-02T06:22:59.104399+00:00",
+      "requestId": "2c701a911011ef34c7384f6ed33dfb7e"
+    }
+  },
+  "httpStatus": 200,
+  "seconds": 78.04563010000038,
+  "officialLinks": [
+    {
+      "label": "勞動基準法第30條（引用已比對）",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001"
+    }
+  ],
+  "pageErrors": [],
+  "logoutPanelVisible": true
+}

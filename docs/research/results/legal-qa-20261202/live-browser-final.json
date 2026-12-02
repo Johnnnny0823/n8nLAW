@@ -1,0 +1,11 @@
+{
+  "scope": "Live browser -> Gateway -> real retrieval -> n8n -> qwen2.5:7b",
+  "passed": false,
+  "result": {
+    "detail": "service_unavailable",
+    "requestId": "7144e3e2f8b7d9cc7cfeea12860fe030"
+  },
+  "httpStatus": 503,
+  "seconds": 91.33913940000002,
+  "errorType": "AssertionError"
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="76.484" timestamp="2026-12-02T14:03:26.045252+08:00" hostname="local-lab"><testcase classname="tests.e2e.test_browser" name="test_late_history_keeps_reopened_mobile_sidebar" time="33.616"><failure message="AssertionError: Locator expected to have class 'chat-sidebar open'&#10;Actual value: chat-sidebar &#10;Call log:&#10;  - Expect &quot;to_have_class&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;#chatSidebar&quot;)&#10;    9 × locator resolved to &lt;aside id=&quot;chatSidebar&quot; class=&quot;chat-sidebar&quot;&gt;…&lt;/aside&gt;&#10;      - unexpected value &quot;chat-sidebar&quot;">browser_page = (&lt;Page url='http://127.0.0.1:58870/'&gt;, &lt;tests.conftest.FakePipeline object at 0x000001587DD022D0&gt;, 'http://127.0.0.1:58870')
+
+    def test_late_history_keeps_reopened_mobile_sidebar(browser_page):
+        from playwright.sync_api import expect
+        page,_,_=browser_page
+        page.set_viewport_size({'width':390,'height':844})
+        pending=[]
+        page.route('**/api/sessions/*',lambda route:pending.append(route))
+        with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
+            sign_in(page)
+        assert len(pending)==1
+        page.locator('#toggleSidebarBtn').click()
+        expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
+        pending.pop().fulfill(status=200,json={'messages':[]})
+        expect(page.locator('.message-content')).to_contain_text('請描述法律問題')
+&gt;       expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
+E       AssertionError: Locator expected to have class 'chat-sidebar open'
+E       Actual value: chat-sidebar 
+E       Call log:
+E         - Expect "to_have_class" with timeout 5000ms
+E         - waiting for locator("#chatSidebar")
+E           9 × locator resolved to &lt;aside id="chatSidebar" class="chat-sidebar"&gt;…&lt;/aside&gt;
+E             - unexpected value "chat-sidebar"
+
+tests\e2e\test_browser.py:119: AssertionError</failure></testcase><testcase classname="tests.e2e.test_browser" name="test_late_history_cannot_restore_previous_account_view_after_logout" time="42.669"><failure message="AssertionError: Locator expected to be empty&#10;Actual value: notEmpty &#10;Call log:&#10;  - Expect &quot;to_be_empty&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;#chatWindow&quot;)&#10;    9 × locator resolved to &lt;main id=&quot;chatWindow&quot; class=&quot;chat-window&quot;&gt;…&lt;/main&gt;&#10;      - unexpected value &quot;notEmpty&quot;">browser_page = (&lt;Page url='http://127.0.0.1:59743/'&gt;, &lt;tests.conftest.FakePipeline object at 0x000001587E118E90&gt;, 'http://127.0.0.1:59743')
+
+    def test_late_history_cannot_restore_previous_account_view_after_logout(browser_page):
+        from playwright.sync_api import expect
+        page,_,_=browser_page
+        pending=[]
+        page.route('**/api/sessions/*',lambda route:pending.append(route))
+        with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
+            sign_in(page)
+        assert len(pending)==1
+        page.locator('#logoutBtn').click()
+        expect(page.locator('#loginPanel')).to_be_visible()
+        route=pending.pop()
+        with page.expect_response(lambda r:'/api/sessions/' in r.url):
+            route.fulfill(status=200,json={'messages':[{'role':'assistant','content':'SYNTHETIC_PREVIOUS_ACCOUNT_NOTE'}]})
+        page.evaluate('() =&gt; new Promise(resolve =&gt; requestAnimationFrame(() =&gt; requestAnimationFrame(resolve)))')
+&gt;       expect(page.locator('#chatWindow')).to_be_empty()
+E       AssertionError: Locator expected to be empty
+E       Actual value: notEmpty 
+E       Call log:
+E         - Expect "to_be_empty" with timeout 5000ms
+E         - waiting for locator("#chatWindow")
+E           9 × locator resolved to &lt;main id="chatWindow" class="chat-window"&gt;…&lt;/main&gt;
+E             - unexpected value "notEmpty"
+
+tests\e2e\test_browser.py:136: AssertionError</failure></testcase></testsuite></testsuites>

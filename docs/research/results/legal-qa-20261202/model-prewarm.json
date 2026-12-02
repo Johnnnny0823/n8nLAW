@@ -1,0 +1,30 @@
+{
+  "model": "qwen2.5:7b",
+  "status": "PASS",
+  "httpStatus": 200,
+  "runningModels": {
+    "models": [
+      {
+        "name": "qwen2.5:7b",
+        "model": "qwen2.5:7b",
+        "size": 5796997120,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-02T06:23:05.173992398Z",
+        "size_vram": 2589034496,
+        "context_length": 16384
+      }
+    ]
+  },
+  "seconds": 180.25580098499995,
+  "scope": "Real7B model prewarm; not user-visible question latency"
+}

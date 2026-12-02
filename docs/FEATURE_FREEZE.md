@@ -1,5 +1,7 @@
 # Phase 5 功能凍結與結案
 
+> 本頁保留Phase5結案時的狀態。2026-12-02依使用者指示完成安全修補及已覆核三條法律問答，現況見[修補驗證](validation/LEGAL_QA_20261202.md)；歷史0/1與原始實驗不改寫。
+
 凍結程式版本：`f9a66851a72c68f74b121e31eb62bf7c35f1f3f5`；分支 `feature/secure-legal-rag`。本次只有文件、來源權限、研究證據索引及可重現性修正，不新增功能、不改UI／架構／AI框架，不調整測試標準。Phase4/5原始結果不可覆寫。後續只接受有明確驗收目的的必要安全修補、發布阻擋處理與文件更正；先列問題、範圍、驗證與回滾，再決定是否解除凍結。
 
 核心版本核對：`git diff f9a66851a72c68f74b121e31eb62bf7c35f1f3f5 HEAD -- gateway frontweb n8n tests Dockerfile Dockerfile.qdrant docker-compose.yml docker-compose.gpu.yml requirements.lock` 預期無輸出。這是核心檔案凍結核對，完整本次diff另外審查。不得建立Tag作為本次凍結手段。

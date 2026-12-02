@@ -6,16 +6,21 @@ document.addEventListener('DOMContentLoaded', () => {
     let selected = null;
     let sessions = [];
     let busy = false;
+    let authEpoch = 0;
+    let loadVersion = 0;
     // Remove legacy sensitive browser persistence. Current history is owner-checked by the server.
     localStorage.removeItem('chatSessions');
     localStorage.removeItem('lastActiveSessionId');
 
     async function api(path, options = {}) {
+        const epoch = authEpoch;
         const headers = { 'X-Requested-With': 'legal-ui', ...options.headers };
         if (options.body && !(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
         const response = await fetch(path, { ...options, headers, credentials: 'same-origin', signal: AbortSignal.timeout(115000) });
+        if (epoch !== authEpoch) throw new Error('stale_request');
         if (response.status === 401) $('loginPanel').hidden = false;
         const result = await response.json();
+        if (epoch !== authEpoch) throw new Error('stale_request');
         if (!response.ok) throw new Error(result.detail || 'request_failed');
         return result;
     }
@@ -68,12 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function load(id) {
         if (busy) return;
+        const version = ++loadVersion;
+        // Close on selection, not after a delayed response that could undo a later menu action.
+        $('chatSidebar').classList.remove('open');
         const data = await api(`/api/sessions/${id}`);
+        if (version !== loadVersion) return;
         sessionId = id;
         chat.replaceChildren();
         for (const m of data.messages) message(m.content, m.role === 'user' ? 'user' : 'ai');
-        if (!data.messages.length) message('請描述法律問題。避免輸入真實個資；引用僅比對存在性、原文及來源版本資料。逐條施行日期與歷史效力尚未核准，不保證適用個案；證據不足時停止回答。');
-        $('chatSidebar').classList.remove('open');
+        if (!data.messages.length) message('請描述法律問題。系統依已覆核的法條檢索，並核對引用原文、來源版本與施行日期；可回答範圍以目前載入的資料為準。');
         renderSessions();
     }
 
@@ -93,12 +101,14 @@ document.addEventListener('DOMContentLoaded', () => {
         context_too_large: '問題、文件與法條合計超出模型處理上限，請改用較短的去識別文件或問題。'
     };
     function showError(e) {
+        if (e.message === 'stale_request') return;
         $('securityStatus').textContent = errors[e.message] || '請求失敗，請檢查登入、格式與服務狀態。';
     }
 
     async function send() {
         if (busy || (!$('userInput').value.trim() && !selected)) return;
         if (!sessionId) { showError(new Error('authentication_required')); return; }
+        const epoch = authEpoch;
         busy = true;
         $('sendBtn').disabled = true;
         $('securityStatus').textContent = '檢查輸入、文件與檢索證據中…';
@@ -133,12 +143,15 @@ document.addEventListener('DOMContentLoaded', () => {
             $('securityStatus').textContent = `狀態：${data.verificationStatus}；輸入遮蔽 ${s.inputRedactions || 0}；文件：${s.fileStatus || '未處理'}；資料擷取：${s.dataUpdatedAt || '無'}。 ${(data.warnings || []).join(' ')}`;
             selected = null;
             $('filePreviewArea').replaceChildren();
-        } catch (e) { localMessage.textContent = '問題未完成處理。'; showError(e); }
-        finally { busy = false; $('sendBtn').disabled = false; }
+        } catch (e) {
+            if (epoch === authEpoch) { localMessage.textContent = '問題未完成處理。'; showError(e); }
+        }
+        finally { if (epoch === authEpoch) { busy = false; $('sendBtn').disabled = false; } }
     }
 
     $('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
+        authEpoch++;
         try {
             const data = await api('/api/login', { method: 'POST', body: JSON.stringify({ username: $('username').value, password: $('password').value }) });
             $('password').value = '';
@@ -151,7 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) { showError(error); }
     });
     $('logoutBtn').addEventListener('click', async () => {
-        if (busy) return;
+        authEpoch++;
+        busy = false;
+        $('sendBtn').disabled = false;
         try { await api('/api/logout', { method: 'POST' }); } catch (e) { showError(e); }
         sessionId = null;
         sessions = [];
@@ -232,5 +247,5 @@ document.addEventListener('DOMContentLoaded', () => {
         $('adminBtn').hidden = data.role !== 'admin';
         await refresh();
         if (sessions.length) await load(sessions[0].id); else await newChat();
-    }).catch(() => { $('loginPanel').hidden = false; });
+    }).catch(error => { if (error.message !== 'stale_request') $('loginPanel').hidden = false; });
 });

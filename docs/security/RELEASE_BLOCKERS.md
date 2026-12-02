@@ -1,5 +1,7 @@
 # Release blockers — Phase 5
 
+2026-12-02 update: reviewed Labor Standards Act articles30/36/38 now support three real7B API answers; full136 regressions pass, plus five browser regressions. Cold/load failures remain recorded. These are new scoped acceptance cases, not reclassification of the original200 probes. See [current validation](../validation/LEGAL_QA_20261202.md). All prior per-case evidence below is preserved.
+
 Original evidence links refer to `docs/research/results/phase4/`; Phase5 results are separate. Every original non-PASS entry remains listed. PASS applies only to its stated scope; Alpha source approval is pending user confirmation. Native exploitation is unconfirmed.
 
 |ID|Problem / original evidence|Root cause / risk|Repair / verification|Release impact / repaired status|

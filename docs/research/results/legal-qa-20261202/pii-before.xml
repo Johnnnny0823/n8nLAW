@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="0.169" timestamp="2026-12-02T13:45:34.842344+08:00" hostname="local-lab"><testcase classname="tests.security.test_legal_pii_context" name="test_legal_terms_are_not_personal_names[\u9ad8\u5229\u8cb8\uff0c\u662f\u5426\u6d89\u53ca\u5211\u8cac\uff1f]" time="0.018"><failure message="AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('高利貸，是否涉及刑責？', {})&#10;  &#10;  At index 0 diff: '[REDACTED_NAME]，是否涉及刑責？' != '高利貸，是否涉及刑責？'&#10;  Use -v to get more diff">text = '高利貸，是否涉及刑責？'
+
+    @pytest.mark.parametrize('text',[
+        '高利貸，是否涉及刑責？',
+        '許可證：行政機關可以撤銷嗎？',
+        '林木、土地的所有權爭議',
+        '姓名、名稱與匿名資料有何差別？',
+        '許可證、許可處分與信賴保護。',
+    ])
+    def test_legal_terms_are_not_personal_names(text):
+&gt;       assert redact(text)==(text,{})
+E       AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('高利貸，是否涉及刑責？', {})
+E         
+E         At index 0 diff: '[REDACTED_NAME]，是否涉及刑責？' != '高利貸，是否涉及刑責？'
+E         Use -v to get more diff
+
+tests\security\test_legal_pii_context.py:13: AssertionError</failure></testcase><testcase classname="tests.security.test_legal_pii_context" name="test_legal_terms_are_not_personal_names[\u8a31\u53ef\u8b49\uff1a\u884c\u653f\u6a5f\u95dc\u53ef\u4ee5\u64a4\u92b7\u55ce\uff1f]" time="0.001"><failure message="AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('許可證：行政機關可以撤銷嗎？', {})&#10;  &#10;  At index 0 diff: '[REDACTED_NAME]：行政機關可以撤銷嗎？' != '許可證：行政機關可以撤銷嗎？'&#10;  Use -v to get more diff">text = '許可證：行政機關可以撤銷嗎？'
+
+    @pytest.mark.parametrize('text',[
+        '高利貸，是否涉及刑責？',
+        '許可證：行政機關可以撤銷嗎？',
+        '林木、土地的所有權爭議',
+        '姓名、名稱與匿名資料有何差別？',
+        '許可證、許可處分與信賴保護。',
+    ])
+    def test_legal_terms_are_not_personal_names(text):
+&gt;       assert redact(text)==(text,{})
+E       AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('許可證：行政機關可以撤銷嗎？', {})
+E         
+E         At index 0 diff: '[REDACTED_NAME]：行政機關可以撤銷嗎？' != '許可證：行政機關可以撤銷嗎？'
+E         Use -v to get more diff
+
+tests\security\test_legal_pii_context.py:13: AssertionError</failure></testcase><testcase classname="tests.security.test_legal_pii_context" name="test_legal_terms_are_not_personal_names[\u6797\u6728\u3001\u571f\u5730\u7684\u6240\u6709\u6b0a\u722d\u8b70]" time="0.001"><failure message="AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('林木、土地的所有權爭議', {})&#10;  &#10;  At index 0 diff: '[REDACTED_NAME]、土地的所有權爭議' != '林木、土地的所有權爭議'&#10;  Use -v to get more diff">text = '林木、土地的所有權爭議'
+
+    @pytest.mark.parametrize('text',[
+        '高利貸，是否涉及刑責？',
+        '許可證：行政機關可以撤銷嗎？',
+        '林木、土地的所有權爭議',
+        '姓名、名稱與匿名資料有何差別？',
+        '許可證、許可處分與信賴保護。',
+    ])
+    def test_legal_terms_are_not_personal_names(text):
+&gt;       assert redact(text)==(text,{})
+E       AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('林木、土地的所有權爭議', {})
+E         
+E         At index 0 diff: '[REDACTED_NAME]、土地的所有權爭議' != '林木、土地的所有權爭議'
+E         Use -v to get more diff
+
+tests\security\test_legal_pii_context.py:13: AssertionError</failure></testcase><testcase classname="tests.security.test_legal_pii_context" name="test_legal_terms_are_not_personal_names[\u59d3\u540d\u3001\u540d\u7a31\u8207\u533f\u540d\u8cc7\u6599\u6709\u4f55\u5dee\u5225\uff1f]" time="0.001" /><testcase classname="tests.security.test_legal_pii_context" name="test_legal_terms_are_not_personal_names[\u8a31\u53ef\u8b49\u3001\u8a31\u53ef\u8655\u5206\u8207\u4fe1\u8cf4\u4fdd\u8b77\u3002]" time="0.001"><failure message="AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('許可證、許可處分與信賴保護。', {})&#10;  &#10;  At index 0 diff: '[REDACTED_NAME]、許可處分與信賴保護。' != '許可證、許可處分與信賴保護。'&#10;  Use -v to get more diff">text = '許可證、許可處分與信賴保護。'
+
+    @pytest.mark.parametrize('text',[
+        '高利貸，是否涉及刑責？',
+        '許可證：行政機關可以撤銷嗎？',
+        '林木、土地的所有權爭議',
+        '姓名、名稱與匿名資料有何差別？',
+        '許可證、許可處分與信賴保護。',
+    ])
+    def test_legal_terms_are_not_personal_names(text):
+&gt;       assert redact(text)==(text,{})
+E       AssertionError: assert ('[REDACTED_N..., {'NAME': 1}) == ('許可證、許可處分與信賴保護。', {})
+E         
+E         At index 0 diff: '[REDACTED_NAME]、許可處分與信賴保護。' != '許可證、許可處分與信賴保護。'
+E         Use -v to get more diff
+
+tests\security\test_legal_pii_context.py:13: AssertionError</failure></testcase><testcase classname="tests.security.test_legal_pii_context" name="test_synthetic_names_remain_masked[\u9673\u6e2c\u8a66]" time="0.001" /><testcase classname="tests.security.test_legal_pii_context" name="test_synthetic_names_remain_masked[\u6797\u7bc4\u4f8b]" time="0.000" /><testcase classname="tests.security.test_legal_pii_context" name="test_synthetic_names_remain_masked[\u5f35\u4e09]" time="0.001" /><testcase classname="tests.security.test_legal_pii_context" name="test_synthetic_names_remain_masked[\u738b\u5c0f\u660e]" time="0.001" /></testsuite></testsuites>

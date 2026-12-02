@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "lawName": "勞動基準法",
+  "version": "修正日期： 民國 113 年 07 月 31 日",
+  "reviewedAt": "2026-12-02",
+  "scope": "Current official text of articles30,36,38; explicit dates from law history, not case-specific legal applicability",
+  "articles": [
+    {
+      "articleNumber": "30",
+      "contentHash": "c652eb7424bea987f9b7d90627214a62494dce06399b5b60c67c7b170e4e4dda",
+      "effectiveDate": "2016-01-01",
+      "effectiveDateText": "一百零五年一月一日",
+      "commencementStatement": "13. 中華民國一百零四年六月三日總統華總一義字第 10400064421  號令\n    修正公布第 4、30、79、86  條條文；並自一百零五年一月一日施行"
+    },
+    {
+      "articleNumber": "36",
+      "contentHash": "0bc2b0114314cee5d0f2a5953a406ccda9723137f7266a916a476c3a31e3d7cb",
+      "effectiveDate": "2018-03-01",
+      "effectiveDateText": "一百零七年三月一日",
+      "commencementStatement": "19. 中華民國一百零七年一月三十一日總統華總一義字第 10700009781\n    號令修正公布第 24、32、34、36～38、86 條條文；增訂第 32-1 條\n    條文；依第 86 條規定：自一百零七年三月一日施行"
+    },
+    {
+      "articleNumber": "38",
+      "contentHash": "871318795925a045b01b87a2160e0f4c81b427bbec3eae700b8a7576d5806ee2",
+      "effectiveDate": "2018-03-01",
+      "effectiveDateText": "一百零七年三月一日",
+      "commencementStatement": "19. 中華民國一百零七年一月三十一日總統華總一義字第 10700009781\n    號令修正公布第 24、32、34、36～38、86 條條文；增訂第 32-1 條\n    條文；依第 86 條規定：自一百零七年三月一日施行"
+    }
+  ]
+}

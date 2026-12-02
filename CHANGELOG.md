@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — reviewed legal QA and security fixes (2026-12-02)
+
+- Bind the starter Labor Standards Act articles30/36/38 to current official text hashes and explicit commencement evidence; retain six-law coverage, collection shrinkage and fail-closed citation checks.
+- Confirm three real qwen2.5:7b legal answers through Gateway, embedding, Qdrant and n8n; retain the earlier Phase5 result separately.
+- Preserve legal nouns during PII masking while retaining labelled-name redaction.
+- Discard stale frontend responses after logout and preserve mobile sidebar actions during delayed history requests.
+- Gate full Git-history Gitleaks scanning on individual evidence for the19 historical false positives; reject new findings.
+- Keep original Phase4/5 data and test standards unchanged.
+
 ## Unreleased — Phase 5 closeout / feature freeze
 
 - Freeze application behavior at f9a6685; make documentation and reproducibility corrections only.

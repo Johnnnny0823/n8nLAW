@@ -1,0 +1,29 @@
+{
+  "comparisons": [
+    {
+      "articleNumber": "30",
+      "sameTextHash": true,
+      "oldEffectiveDate": null,
+      "oldValidation": false,
+      "newValidation": true,
+      "newEffectiveDate": "2016-01-01"
+    },
+    {
+      "articleNumber": "36",
+      "sameTextHash": true,
+      "oldEffectiveDate": null,
+      "oldValidation": false,
+      "newValidation": true,
+      "newEffectiveDate": "2018-03-01"
+    },
+    {
+      "articleNumber": "38",
+      "sameTextHash": true,
+      "oldEffectiveDate": null,
+      "oldValidation": false,
+      "newValidation": true,
+      "newEffectiveDate": "2018-03-01"
+    }
+  ],
+  "oldDatasetChanged": false
+}

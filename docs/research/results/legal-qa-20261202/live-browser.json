@@ -1,0 +1,5 @@
+{
+  "scope": "Live browser -> Gateway -> real retrieval -> n8n -> qwen2.5:7b",
+  "passed": false,
+  "errorType": "AssertionError"
+}

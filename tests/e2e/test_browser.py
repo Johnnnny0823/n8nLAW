@@ -53,7 +53,7 @@ def sign_in(page, name='demo'):
     page.locator('.history-item').first.wait_for()
 
 
-def test_browser_login_citation_file_xss_and_admin(browser_page):
+def test_browser_login_citation_file_xss_and_admin(browser_page, tmp_path):
     from playwright.sync_api import expect
     page, pipe, origin = browser_page
     errors = []
@@ -87,8 +87,7 @@ def test_browser_login_citation_file_xss_and_admin(browser_page):
     expect(page.locator('#adminBtn')).to_be_visible()
     page.locator('#adminBtn').click()
     expect(page.locator('#adminPanel')).to_contain_text('完成請求')
-    Path('runtime/screenshots').mkdir(parents=True,exist_ok=True)
-    page.screenshot(path='runtime/screenshots/security-dashboard.png',full_page=True)
+    page.screenshot(path=str(tmp_path/'security-dashboard.png'),full_page=True)
     assert errors == []
 
 
@@ -101,3 +100,58 @@ def test_mobile_login_and_sidebar(browser_page):
     expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
     page.locator('#newChatBtn').click()
     expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar')
+
+
+def test_late_history_keeps_reopened_mobile_sidebar(browser_page):
+    from playwright.sync_api import expect
+    page,_,_=browser_page
+    page.set_viewport_size({'width':390,'height':844})
+    pending=[]
+    page.route('**/api/sessions/*',lambda route:pending.append(route))
+    with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
+        sign_in(page)
+    assert len(pending)==1
+    page.locator('#toggleSidebarBtn').click()
+    expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
+    pending.pop().fulfill(status=200,json={'messages':[]})
+    expect(page.locator('.message-content')).to_contain_text('請描述法律問題')
+    expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
+
+
+def test_logout_revokes_session_while_chat_is_pending(browser_page):
+    from playwright.sync_api import expect
+    page, _, origin = browser_page
+    sign_in(page)
+    pending = []
+    page.route('**/api/chat', lambda route: pending.append(route))
+    page.locator('#userInput').fill('分析侵權問題')
+    with page.expect_request(lambda r: r.url.endswith('/api/chat')):
+        page.locator('#sendBtn').click()
+    expect(page.locator('#sendBtn')).to_be_disabled()
+    page.locator('#logoutBtn').click()
+    expect(page.locator('#loginPanel')).to_be_visible()
+    assert page.request.get(origin+'/api/me').status == 401
+    with page.expect_response(lambda r: r.url.endswith('/api/chat')):
+        pending.pop().fulfill(status=200, json={'answer':'previous-account-answer',
+            'citations':[], 'verificationStatus':'verified'})
+    page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+    expect(page.locator('#sendBtn')).to_be_enabled()
+    expect(page.locator('#chatWindow')).not_to_contain_text('previous-account-answer')
+
+
+def test_late_history_cannot_restore_previous_account_view_after_logout(browser_page):
+    from playwright.sync_api import expect
+    page,_,_=browser_page
+    pending=[]
+    page.route('**/api/sessions/*',lambda route:pending.append(route))
+    with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
+        sign_in(page)
+    assert len(pending)==1
+    page.locator('#logoutBtn').click()
+    expect(page.locator('#loginPanel')).to_be_visible()
+    route=pending.pop()
+    with page.expect_response(lambda r:'/api/sessions/' in r.url):
+        route.fulfill(status=200,json={'messages':[{'role':'assistant','content':'SYNTHETIC_PREVIOUS_ACCOUNT_NOTE'}]})
+    page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+    expect(page.locator('#chatWindow')).to_be_empty()
+    assert 'SYNTHETIC_PREVIOUS_ACCOUNT_NOTE' not in page.locator('body').inner_text()

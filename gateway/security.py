@@ -62,7 +62,10 @@ def redact(text):
     replace('ACCOUNT', r'(?<![\d第])\d{10,18}(?!\d|[條年月日元])')
     replace('ADDRESS', r'[\u4e00-\u9fff]{2,12}(?:縣|市)[\u4e00-\u9fff\d -]{1,55}(?:路|街|巷|弄)\s*\d+(?:之\d+)?\s*號')
     surnames = '陳林黃張李王吳劉蔡楊許鄭謝郭洪邱曾廖賴徐周葉蘇莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余趙盧梁顏孫馬翁戴范方宋鄧杜傅侯曹薛丁卓阮柯董魏温溫金'
-    legal_terms = {'陳述','林地','金錢','金額','何時','何者','何種','許可','曾經','高院','高等','公司','法人','住所','土地','姓名'}
+    # Labelled names above take precedence, including names that are also legal nouns.
+    # These standalone domain terms are not evidence of an unlabelled person's name.
+    legal_terms = {'陳述','林地','林木','金錢','金額','何時','何者','何種','許可','許可證','高利貸',
+                   '曾經','高院','高等','公司','法人','住所','土地','姓名'}
     replace('NAME', r'(?<![\u4e00-\u9fff])['+surnames+r'][\u4e00-\u9fff]{1,3}(?![\u4e00-\u9fff])', lambda s: s not in legal_terms)
     for start, end, label in sorted(spans, reverse=True):
         original = original[:start] + '[REDACTED_' + label + ']' + original[end:]

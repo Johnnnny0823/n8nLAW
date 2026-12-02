@@ -1,0 +1,67 @@
+{
+  "versions": [
+    {
+      "name": "legal_20261202060125_3e948492",
+      "manifest": {
+        "count": 3,
+        "previous": null,
+        "embedding": "qwen3-embedding:0.6b",
+        "scope": "reviewed_articles",
+        "articles": [
+          [
+            "勞動基準法",
+            "30"
+          ],
+          [
+            "勞動基準法",
+            "36"
+          ],
+          [
+            "勞動基準法",
+            "38"
+          ]
+        ],
+        "sources": [
+          "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001"
+        ],
+        "contentHash": "f28e8a2301c048e57681a20e21fc66b10ec9e4d744a62cb03cf11763c8183a6b"
+      }
+    },
+    {
+      "name": "legal_20261202062259_911bb1ad",
+      "manifest": {
+        "count": 3,
+        "previous": "legal_20261202060125_3e948492",
+        "embedding": "qwen3-embedding:0.6b",
+        "scope": "reviewed_articles",
+        "articles": [
+          [
+            "勞動基準法",
+            "30"
+          ],
+          [
+            "勞動基準法",
+            "36"
+          ],
+          [
+            "勞動基準法",
+            "38"
+          ]
+        ],
+        "sources": [
+          "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001"
+        ],
+        "contentHash": "8f47098490b410aa88b6f5d985055fbff61a0062e381c2189f08a767ea6d1da4"
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "alias_name": "legal_current",
+      "collection_name": "legal_20261202062259_911bb1ad"
+    }
+  ],
+  "runningModels": {
+    "models": []
+  }
+}

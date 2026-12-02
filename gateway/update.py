@@ -95,6 +95,15 @@ class Updater:
             raise ValueError('invalid_dataset')
         if set(a['lawName'] for a in articles) != set(LAWS):
             raise ValueError('incomplete_law_coverage')
+        return await self._stage(articles, 'six_laws')
+
+    async def build_reviewed_articles(self, articles):
+        from .article_review import reviewed_article
+        if not articles or any(not reviewed_article(a) for a in articles):
+            raise ValueError('unsubstantiated_article_review')
+        return await self._stage(articles, 'reviewed_articles')
+
+    async def _stage(self, articles, scope):
         if len({(a['lawName'], a['articleNumber']) for a in articles}) != len(articles):
             raise ValueError('duplicate_articles')
         # Refuse catastrophic shrinkage relative to the current healthy collection.
@@ -120,7 +129,8 @@ class Updater:
         count = await self.q('POST', f'/collections/{name}/points/count', {'exact': True})
         if count['count'] != len(articles):
             raise ValueError('staging_count_mismatch')
-        manifest = {'count': len(articles), 'previous': current, 'embedding': self.embedding,
+        manifest = {'count': len(articles), 'previous': current, 'embedding': self.embedding, 'scope': scope,
+                    'articles': sorted((a['lawName'], a['articleNumber']) for a in articles),
                     'sources': sorted({a['sourceUrl'] for a in articles}),
                     'contentHash': digest(json.dumps(articles, ensure_ascii=False, sort_keys=True))}
         # Persist the validated manifest before changing the alias, so rollback targets are recorded.
@@ -152,6 +162,13 @@ async def run(args):
         if args.rollback:
             await updater.rollback(args.rollback)
             return
+        if args.article_review:
+            from .article_review import fetch_article_review
+            with open(args.article_review, encoding='utf-8') as source:
+                review = json.load(source)
+            articles = await fetch_article_review(client, review)
+            await updater.build_reviewed_articles(articles)
+            return
         # Operator supplies reviewed effective dates and the exact official version string.
         # Amendment date is deliberately NOT misrepresented as commencement date.
         reviews = json.loads(open(args.review, encoding='utf-8').read())
@@ -177,5 +194,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--review', help='Local reviewed effective dates and exact official version strings')
+    group.add_argument('--article-review', help='Explicit per-article official text hashes and commencement statements')
     group.add_argument('--rollback')
     asyncio.run(run(parser.parse_args()))

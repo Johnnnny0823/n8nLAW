@@ -111,7 +111,7 @@ services:
     entrypoint: [python, -m, gateway.update]
     environment:
       QDRANT_WRITE_KEY: ${QDRANT_WRITE_KEY:?Run scripts/bootstrap.py}
-    volumes: ["gateway_data:/data", "./runtime:/reviews:ro"]
+    volumes: ["gateway_data:/data", "./runtime:/reviews:ro", "./data/law-reviews:/article-reviews:ro"]
     networks: [ai_network, source_egress]
     read_only: true
     tmpfs: ["/tmp:size=32m,noexec,nosuid,uid=10001,gid=10001"]

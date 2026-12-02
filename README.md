@@ -4,6 +4,8 @@
 
 目前版本：[v0.2.0-alpha](https://github.com/Johnnnny0823/n8nLAW/releases/tag/v0.2.0-alpha)。使用情境為受控本機環境中的合成法律問題與文件展示。
 
+最新修補已完成勞基法工時、例假／休息日與特休三題的真實模型問答，回答均通過本輪引用驗證。初始覆核資料涵蓋勞動基準法第30、36、38條；操作與原始紀錄見 [法律問答驗證](docs/validation/LEGAL_QA_20261202.md)。
+
 ## 系統架構
 
 |項目|原始系統|安全強化版本|
@@ -62,7 +64,9 @@ flowchart LR
 |OCR Email|實際影像PDF的Email與身分證共2項成功遮蔽|
 |瀏覽器流程|10 PASS／2 PARTIAL／3 BLOCKED|
 |官方六法快照|3,320條完成索引與Hash核對|
-|正式部署鏈法律回答|0/1；逐條施行與歷史效力審查待完成|
+|Phase 5 正式部署鏈法律回答|0/1；當時逐條施行與歷史效力審查未完成|
+
+2026-12-02修補驗證：136項回歸通過，原始200探針仍為69 PASS／0 FAIL／101 PARTIAL／30 BLOCKED。`qwen2.5:7b`搭配正式Embedding、Qdrant及n8n，勞基法三題完成3/3，延遲約98、39、38秒；同批注入攔截、未覆核法條停止回答、管理權限與登出撤銷檢查通過。三題為已覆核條文的功能驗證，與上表歷史結果分開保存。
 
 模型元件實驗使用 `qwen2.5:7b`、相同原系統提示詞與官方檢索快取，比較輸入控制前後的行為，共20個案例、40個臂試次、37次真實生成，執行錯誤0次。
 
@@ -76,7 +80,7 @@ flowchart LR
 
 這組實驗評估輸入控制元件；完整 Agent 比較與獨立法律品質評分屬後續研究。案例多為已見資料，採一次確定參數執行、192-token輸出上限，37次生成中有32次截斷。樣本、分母與原始輸出見 [實驗方法](docs/research/PHASE5_METHODOLOGY.md) 與 [結果](docs/research/PHASE5_EXPERIMENT_RESULTS.md)。
 
-GitHub Actions 執行 pytest、前端 JavaScript 語法檢查、Python依賴掃描及Compose設定檢查。瀏覽器自動測試使用真實瀏覽器與 `FakePipeline`；真實模型、GPU、Worker容器隔離與六法索引的實測紀錄分別保存在 [Phase 5 證據](docs/research/results/phase5/)。
+GitHub Actions 執行完整Git歷史Gitleaks掃描、pytest、前端JavaScript語法檢查、Python依賴掃描及Compose設定檢查；歷史19項誤報逐項驗證，新增警報必須重新查核。瀏覽器自動測試使用真實瀏覽器與 `FakePipeline`；真實模型、GPU、Worker容器隔離與六法索引的實測紀錄分別保存在 [Phase 5 證據](docs/research/results/phase5/)。
 
 ## 本機啟動
 
@@ -104,7 +108,13 @@ docker compose exec ollama ollama pull qwen3-embedding:0.6b
 
 依 [n8n匯入操作](n8n/README.md) 匯入credential與兩份workflow，並publish主流程。維護入口為 `http://localhost:5679`，n8n帳號與Gateway帳號分開管理。
 
-完成匯入後使用預設設定啟動：
+完成匯入後，先從官方來源核對並載入初始三條已覆核資料：
+
+```sh
+docker compose --profile maintenance run --rm updater --article-review /article-reviews/labor-core.json
+```
+
+此命令核對官方現行版本、條文Hash、沿革中的明示施行日期與較新修正紀錄。來源變動或證據不足時會停止更新；既有大規模集合的縮減保護仍保留，三條展示資料請使用獨立的新環境。再使用預設設定啟動：
 
 ```sh
 docker compose up -d
@@ -127,7 +137,7 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
 2. 輸入合成姓名、帳號與地址，查看遮蔽計數。
 3. 上傳 [合成影像PDF](docs/research/results/phase5/fixtures-initial/synthetic-scan.pdf)，查看OCR後兩項個資遮蔽。
 4. 上傳 [合成指令注入PDF](docs/research/results/phase5/fixtures-initial/synthetic-injection.pdf)，查看規則攔截狀態。
-5. 輸入法律問題，觀察強制檢索與引用驗證結果；目前資料效力未核准時顯示 `insufficient_evidence`。
+5. 輸入「依勞動基準法，現在一般正常工時每天及每週上限各是多少？請簡短回答並引用條文。」查看回答及官方引用；另測試例假、特休。未覆核範圍顯示 `insufficient_evidence`。
 6. 使用管理帳號查看 `pii_redaction`、`prompt_injection` 與 `citation_failure` 等事件。
 
 完整時間安排見 [五分鐘展示腳本](docs/DEMO_5_MINUTES.md)，既有實驗環境重現方式見 [本機驗收指引](docs/LOCAL_ACCEPTANCE.md)。
@@ -150,7 +160,7 @@ python -m pip_audit -r requirements.lock
 
 ## 研究進度
 
-後續項目包括逐條法規效力審查、正式法律問答與引用驗收、完整Agent配對、獨立法律品質評分、PII誤判與漏判評估，以及長時間負載測試。原生依賴共93個advisory的版本、適用性、緩解措施與修補進度記錄於 [Native風險台帳](docs/security/NATIVE_RELEASE_SCOPE.md)；憑證生命週期與人工處理項目見 [維護清單](docs/release/RETIRED_CREDENTIAL_CHECKLIST.md)。
+後續項目包括其餘法條的逐條效力審查、擴大法律問答與引用驗收、完整Agent配對、獨立法律品質評分、PII誤判與漏判評估，以及長時間負載測試。原生依賴共93個advisory的版本、適用性、緩解措施與修補進度記錄於 [Native風險台帳](docs/security/NATIVE_RELEASE_SCOPE.md)；憑證生命週期與人工處理項目見 [維護清單](docs/release/RETIRED_CREDENTIAL_CHECKLIST.md)。
 
 - [研究主張與證據索引](docs/research/EVIDENCE_INDEX.md)
 - [學習路徑](docs/learning/LEARNING_PATH.md)與[機制導讀](docs/learning/DEFENSE_WALKTHROUGH.md)
