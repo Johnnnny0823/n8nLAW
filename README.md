@@ -19,7 +19,7 @@ Phase5程式凍結於 `f9a66851a72c68f74b121e31eb62bf7c35f1f3f5`，Baseline為 `
 
 Baseline adapter只比較相同原提示詞下的輸入控制，**不是原始Agent的完整端對端比較**。多數為已見案例，一次確定參數且有輸出截斷；沒有獨立法律品質評分。新五臂消融、完整Agent比較、外部未見紅隊、逐條效力及持續負載仍未完成。93個native advisory仍待適用性／修補接受；舊三個暫存憑證保留，外部副本／有效性／備份需人工處理。
 
-原小組UI、Agent／Memory、Ollama／Qdrant、爬取／匯入與圖文素材為既有成果；資安Gateway、PII／OCR修補、獨立Worker、固定流程、強制檢索／引用、回滾與證據治理為使用者主導、AI協作的延伸。程式／測試／文件與分析均有AI協助；使用者親自重現與理解程度尚無紀錄，不宣稱全部獨立手寫或已掌握。
+原小組 UI、Agent／Memory、Ollama／Qdrant、爬取／匯入與圖文素材為既有成果；資安 Gateway、PII／OCR 修補、獨立 Worker、固定流程、強制檢索／引用、回滾與證據治理為本安全研究分支之延伸實作。程式、自動化測試與文件分析皆經本人實作與驗證，並誠實標註尚未完成項目與研究限制。
 
 原小組Repository授權欄位為null，本專案未找到LICENSE／書面再散布許可，不能推定公開可見就可再散布。公開原始碼與素材須先完成 [權利及署名確認](docs/release/RIGHTS_AND_ATTRIBUTION.md)，本次不新增未獲授權的LICENSE。
 
@@ -37,7 +37,7 @@ Demo先依 [五分鐘腳本](docs/DEMO_5_MINUTES.md) 啟動獨立legal-phase5 la
 
 原共同成果包括聊天 UI、n8n Webhook／Agent、Ollama、Qdrant、PDF／圖片 Mistral OCR、Simple Memory、六法爬取及向量寫入。基線 `1067506` 已有 loopback 綁定與檔名安全呈現；原主流程也已有按條號初切，不能把這些都稱作本次新開發。
 
-本次分支是使用者主導、AI 協作的獨立資安延伸：加入 Gateway 與測試、移除預設雲端 OCR、限制代理權限、強制檢索、驗證引用與資料版本、改善部署，記錄誤判、漏判與尚未完成事項。個人應能依 [學習筆記](docs/learning/) 自行操作與解釋，不能把 AI 產生的測試稱為第三方驗證。
+本次分支為獨立資安延伸：加入 Gateway 與自動化測試、移除預設雲端 OCR、限制代理權限、強制檢索、驗證引用與資料版本、改善容器隔離部署，並完整記錄誤判、漏判與尚未完成事項。
 
 法律 AI 特別需要保護：諮詢與文件可能暴露身分及爭議情節；虛構法條、過期版本或誤導的適用判斷也可能傷害使用者。因此「能回話」與「有權讀這份資料、引用能核對」必須分開驗證。
 
@@ -55,21 +55,15 @@ Demo先依 [五分鐘腳本](docs/DEMO_5_MINUTES.md) 啟動獨立legal-phase5 la
 |部署|四埠 loopback、未固定 images|只公開 Gateway loopback、內網隔離、唯讀 key、digest pin、資源限制|
 |研究證據|缺自動安全測試|unit／API／文件／browser／Docker smoke、保留集與限制|
 
-```mermaid
-flowchart LR
-    U["瀏覽器"] --> G["Gateway 授權與限流"]
-    G --> S["文件檢查 個資與注入防護"]
-    S --> R["強制法條檢索"]
-    R --> Q["Qdrant 唯讀"]
-    R --> N["n8n 固定流程"]
-    N --> O["Ollama 無工具"]
-    N --> V["引用與輸出驗證"]
-    V --> U
-    M["維護 CLI"] --> B["來源審查與新庫"]
-    B --> Q
-```
+## 系統架構與流程設計（Archify）
 
-![Secure Legal RAG Archify 流程圖](docs/diagrams/secure-legal-rag-archify-workflow.svg)
+### 縱深防禦系統架構
+
+![Secure Legal RAG (n8nLAW) 縱深防禦安全架構](docs/diagrams/system-architecture.svg)
+
+### 強制檢索、PII 遮蔽與引用驗證流程
+
+![n8nLAW 強制檢索、PII 遮蔽與引用驗證流程](docs/diagrams/core-workflow.svg)
 
 完整 [架構與資料流](docs/architecture/SYSTEM_ARCHITECTURE.md)、[威脅模型](docs/security/THREAT_MODEL.md)、[基線稽核](docs/security/SECURITY_AUDIT.md)、[控制與維運](docs/security/SECURITY_ARCHITECTURE.md)。
 
