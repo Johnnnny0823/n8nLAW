@@ -129,6 +129,19 @@ GPU環境啟動時加入override：
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
 ```
 
+## 單人本機展示
+
+單人展示可使用「進入本機展示」按鈕，不必輸入帳密。部署者先依前述步驟完成設定及法條匯入，再於目前終端機開啟展示模式：
+
+```powershell
+$env:LOCAL_DEMO = 'true'
+docker compose up -d gateway
+```
+
+此設定只影響目前終端機。Compose入口維持127.0.0.1，PUBLIC_ORIGIN需為精確的HTTP本機網址；不要將這個模式接到公開反向代理。預設LOCAL_DEMO=false，正常帳號登入保持原樣。管理功能仍需管理員登入。
+
+開啟頁面 → 按「進入本機展示」→ 選擇工時、例假或特休快捷題，或自行輸入問題。快捷題在建立新對話後仍會顯示。未登入或Session到期時，輸入保留並引導回入口；系統不會自動重送問題。每個瀏覽器使用獨立的隨機Session與對話owner，登出會撤銷目前Session。
+
 ## Demo與資料更新
 
 本機展示可依序操作：

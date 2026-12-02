@@ -2,6 +2,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const $ = id => document.getElementById(id);
     const chat = $('chatWindow');
+    const suggestions = document.querySelector('.suggestions-container');
+    let localDemo = false;
     let sessionId = null;
     let selected = null;
     let sessions = [];
@@ -81,7 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionId = id;
         chat.replaceChildren();
         for (const m of data.messages) message(m.content, m.role === 'user' ? 'user' : 'ai');
-        if (!data.messages.length) message('請描述法律問題。系統依已覆核的法條檢索，並核對引用原文、來源版本與施行日期；可回答範圍以目前載入的資料為準。');
+        if (!data.messages.length) {
+            message('請描述法律問題。系統依已覆核的法條檢索，並核對引用原文、來源版本與施行日期；可回答範圍以目前載入的資料為準。');
+            chat.append(suggestions);
+        }
         renderSessions();
     }
 
@@ -102,6 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     function showError(e) {
         if (e.message === 'stale_request') return;
+        if (e.message === 'authentication_required') {
+            sessionId = null;
+            $('loginPanel').hidden = false;
+            $('securityStatus').textContent = localDemo ? '請先進入本機展示，再送出問題；輸入內容已保留。' : '請先登入，再送出問題；輸入內容已保留。';
+            (localDemo && $('loginForm').hidden ? $('demoLoginBtn') : $('username')).focus();
+            return;
+        }
         $('securityStatus').textContent = errors[e.message] || '請求失敗，請檢查登入、格式與服務狀態。';
     }
 
@@ -144,24 +156,43 @@ document.addEventListener('DOMContentLoaded', () => {
             selected = null;
             $('filePreviewArea').replaceChildren();
         } catch (e) {
-            if (epoch === authEpoch) { localMessage.textContent = '問題未完成處理。'; showError(e); }
+            if (epoch === authEpoch) {
+                localMessage.textContent = '問題未完成處理。';
+                if (e.message === 'authentication_required') $('userInput').value = text;
+                showError(e);
+            }
         }
         finally { if (epoch === authEpoch) { busy = false; $('sendBtn').disabled = false; } }
     }
 
+    async function authenticated(data) {
+        $('password').value = '';
+        $('adminBtn').hidden = data.role !== 'admin';
+        $('securityStatus').textContent = localDemo && data.role === 'user' ? '已進入本機展示，可送出問題。' : '已登入，可送出問題。';
+        sessionId = null;
+        await refresh();
+        if (sessions.length) await load(sessions[0].id); else await newChat();
+        // Entry completes only once a usable conversation exists; early clicks must not race setup.
+        $('loginPanel').hidden = true;
+    }
     $('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
         authEpoch++;
         try {
             const data = await api('/api/login', { method: 'POST', body: JSON.stringify({ username: $('username').value, password: $('password').value }) });
-            $('password').value = '';
-            $('loginPanel').hidden = true;
-            $('adminBtn').hidden = data.role !== 'admin';
-            $('securityStatus').textContent = '已登入。請使用去識別資料；法條引用會獨立比對。';
-            sessionId = null;
-            await refresh();
-            if (sessions.length) await load(sessions[0].id); else await newChat();
+            await authenticated(data);
         } catch (error) { showError(error); }
+    });
+    $('demoLoginBtn').addEventListener('click', async () => {
+        authEpoch++;
+        $('demoLoginBtn').disabled = true;
+        try { await authenticated(await api('/api/demo-login', { method: 'POST' })); }
+        catch (error) { showError(error); }
+        finally { $('demoLoginBtn').disabled = false; }
+    });
+    $('accountLoginBtn').addEventListener('click', () => {
+        $('loginForm').hidden = !$('loginForm').hidden;
+        if (!$('loginForm').hidden) $('username').focus();
     });
     $('logoutBtn').addEventListener('click', async () => {
         authEpoch++;
@@ -230,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('filePreviewArea').addEventListener('click', () => { selected = null; $('filePreviewArea').replaceChildren(); });
     $('sendBtn').addEventListener('click', send);
     $('userInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-    document.querySelectorAll('.suggestion-chip').forEach(button => button.addEventListener('click', () => { $('userInput').value = button.textContent; send(); }));
+    document.querySelectorAll('.suggestion-chip').forEach(button => button.addEventListener('click', () => { $('userInput').value = button.dataset.question || button.textContent; send(); }));
     $('closeDisclaimerBtn').addEventListener('click', () => $('disclaimerBanner').classList.add('hidden'));
     $('panicBtn').addEventListener('click', () => {
         // Immediate departure clears the view; server deletion is explicit and awaits acknowledgement elsewhere.
@@ -242,10 +273,12 @@ document.addEventListener('DOMContentLoaded', () => {
         try { await api('/api/sessions', { method: 'DELETE' }); sessionId = null; await refresh(); await newChat(); }
         catch (e) { showError(e); }
     });
-    api('/api/me').then(async data => {
-        $('loginPanel').hidden = true;
-        $('adminBtn').hidden = data.role !== 'admin';
-        await refresh();
-        if (sessions.length) await load(sessions[0].id); else await newChat();
-    }).catch(error => { if (error.message !== 'stale_request') $('loginPanel').hidden = false; });
+    api('/api/config').then(config => {
+        localDemo = config.localDemo;
+        $('demoLoginBtn').hidden = !localDemo;
+        $('accountLoginBtn').hidden = !localDemo;
+        $('loginForm').hidden = localDemo;
+        if (localDemo) $('loginHint').textContent = '單人本機展示：按下方按鈕開始問答，不需輸入帳密。';
+    }).catch(showError);
+    api('/api/me').then(authenticated).catch(error => { if (error.message !== 'stale_request') $('loginPanel').hidden = false; });
 });

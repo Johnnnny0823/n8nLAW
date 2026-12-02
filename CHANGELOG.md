@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — local demo entry and question submission (2026-12-02)
+
+- Add an opt-in loopback-only demo entry that creates an isolated non-admin browser session without entering credentials; retain normal account login by default.
+- Preserve shortcuts after loading a new conversation and use questions covered by the reviewed starter corpus.
+- Keep unsent input when login is required or expires and focus the appropriate entry control.
+- Cover manual send, Enter, shortcut submission, demo isolation, request origin and logout in regression tests.
+
 ## Unreleased — reviewed legal QA and security fixes (2026-12-02)
 
 - Bind the starter Labor Standards Act articles30/36/38 to current official text hashes and explicit commencement evidence; retain six-law coverage, collection shrinkage and fail-closed citation checks.

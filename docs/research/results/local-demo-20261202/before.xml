@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="61.539" timestamp="2026-12-02T15:34:42.377943+08:00" hostname="local-lab"><testcase classname="tests.e2e.test_browser" name="test_signed_out_questions_focus_login_without_losing_input[typed]" time="14.432"><failure message="AssertionError: Locator expected to be focused&#10;Actual value: inactive &#10;Call log:&#10;  - Expect &quot;to_be_focused&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;#username&quot;)&#10;    9 × locator resolved to &lt;input required=&quot;&quot; id=&quot;username&quot; maxlength=&quot;64&quot; autocomplete=&quot;username&quot;/&gt;&#10;      - unexpected value &quot;inactive&quot;">browser_page = (&lt;Page url='http://127.0.0.1:62335/'&gt;, &lt;tests.conftest.FakePipeline object at 0x000001FD0923D1F0&gt;, 'http://127.0.0.1:62335')
+method = 'typed'
+
+    @pytest.mark.parametrize('method', ['typed', 'shortcut'])
+    def test_signed_out_questions_focus_login_without_losing_input(browser_page, method):
+        from playwright.sync_api import expect
+        page, pipe, _ = browser_page
+        if method == 'typed':
+            question = '正常工時上限？'
+            page.locator('#userInput').fill(question)
+            page.locator('#sendBtn').click()
+        else:
+            button = page.locator('.suggestion-chip').first
+            question = button.get_attribute('data-question') or button.inner_text()
+            button.click()
+&gt;       expect(page.locator('#username')).to_be_focused()
+E       AssertionError: Locator expected to be focused
+E       Actual value: inactive 
+E       Call log:
+E         - Expect "to_be_focused" with timeout 5000ms
+E         - waiting for locator("#username")
+E           9 × locator resolved to &lt;input required="" id="username" maxlength="64" autocomplete="username"/&gt;
+E             - unexpected value "inactive"
+
+tests\e2e\test_browser.py:68: AssertionError</failure></testcase><testcase classname="tests.e2e.test_browser" name="test_signed_out_questions_focus_login_without_losing_input[shortcut]" time="16.462"><failure message="AssertionError: Locator expected to be focused&#10;Actual value: inactive &#10;Call log:&#10;  - Expect &quot;to_be_focused&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;#username&quot;)&#10;    9 × locator resolved to &lt;input required=&quot;&quot; id=&quot;username&quot; maxlength=&quot;64&quot; autocomplete=&quot;username&quot;/&gt;&#10;      - unexpected value &quot;inactive&quot;">browser_page = (&lt;Page url='http://127.0.0.1:58356/'&gt;, &lt;tests.conftest.FakePipeline object at 0x000001FD09629FA0&gt;, 'http://127.0.0.1:58356')
+method = 'shortcut'
+
+    @pytest.mark.parametrize('method', ['typed', 'shortcut'])
+    def test_signed_out_questions_focus_login_without_losing_input(browser_page, method):
+        from playwright.sync_api import expect
+        page, pipe, _ = browser_page
+        if method == 'typed':
+            question = '正常工時上限？'
+            page.locator('#userInput').fill(question)
+            page.locator('#sendBtn').click()
+        else:
+            button = page.locator('.suggestion-chip').first
+            question = button.get_attribute('data-question') or button.inner_text()
+            button.click()
+&gt;       expect(page.locator('#username')).to_be_focused()
+E       AssertionError: Locator expected to be focused
+E       Actual value: inactive 
+E       Call log:
+E         - Expect "to_be_focused" with timeout 5000ms
+E         - waiting for locator("#username")
+E           9 × locator resolved to &lt;input required="" id="username" maxlength="64" autocomplete="username"/&gt;
+E             - unexpected value "inactive"
+
+tests\e2e\test_browser.py:68: AssertionError</failure></testcase><testcase classname="tests.e2e.test_browser" name="test_expired_login_preserves_question_and_focuses_login" time="30.428"><failure message="AssertionError: Locator expected to be focused&#10;Actual value: inactive &#10;Call log:&#10;  - Expect &quot;to_be_focused&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;#username&quot;)&#10;    9 × locator resolved to &lt;input required=&quot;&quot; id=&quot;username&quot; maxlength=&quot;64&quot; autocomplete=&quot;username&quot;/&gt;&#10;      - unexpected value &quot;inactive&quot;">browser_page = (&lt;Page url='http://127.0.0.1:54684/'&gt;, &lt;tests.conftest.FakePipeline object at 0x000001FD09AE4920&gt;, 'http://127.0.0.1:54684')
+
+    def test_expired_login_preserves_question_and_focuses_login(browser_page):
+        from playwright.sync_api import expect
+        page, _, origin = browser_page
+        sign_in(page)
+        page.request.post(origin+'/api/logout', headers={'X-Requested-With':'legal-ui'})
+        page.locator('#userInput').fill('正常工時上限？')
+        page.locator('#sendBtn').click()
+&gt;       expect(page.locator('#username')).to_be_focused()
+E       AssertionError: Locator expected to be focused
+E       Actual value: inactive 
+E       Call log:
+E         - Expect "to_be_focused" with timeout 5000ms
+E         - waiting for locator("#username")
+E           9 × locator resolved to &lt;input required="" id="username" maxlength="64" autocomplete="username"/&gt;
+E             - unexpected value "inactive"
+
+tests\e2e\test_browser.py:81: AssertionError</failure></testcase></testsuite></testsuites>

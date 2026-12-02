@@ -1,0 +1,13 @@
+{
+  "typed": "請先登入。",
+  "loginVisible": true,
+  "loginBounds": {
+    "x": 260,
+    "y": 108,
+    "width": 1020,
+    "height": 58.96875
+  },
+  "chatRequests": 0,
+  "shortcut": "請先登入。",
+  "errors": []
+}

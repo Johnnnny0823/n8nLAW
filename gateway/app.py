@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import secrets
 import time
+from urllib.parse import urlsplit
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request, Response
@@ -28,6 +29,7 @@ class Settings:
     accounts: dict = field(default_factory=lambda: json.loads(os.getenv('ACCOUNTS_JSON', '{}')))
     origin: str = field(default_factory=lambda: os.getenv('PUBLIC_ORIGIN', 'http://localhost:8088'))
     secure_cookie: bool = field(default_factory=lambda: os.getenv('COOKIE_SECURE', 'false') == 'true')
+    local_demo: bool = field(default_factory=lambda: os.getenv('LOCAL_DEMO', 'false') == 'true')
     webhook_key: str = field(default_factory=lambda: os.getenv('N8N_GATEWAY_KEY', ''))
     read_key: str = field(default_factory=lambda: os.getenv('QDRANT_READ_KEY', ''))
     rate: int = 60
@@ -83,7 +85,7 @@ class Guard:
         client = scope.get('client') or ('unknown', 0)
         if not self.limits.check(('ip', client[0]), self.cfg.rate):
             return await reject(429, 'rate_limit')
-        if scope['path'] == '/api/login' and not self.limits.check(('login', client[0]), 10):
+        if scope['path'] in ('/api/login', '/api/demo-login') and not self.limits.check(('login', client[0]), 10):
             return await reject(429, 'rate_limit')
         # Same-origin only. Cookie-authenticated mutations also require a non-simple custom header.
         if headers.get(b'origin', self.cfg.origin.encode()).decode() != self.cfg.origin:
@@ -136,6 +138,10 @@ class Chat(BaseModel):
 
 def create_app(cfg=None, pipeline=None):
     cfg = cfg or Settings()
+    demo_origin = urlsplit(cfg.origin)
+    if cfg.local_demo and (demo_origin.scheme != 'http' or demo_origin.hostname not in ('localhost', '127.0.0.1', '::1')
+            or demo_origin.username or demo_origin.password or demo_origin.path or demo_origin.query or demo_origin.fragment):
+        raise RuntimeError('Local demo requires an exact HTTP loopback origin and loopback-only published port')
     if not cfg.accounts or len(cfg.webhook_key) < 32 or len(cfg.read_key) < 32:
         raise RuntimeError('Configure individual accounts and server-only keys before starting')
     import re
@@ -172,12 +178,25 @@ def create_app(cfg=None, pipeline=None):
     async def invalid(request, exc):
         return JSONResponse({'detail': 'invalid_request'}, status_code=422)
 
+    def owner_role(owner):
+        if cfg.local_demo and re.fullmatch(r'local-demo:[a-f0-9]{32}', owner):
+            return 'user'
+        return cfg.accounts.get(owner, {}).get('role')
+
+    def issue_login(owner, response):
+        token = secrets.token_urlsafe(32)
+        with store.db() as db:
+            db.execute('INSERT INTO logins VALUES (?,?,?)', (digest(token), owner, time.time() + cfg.ttl))
+        response.set_cookie('legal_session', token, httponly=True, secure=cfg.secure_cookie,
+                            samesite='strict', max_age=cfg.ttl, path='/')
+        return {'role': owner_role(owner)}
+
     def identity(request):
         store.purge()
         token = request.cookies.get('legal_session', '')
         with store.db() as db:
             row = db.execute('SELECT owner FROM logins WHERE token=? AND expires>?', (digest(token), time.time())).fetchone()
-        if not row or row['owner'] not in cfg.accounts:
+        if not row or not owner_role(row['owner']):
             raise HTTPException(401, 'authentication_required')
         owner = row['owner']
         if not user_limits.check(owner, 30):
@@ -189,18 +208,30 @@ def create_app(cfg=None, pipeline=None):
     async def health():
         return {'status': 'ok'}
 
+    @app.get('/api/config')
+    async def public_config():
+        return {'localDemo': cfg.local_demo}
+
+    @app.post('/api/demo-login')
+    async def demo_login(request: Request, response: Response):
+        if not cfg.local_demo:
+            raise HTTPException(404, 'not_found')
+        # Docker port binding is a second required boundary; never use this mode behind a public proxy.
+        if request.headers.get('origin') != cfg.origin or request.headers.get('host') != demo_origin.netloc:
+            raise HTTPException(403, 'origin_rejected')
+        with store.db() as db:
+            db.execute('DELETE FROM logins WHERE token=?', (digest(request.cookies.get('legal_session', '')),))
+        store.event('demo_login', request.state.request_id, 'low', 'allow', 'local_demo')
+        # Each browser gets its own owner; no shared account, existing chat access or admin role.
+        return issue_login('local-demo:' + secrets.token_hex(16), response)
+
     @app.post('/api/login')
     async def login(payload: Login, request: Request, response: Response):
         account = cfg.accounts.get(payload.username, {})
         if not verify(payload.password, account.get('passwordHash', dummy)):
             store.event('login_failure', request.state.request_id, 'medium', 'block', 'credentials')
             raise HTTPException(401, 'invalid_credentials')
-        token = secrets.token_urlsafe(32)
-        with store.db() as db:
-            db.execute('INSERT INTO logins VALUES (?,?,?)', (digest(token), payload.username, time.time() + cfg.ttl))
-        response.set_cookie('legal_session', token, httponly=True, secure=cfg.secure_cookie,
-                            samesite='strict', max_age=cfg.ttl, path='/')
-        return {'role': account['role']}
+        return issue_login(payload.username, response)
 
     @app.post('/api/logout')
     async def logout(request: Request, response: Response):
@@ -212,7 +243,7 @@ def create_app(cfg=None, pipeline=None):
     @app.get('/api/me')
     async def me(request: Request):
         owner = identity(request)
-        return {'role': cfg.accounts[owner]['role']}
+        return {'role': owner_role(owner)}
 
     @app.post('/api/sessions')
     async def new_session(request: Request):
@@ -251,7 +282,7 @@ def create_app(cfg=None, pipeline=None):
 
     @app.get('/api/admin/security')
     async def dashboard(request: Request):
-        if cfg.accounts[identity(request)]['role'] != 'admin':
+        if owner_role(identity(request)) != 'admin':
             store.event('access_denied', request.state.request_id, 'medium', 'block', 'admin_role')
             raise HTTPException(403, 'admin_required')
         return store.dashboard()

@@ -15,7 +15,7 @@ from tests.conftest import FakePipeline
 
 
 @pytest.fixture
-def browser_page(tmp_path, article):
+def browser_page(tmp_path, article, request):
     from playwright.sync_api import sync_playwright
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
@@ -23,7 +23,8 @@ def browser_page(tmp_path, article):
     cfg = Settings(db=str(tmp_path/'browser.db'), accounts={
         'demo':{'passwordHash':password_hash('synthetic-browser-password'),'role':'user'},
         'admin':{'passwordHash':password_hash('synthetic-browser-password'),'role':'admin'}},
-        origin=f'http://127.0.0.1:{port}',webhook_key='x'*48,read_key='y'*48,rate=1000)
+        origin=f'http://127.0.0.1:{port}',webhook_key='x'*48,read_key='y'*48,rate=1000,
+        local_demo=bool(getattr(request, 'param', False)))
     pipe = FakePipeline(article)
     server = uvicorn.Server(uvicorn.Config(create_app(cfg,pipe),host='127.0.0.1',port=port,log_level='error',access_log=False))
     thread = threading.Thread(target=server.run,daemon=True)
@@ -45,12 +46,91 @@ def browser_page(tmp_path, article):
     thread.join(timeout=5)
 
 
-def sign_in(page, name='demo'):
+def begin_sign_in(page, name='demo'):
     page.locator('#username').fill(name)
     page.locator('#password').fill('synthetic-browser-password')
     page.locator('#loginForm button').click()
+
+
+def sign_in(page, name='demo'):
+    begin_sign_in(page, name)
     page.locator('#loginPanel').wait_for(state='hidden')
     page.locator('.history-item').first.wait_for()
+
+
+def wait_for_held_route(page, pending):
+    # The request event precedes its route callback; pump the browser until the handler owns it.
+    deadline = time.monotonic() + 5
+    while not pending and time.monotonic() < deadline:
+        page.wait_for_timeout(10)
+    assert len(pending) == 1
+
+
+@pytest.mark.parametrize('method', ['typed', 'shortcut'])
+def test_signed_out_questions_focus_login_without_losing_input(browser_page, method):
+    from playwright.sync_api import expect
+    page, pipe, _ = browser_page
+    if method == 'typed':
+        question = '正常工時上限？'
+        page.locator('#userInput').fill(question)
+        page.locator('#sendBtn').click()
+    else:
+        button = page.locator('.suggestion-chip').first
+        question = button.get_attribute('data-question') or button.inner_text()
+        button.click()
+    expect(page.locator('#username')).to_be_focused()
+    expect(page.locator('#loginPanel')).to_be_visible()
+    expect(page.locator('#userInput')).to_have_value(question)
+    assert not pipe.calls
+
+
+def test_expired_login_preserves_question_and_focuses_login(browser_page):
+    from playwright.sync_api import expect
+    page, _, origin = browser_page
+    sign_in(page)
+    page.request.post(origin+'/api/logout', headers={'X-Requested-With':'legal-ui'})
+    page.locator('#userInput').fill('正常工時上限？')
+    page.locator('#sendBtn').click()
+    expect(page.locator('#username')).to_be_focused()
+    expect(page.locator('#userInput')).to_have_value('正常工時上限？')
+
+
+@pytest.mark.parametrize('method', ['button', 'enter', 'shortcut'])
+def test_logged_in_questions_reach_pipeline(browser_page, method):
+    from playwright.sync_api import expect
+    page, pipe, _ = browser_page
+    sign_in(page)
+    if method == 'shortcut':
+        page.locator('.suggestion-chip').first.click()
+    else:
+        page.locator('#userInput').fill('正常工時上限？')
+        if method == 'enter':
+            page.locator('#userInput').press('Enter')
+        else:
+            page.locator('#sendBtn').click()
+    expect(page.locator('#securityStatus')).to_contain_text('verified',timeout=10000)
+    assert any(call[0]=='retrieve' for call in pipe.calls)
+    assert any(call[0]=='generate' for call in pipe.calls)
+
+
+@pytest.mark.parametrize('browser_page', [True], indirect=True)
+def test_local_demo_needs_no_password_and_preserves_shortcuts(browser_page):
+    from playwright.sync_api import expect
+    page, _, origin = browser_page
+    expect(page.locator('#demoLoginBtn')).to_be_visible()
+    expect(page.locator('#loginForm')).to_be_hidden()
+    page.locator('.suggestion-chip').first.click()
+    expect(page.locator('#demoLoginBtn')).to_be_focused()
+    expect(page.locator('#userInput')).not_to_have_value('')
+    page.locator('#demoLoginBtn').click()
+    expect(page.locator('#loginPanel')).to_be_hidden()
+    expect(page.locator('.suggestion-chip')).to_have_count(3)
+    page.locator('#sendBtn').click()
+    expect(page.locator('#securityStatus')).to_contain_text('verified',timeout=10000)
+    assert page.request.get(origin+'/api/admin/security').status == 403
+    page.locator('#logoutBtn').click()
+    expect(page.locator('#demoLoginBtn')).to_be_visible()
+    assert page.request.get(origin+'/api/me').status == 401
 
 
 def test_browser_login_citation_file_xss_and_admin(browser_page, tmp_path):
@@ -109,8 +189,8 @@ def test_late_history_keeps_reopened_mobile_sidebar(browser_page):
     pending=[]
     page.route('**/api/sessions/*',lambda route:pending.append(route))
     with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
-        sign_in(page)
-    assert len(pending)==1
+        begin_sign_in(page)
+    wait_for_held_route(page, pending)
     page.locator('#toggleSidebarBtn').click()
     expect(page.locator('#chatSidebar')).to_have_class('chat-sidebar open')
     pending.pop().fulfill(status=200,json={'messages':[]})
@@ -145,8 +225,8 @@ def test_late_history_cannot_restore_previous_account_view_after_logout(browser_
     pending=[]
     page.route('**/api/sessions/*',lambda route:pending.append(route))
     with page.expect_request(lambda r:'/api/sessions/' in r.url and r.method=='GET'):
-        sign_in(page)
-    assert len(pending)==1
+        begin_sign_in(page)
+    wait_for_held_route(page, pending)
     page.locator('#logoutBtn').click()
     expect(page.locator('#loginPanel')).to_be_visible()
     route=pending.pop()

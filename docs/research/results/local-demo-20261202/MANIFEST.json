@@ -1,0 +1,55 @@
+{
+  "files": {
+    "before.json": {
+      "sourceSha256": "88800bdd6669114d29c272b7e321cdd06d27640c0fb4092a3c28bc2af7495315",
+      "publicSha256": "88800bdd6669114d29c272b7e321cdd06d27640c0fb4092a3c28bc2af7495315",
+      "anonymized": false
+    },
+    "before.xml": {
+      "sourceSha256": "9adb966a6966c24c3e9da8885a86b0a44a668a6fe31da304fee3e569bbbf8eac",
+      "publicSha256": "79fc266ae500d7367f5b29b924895ca5e2300ca39b9fc47283bb33584d7da28f",
+      "anonymized": true
+    },
+    "shortcut-before.xml": {
+      "sourceSha256": "a39811f4c0678bb87b88fd0a879c0281549e5435dc2c3c158ea106cbd9958988",
+      "publicSha256": "2d88acbecf69c66e6a302d17dbe9e8ef95d455b6881558e9a33b2bbbe6823b0b",
+      "anonymized": true
+    },
+    "demo-security.xml": {
+      "sourceSha256": "e327ac050b11c50a151f15ef20fafc3c363747b4af8ed4bbce3ca22375dcf82a",
+      "publicSha256": "5156cc309bc687d02ba14c0ebb5c79a0a454447ca46bd2672623febea6bb31dc",
+      "anonymized": true
+    },
+    "regression.xml": {
+      "sourceSha256": "02dbc00fd06d1e8244373dbac99ecadad036838afd3355acf96d4e703506f17b",
+      "publicSha256": "5f0c33da03dfed2b90fbcc4b84d0c33263d73cde2ff5a590375752e33e81cd02",
+      "anonymized": true
+    },
+    "regression-accepted.xml": {
+      "sourceSha256": "40785ff24ca9d1dde46fb8169588dc744100f19430bf768f9a779a719b1ac0d3",
+      "publicSha256": "d20509ba41d44f954fdcf68c4177116f6b39eaffd356fefbed458a519839c7a5",
+      "anonymized": true
+    },
+    "history-final.xml": {
+      "sourceSha256": "1ce9129e0856993daf2ea2da1d3bead0d238a69221e85b095fdb57f5eece9cd1",
+      "publicSha256": "68d617659f184c36f9c48cca8a6c9735c814405fbde546370899d24a522e002d",
+      "anonymized": true
+    },
+    "demo-live.jsonl": {
+      "sourceSha256": "fb47996fca4ed2668fd662e3b02e2243a2e244768bba70df04ef462250038ecd",
+      "publicSha256": "fb47996fca4ed2668fd662e3b02e2243a2e244768bba70df04ef462250038ecd",
+      "anonymized": false
+    },
+    "demo-shortcut.png": {
+      "sourceSha256": "d4fce55177d4c5b86c1bae88ac86446cf52f6807190562bd9dd3f87289c110c8",
+      "publicSha256": "d4fce55177d4c5b86c1bae88ac86446cf52f6807190562bd9dd3f87289c110c8",
+      "anonymized": false
+    },
+    "demo-typed.png": {
+      "sourceSha256": "b99a1056ad372c3603f302693f0629328595091aef1953fa1ae46b0c9f918f74",
+      "publicSha256": "b99a1056ad372c3603f302693f0629328595091aef1953fa1ae46b0c9f918f74",
+      "anonymized": false
+    }
+  },
+  "scope": "Separate local-demo reproduction; Phase4/Phase5 and prior reviewed-QA evidence unchanged"
+}

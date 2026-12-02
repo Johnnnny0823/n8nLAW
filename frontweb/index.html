@@ -64,6 +64,9 @@
             </header>
 
             <section class="security-panel" id="loginPanel">
+                <p id="loginHint">登入後可送出問題，對話紀錄依帳號分開保存。</p>
+                <button id="demoLoginBtn" type="button" hidden>進入本機展示</button>
+                <button id="accountLoginBtn" type="button" hidden>管理員登入</button>
                 <form id="loginForm">
                     <label>帳號 <input id="username" autocomplete="username" required maxlength="64"></label>
                     <label>密碼 <input id="password" type="password" autocomplete="current-password" required maxlength="256"></label>
@@ -94,12 +97,9 @@
                 </div>
 
                 <div class="suggestions-container">
-                    <button class="suggestion-chip">我面臨家暴 有什麼手段保護自己</button>
-                    <button class="suggestion-chip">收到傳票了該怎麼辦</button>
-                    <button class="suggestion-chip">車禍和解注意事項</button>
-                    <button class="suggestion-chip">房東不退押金怎麼辦</button>
-                    <button class="suggestion-chip">被詐騙怎麼把錢追回來</button>
-                    <button class="suggestion-chip">公司無故解僱如何求償</button>
+                    <button class="suggestion-chip" data-question="依勞動基準法，現在一般正常工時每天及每週上限各是多少？請簡短回答並引用條文。">每天、每週正常工時上限？</button>
+                    <button class="suggestion-chip" data-question="依勞動基準法，一般情況每七日應安排多少例假及休息日？請簡短回答並引用條文。">每七日的例假與休息日？</button>
+                    <button class="suggestion-chip" data-question="依勞動基準法，現在工作滿一年未滿兩年的勞工，有幾天特別休假？請簡短回答並引用條文。">滿一年未滿兩年的特休？</button>
                 </div>
             </main>
 
