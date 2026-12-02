@@ -120,6 +120,21 @@
       "sourceSha256": "1d8dd868a1137a38b592454ea4b45e028b710261d1c98cbbd52aaddd1770fff3",
       "publicSha256": "e39b047d19c42d78d98ff555d44e9006db10d5d97fe57663728f2b3a8513348b",
       "anonymized": true
+    },
+    "release-security.json": {
+      "sourceSha256": "4a9efb5535c1aa0c80681ffd9c9e3e313ba438aa936a12c8593ee237f36106c2",
+      "publicSha256": "4a9efb5535c1aa0c80681ffd9c9e3e313ba438aa936a12c8593ee237f36106c2",
+      "anonymized": false
+    },
+    "scanner-tool.json": {
+      "sourceSha256": "1208eb04cf9f744c0332a479a5841fcf0c5e8fb04c114cac327a6b8ac949d1a4",
+      "publicSha256": "1208eb04cf9f744c0332a479a5841fcf0c5e8fb04c114cac327a6b8ac949d1a4",
+      "anonymized": false
+    },
+    "official-source-provenance.json": {
+      "sourceSha256": "ecfa944779c1fd2c6cda2b08e5a1dfa47e37e36b39899134c1095f83f2d8f26d",
+      "publicSha256": "ecfa944779c1fd2c6cda2b08e5a1dfa47e37e36b39899134c1095f83f2d8f26d",
+      "anonymized": false
     }
   },
   "oldPhase4Phase5EvidenceModified": false

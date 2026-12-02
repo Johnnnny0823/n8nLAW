@@ -1,0 +1,24 @@
+{
+  "auditedCommit": "4131b9e387028ae6bde5d91ed4d26aea99e47f7e",
+  "gitleaksFindings": 19,
+  "individuallyVerifiedHistoricalFalsePositives": 19,
+  "unresolvedFindings": 0,
+  "knownPrivateValuesChecked": 19,
+  "retainedGitBlobsWithKnownPrivateValues": 0,
+  "stagedFilesWithKnownPrivateValues": 0,
+  "archivesChecked": 7,
+  "archiveMatchingEntries": 0,
+  "bundlesChecked": 3,
+  "allBundleHeadsInAuditedRepository": true,
+  "logReportMatches": 0,
+  "containersWithOldValues": 0,
+  "oldCredentialFilesStillPresent": 3,
+  "deletionAttempted": false,
+  "secretValuesPrinted": false,
+  "limitations": [
+    "Known-value matching cannot identify every unknown secret or image content",
+    "Screenshots were visually reviewed; no credential fields are shown",
+    "Old credential validity, original n8n_data, external copies and backups are not verified",
+    "Same-user or privileged access to the old files remains possible"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "downloadDate": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "downloadedBytes": 116818,
+      "sha256": "f4ceb9502734fb52a1a21314ca220fa55494c4c902e1e7ac7021622c710bac34"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+      "downloadedBytes": 51066,
+      "sha256": "3a2ead7dfbdf18bfa15179239ce6490e3e262e35ac0f5e93c648d09c57423b7c"
+    }
+  ],
+  "note": "Initial official downloads retained privately; CLI fetched official pages again during staged ingestion; article hashes are bound in labor-core.json and reviewed-index.json"
+}
